@@ -114,3 +114,11 @@ Nothing required is missing. These points are worth knowing:
 21. One demo workflow on a process that is yours to show.
 22. A bio, a photo, a contact address, a booking link, and whether your Navy service appears on the page.
 23. The final tagline. Drafts in use include "You own the AI seats. We make them work." and "Watch me build it. Then you execute."
+
+## Added after review: audio walkthrough
+
+- `index.html` now has a "Play walkthrough" button. It plays eight short narration clips (about three minutes in total), moves the page to each option as it is described, and shows the words as captions. Back, Pause, Next, and Close controls sit in a bar at the bottom of the screen.
+- The clips are in `audio/` (`step-1.mp3` to `step-8.mp3`, about 1.4 MB together). `index.html` needs that folder beside it to play sound. The page still works without it.
+- The narration is a synthetic voice made with a text-to-speech service. The narration text, which describes the five options and their prices, was sent to that service to produce the clips. It does not contain Sammy's name.
+- Only the scoreboard has narration. The five pitches and five home pages do not.
+- Tested at phone width in a desktop browser: play, pause, next, back, automatic move to the next step, and close all work, with no script errors. It has not been tested on a physical iPhone.
