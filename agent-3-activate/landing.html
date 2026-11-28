@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai — You own the AI seats. We make them work.</title>
+<meta name="description" content="iExecute.ai turns the AI seats your company already pays for into working workflows your team runs. Built and taught by Sammy Ray.">
+<style>
+:root{--bg:#ffffff;--soft:#f4f5f8;--ink:#0e1626;--muted:#566074;--line:#e1e5ec;--blue:#1456ff;--blue-dark:#0b3fd1;--blue-soft:#e9efff;--track:#dfe4ee}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:2.1rem;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:1.55rem;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:1.08rem;margin-bottom:6px}
+p{margin-bottom:12px}
+p:last-child{margin-bottom:0}
+a{color:var(--blue-dark)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{font-weight:750;font-size:1.15rem;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.brand span{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:650;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--blue-dark)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:.92rem}
+.btn.ghost{background:#fff;color:var(--blue-dark);border:1px solid var(--blue)}
+section{padding:44px 0}
+section.soft{background:var(--soft)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dark);margin-bottom:10px}
+.sub{font-size:1.12rem;color:var(--muted);margin:14px 0 20px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.hero{display:grid;gap:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.grid{display:grid;gap:14px}
+.gauge{width:100%;max-width:280px;display:block;margin:0 auto}
+.gauge .trk{fill:none;stroke:var(--track);stroke-width:16;stroke-linecap:round}
+.gauge .fil{fill:none;stroke:var(--blue);stroke-width:16;stroke-linecap:round;transition:stroke-dasharray .3s}
+.gauge .gv{font-size:30px;font-weight:750;text-anchor:middle;fill:var(--ink)}
+.gauge .gl{font-size:11px;text-anchor:middle;fill:var(--muted)}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:12px}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--blue)}
+input[type=text],input[type=email],input[type=number]{width:100%;min-height:48px;border:1px solid #c9d0dc;border-radius:12px;font:inherit;padding:10px 12px;margin-top:4px;background:#fff;color:var(--ink)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--blue-soft);color:var(--blue-dark);border-radius:6px;padding:2px 7px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.price{font-size:1.9rem;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:56px;display:flex;align-items:center;font-weight:650;cursor:pointer;list-style:none;gap:10px;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--blue);font-size:1.4rem;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:14px;color:var(--muted)}
+#formMsg{font-size:.92rem;color:var(--blue-dark);font-weight:600;min-height:1.4em;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:.86rem}
+@media (min-width:760px){
+  h1{font-size:3.1rem} h2{font-size:2rem}
+  section{padding:68px 0}
+  .hero{grid-template-columns:1.25fr 1fr;align-items:center}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">iExecute<span>.ai</span></a>
+    <a class="btn sm" href="#start">Free seat reading</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">For companies already paying for AI seats</p>
+      <h1>You own the AI seats. We make them work.</h1>
+      <p class="sub">Your company bought AI assistant or copilot licenses. A few people use them for one-off questions. Nothing runs on its own. We turn those seats into three working workflows your team runs, and we teach you until you can say "I execute."</p>
+      <div class="cta-row">
+        <a class="btn" href="#start">Book a free 20-minute seat reading</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="small muted" style="margin-top:14px">No slides. We look at your own usage screen together, and you keep the notes.</p>
+    </div>
+    <div class="card">
+      <p class="small"><span class="tag">Try it</span> <span class="muted">Your numbers, nothing is sent anywhere</span></p>
+      <svg class="gauge" viewBox="0 0 200 122" role="img" aria-label="Seat utilization gauge">
+        <path class="trk" d="M20 100 A80 80 0 0 1 180 100"/>
+        <path class="fil" id="g" d="M20 100 A80 80 0 0 1 180 100"/>
+        <text class="gv" x="100" y="92" id="gPct">30%</text>
+        <text class="gl" x="100" y="116" id="gLbl">15 of 50 seats in use</text>
+      </svg>
+      <label>Seats you pay for: <span id="paidV">50</span>
+        <input type="range" id="paid" min="5" max="300" step="5" value="50"></label>
+      <label>Seats used at least weekly: <span id="usedV">15</span>
+        <input type="range" id="used" min="0" max="50" step="1" value="15"></label>
+      <p class="small muted" id="gNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2>The licenses were the easy part.</h2>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h3>The seats are bought</h3><p class="muted">Someone approved the spend, the logins went out, and there was a kickoff session.</p></div>
+      <div class="card"><h3>The work did not change</h3><p class="muted">The weekly report, the quote follow-ups, the intake forms: still done by hand, the same way as before.</p></div>
+      <div class="card"><h3>The renewal is coming</h3><p class="muted">Someone will ask what the company got for it. Right now there is no good answer.</p></div>
+    </div>
+    <p style="margin-top:18px;max-width:62ch">This is normal when no one on staff has the job of turning a tool into a process. That is the job we do.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Read the meter. Build on what you own. Teach your team.</h2>
+    <div class="grid" style="margin-top:20px;max-width:760px">
+      <div class="step"><div class="n">1</div><div><h3>Seat Check: two weeks</h3><p class="muted">We read your usage data with you, find the three or four processes burning the most hours, and build one starter workflow in the tool you already pay for. If some seats should simply be cancelled, we tell you.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Activation: four months</h3><p class="muted">We build up to three workflows that run on their own, one at a time, on your existing licenses. Each one gets a named owner on your team, a short guide, and a live teaching session.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Care: month to month, if you want it</h3><p class="muted">We watch the workflows, fix them when your tools or processes change, and send a monthly meter showing seats paid, seats active, and how often each workflow ran.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">What you get</p>
+    <h2>Working software, not a slide deck.</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>Built on your licenses first</h3>
+        <p class="muted">The point is to use what you already pay for. If a workflow needs something your license does not include, you hear the cost before anything is built.</p>
+      </div>
+      <div class="card">
+        <h3>Built by the person on the call</h3>
+        <p class="muted">Sammy Ray runs discovery, every client call, and the final review. AI agents do the build and the monitoring, and Sammy checks their work before you see it.</p>
+      </div>
+      <div class="card">
+        <h3>Yours to run</h3>
+        <p class="muted">Every workflow lives in your accounts, with a plain-language guide. The "I" in iExecute is you.</p>
+      </div>
+      <div class="card">
+        <h3>Measured from day one</h3>
+        <p class="muted">We record how long each process takes before we touch it, so the change is a number you can check, not a feeling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Fixed prices. No hourly billing.</h2>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card">
+        <h3>Seat Check</h3>
+        <p class="price">$1,500</p>
+        <p class="small muted">One time. Two weeks.</p>
+        <ul class="small">
+          <li>Usage reading: seats paid, seats active</li>
+          <li>Your top processes, ranked by hours</li>
+          <li>One working starter workflow</li>
+          <li>Which seats to keep and which to drop</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px">If we cannot find three processes worth building, you pay nothing for the Seat Check.</p>
+      </div>
+      <div class="card" style="border-color:var(--blue);border-width:2px">
+        <h3>Activation</h3>
+        <p class="price">$10,000</p>
+        <p class="small muted">$2,500 a month for four months.</p>
+        <ul class="small">
+          <li>Up to three workflows that run on their own</li>
+          <li>A named owner and a guide for each</li>
+          <li>Live teaching sessions for your team</li>
+          <li>Before-and-after time measured</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px">One workflow: $7,000. Up to five: $15,000. Both paid over four months.</p>
+      </div>
+      <div class="card">
+        <h3>Care</h3>
+        <p class="price">$1,500<span style="font-size:1rem">/mo</span></p>
+        <p class="small muted">Month to month. Cancel any time.</p>
+        <ul class="small">
+          <li>Monitoring and fixes</li>
+          <li>Monthly usage meter</li>
+          <li>A monthly call with Sammy</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px">Care Plus at $3,000 a month adds one new workflow each quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <p class="eyebrow">Who you work with</p>
+        <h2>Sammy Ray</h2>
+        <p>I have spent more than 18 years in enterprise contact center and automation engineering, including at a Fortune 500 financial services enterprise. I am a U.S. Navy veteran and I live in the Dallas-Fort Worth area.</p>
+        <p>iExecute.ai is deliberately small. I take a limited number of clients at a time, most of the work is done remotely, and you always talk to the person who builds your workflows.</p>
+        <p>I build it and I teach it. You say "I execute."</p>
+      </div>
+      <div>
+        <p class="eyebrow">Questions</p>
+        <details><summary>Which AI products do you work with?</summary><p>General AI assistant seats and copilot licenses. On the free seat reading we look at what you have and I tell you straight whether I can build on it.</p></details>
+        <details><summary>Do we need to buy more software?</summary><p>The aim is no. We build on your existing licenses first. If something extra is needed, you get the cost in writing before any work starts.</p></details>
+        <details><summary>Do you come on site?</summary><p>Most work is remote, by video and shared documents. For clients in Dallas-Fort Worth, one in-person session of two to three hours at kickoff is possible.</p></details>
+        <details><summary>What if the honest answer is "cancel some seats"?</summary><p>Then that is what the Seat Check will say. Paying for seats nobody needs helps no one.</p></details>
+        <details><summary>Who sees our data?</summary><p>Work is done in your accounts wherever possible, with only the access each workflow needs. You get a written statement of what the build agents can touch before anything starts.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="card" style="max-width:620px;margin:0 auto;padding:24px">
+      <p class="eyebrow">Start here</p>
+      <h2>Book a free 20-minute seat reading</h2>
+      <p class="muted">We open your admin console together, read the usage screen, and name the one process you would hand off first. No charge, no slides.</p>
+      <form id="startForm" action="#" novalidate>
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Roughly how many AI seats do you pay for?<input type="number" name="seats" min="0" inputmode="numeric"></label>
+        <button class="btn" type="submit" style="width:100%">Request my seat reading</button>
+        <p id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">iExecute.ai</strong> · AI workflow consulting by Sammy Ray · Dallas-Fort Worth, Texas</p>
+    <p>We build and teach you successful workflows so you can execute.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ARC=Math.PI*80,paid=$('paid'),used=$('used');
+  function draw(){
+    var p=+paid.value;
+    used.max=p;
+    if(+used.value>p) used.value=p;
+    var u=+used.value,f=p>0?u/p:0;
+    $('paidV').textContent=p;$('usedV').textContent=u;
+    $('gPct').textContent=Math.round(f*100)+'%';
+    $('gLbl').textContent=u+' of '+p+' seats in use';
+    $('g').style.strokeDasharray=(ARC*f)+' '+(ARC*2);
+    $('g').style.visibility=f<=0?'hidden':'visible';
+    var idle=p-u;
+    $('gNote').textContent=idle>0
+      ? idle+' seat'+(idle===1?'':'s')+' paid for and sitting idle. Your admin console has the real number. We will read it with you.'
+      : 'Every seat is in use. The next question is whether any of that use has become a process that runs on its own.';
+  }
+  paid.addEventListener('input',draw);used.addEventListener('input',draw);draw();
+
+  $('startForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    $('formMsg').textContent='Thanks. This is a draft page, so nothing was sent. The form will be connected before launch.';
+  });
+})();
+</script>
+</body>
+</html>

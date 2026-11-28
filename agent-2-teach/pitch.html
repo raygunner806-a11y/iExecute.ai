@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai - Build and Teach pitch</title>
+<style>
+:root{
+  --paper:#FAF4E6; --card:#FFFDF6; --ink:#23302A; --soft:#5B6A60;
+  --green:#1F5A3D; --green-d:#174630; --green-l:#E2EEDB; --line:#E3D9C2;
+  --pencil:#8B7B58; --margin:#DDA79B; --amber:#9A6A12; --amber-l:#F8ECCB;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Nunito","Varela Round","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.55}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+header{padding:22px 0 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--green)}
+.brand svg{flex:none}
+.lane{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);
+  border:2px dashed var(--line);border-radius:999px;padding:6px 14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 18px}
+.tab{min-height:48px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+  font:inherit;font-weight:700;font-size:15px;padding:8px 10px;cursor:pointer;text-align:left;display:flex;gap:8px;align-items:center}
+.tab .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green-l);color:var(--green);
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tab[aria-selected="true"] .n{background:#fff;color:var(--green)}
+.tab:focus-visible,.btn:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:3px solid #7FB08F;outline-offset:2px}
+@media(min-width:760px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.panel{display:none}
+.panel.on{display:block}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 18px 24px;position:relative;
+  background-image:linear-gradient(to right,transparent 0,transparent 9px,var(--margin) 9px,var(--margin) 10px,transparent 10px)}
+@media(min-width:760px){.sheet{padding:30px 34px 34px 44px;
+  background-image:linear-gradient(to right,transparent 0,transparent 21px,var(--margin) 21px,var(--margin) 22px,transparent 22px)}}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pencil);margin-bottom:6px}
+h1{font-size:28px;line-height:1.2;color:var(--green-d);margin-bottom:12px}
+h2{font-size:23px;line-height:1.25;color:var(--green-d);margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+@media(min-width:760px){h1{font-size:38px}h2{font-size:27px}}
+p+p{margin-top:10px}
+.lead{font-size:19px}
+.grid{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.box{border:2px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.box.green{background:var(--green-l);border-color:#C9DDBF}
+.box.note{background:var(--amber-l);border-color:#EBD9A6}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;
+  background:var(--amber-l);color:var(--amber);border:1px solid #E5CF94;vertical-align:middle}
+.tag.g{background:var(--green-l);color:var(--green);border-color:#C9DDBF}
+ul{margin:8px 0 0;padding-left:20px}
+li+li{margin-top:6px}
+.big{font-size:34px;font-weight:800;color:var(--green);line-height:1.1}
+.small{font-size:14.5px;color:var(--soft)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.work{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.seg{display:inline-flex;border:2px solid var(--green);border-radius:14px;overflow:hidden;background:#fff}
+.seg button{min-width:64px;min-height:48px;border:0;background:transparent;font:inherit;font-weight:800;font-size:17px;color:var(--green);cursor:pointer;padding:0 16px}
+.seg button+button{border-left:2px solid var(--green)}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.check input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--green)}
+.stat{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.stat .v{font-size:30px;font-weight:800;color:var(--green);line-height:1.15}
+.stat .l{font-size:14px;color:var(--soft)}
+.bar{height:18px;background:#EFE7D3;border-radius:999px;position:relative;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--green);width:0;transition:width .25s}
+.bar b{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--amber)}
+.tblwrap{overflow-x:auto;margin-top:12px;border:2px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--pencil)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.hl td{background:var(--green-l);font-weight:700}
+details{border:2px solid var(--line);border-radius:16px;background:#fff;margin-top:12px}
+summary{list-style:none;cursor:pointer;min-height:56px;padding:12px 44px 12px 16px;font-weight:800;position:relative;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green)}
+details[open] summary::after{content:"\2212"}
+details .in{padding:0 16px 16px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.step .c{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.funnel{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:760px){.funnel{grid-template-columns:repeat(4,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;border:2px solid var(--green);
+  background:var(--green);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--green)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.wk{display:none}.wk.on{display:block}
+.scale{position:relative;height:20px;font-size:13px;color:var(--soft)}
+.scale span{position:absolute;top:2px}
+@media(max-width:560px){
+  #o-tbl{font-size:13.5px}
+  #o-tbl th,#o-tbl td{padding:8px 6px}
+  #o-tbl th{font-size:11px;letter-spacing:0;white-space:normal}
+  #o-tbl th:nth-child(2),#o-tbl td:nth-child(2),#o-tbl th:nth-child(3),#o-tbl td:nth-child(3){display:none}
+  .wrapok td.num,.wrapok th.num{white-space:normal}
+  .wrapok th,.wrapok td{padding:8px}
+}
+footer{margin-top:22px;font-size:13.5px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#1F5A3D"/><path d="M10 17.5l4.6 4.6L24 12.6" fill="none" stroke="#FAF4E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    iExecute.ai
+  </div>
+  <div class="lane">Option 2 of 5: Build and Teach</div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Pitch sections">
+  <button class="tab" role="tab" data-t="one"><span class="n">1</span>The idea</button>
+  <button class="tab" role="tab" data-t="buyer"><span class="n">2</span>Who buys</button>
+  <button class="tab" role="tab" data-t="offer"><span class="n">3</span>Offer and price</button>
+  <button class="tab" role="tab" data-t="first"><span class="n">4</span>First 3 clients</button>
+  <button class="tab" role="tab" data-t="plan"><span class="n">5</span>30-day plan</button>
+  <button class="tab" role="tab" data-t="math"><span class="n">6</span>Revenue and hours</button>
+  <button class="tab" role="tab" data-t="risk"><span class="n">7</span>Top 3 risks</button>
+  <button class="tab" role="tab" data-t="decide"><span class="n">8</span>Your decisions</button>
+</div>
+
+<!-- 1 -->
+<section class="panel sheet" id="p-one" role="tabpanel">
+  <div class="kicker">The business in one sentence</div>
+  <h1>iExecute teaches a company's own people to build and run their AI workflows, and the first one gets built in class.</h1>
+  <p class="lead">Sammy, the name already says it. The client is the one who says "I execute." So the product should be the client's ability to do that, with a working workflow as the proof they learned it.</p>
+
+  <div class="grid g3">
+    <div class="box green"><h3>What they buy</h3><p>A 16-week team program for up to six of their people. Workflow 1 is built together in class. Workflow 2 is built by them while you review.</p></div>
+    <div class="box green"><h3>What they keep</h3><p>Two running workflows, a team that can build a third without you, and the iExecute Workflow Builder credential for each person who finishes.</p></div>
+    <div class="box green"><h3>What you sell</h3><p>One price: <strong>$12,000 per team</strong>, paid as four monthly payments of $3,000. Then an optional $1,500 a month Practice Circle.</p></div>
+  </div>
+
+  <h2 style="margin-top:26px">Why this lane beats build-it-for-them</h2>
+  <div class="grid g2">
+    <div class="box"><h3>It fits the hours you have</h3><p>One live class serves every team in the program at once. Your tenth client adds minutes to your week, where a tenth custom build would add a project. See tab 6 for the math.</p></div>
+    <div class="box"><h3>It answers the side-business question</h3><p>Buyers will ask what happens when you are busy at your day job. Here the honest answer is good: their people run it. They do not depend on your availability.</p></div>
+    <div class="box"><h3>The work gets reused</h3><p>Every lesson, recording, and worksheet you make for the first group is used again by the next one. A custom build is sold once.</p></div>
+    <div class="box"><h3>It pays from a second budget</h3><p>Training money and consulting money usually sit in different places. A program with named learners and a credential can be paid for as staff development.</p></div>
+  </div>
+
+  <div class="box note" style="margin-top:14px"><p><strong>How the delivery model stays the same:</strong> you run discovery, the live class, the team calls, and the final review. AI agents draft the first version of each team's workflow, prepare practice exercises from each team's real process, check submitted work before you see it, and monitor running workflows.</p></div>
+  <div class="nav"><span></span><button class="btn" data-go="buyer">Next: who buys</button></div>
+</section>
+
+<!-- 2 -->
+<section class="panel sheet" id="p-buyer" role="tabpanel">
+  <div class="kicker">Who buys it and why now</div>
+  <h2>An operations leader who already paid for AI and has nothing running on it.</h2>
+  <div class="grid g2">
+    <div class="box">
+      <h3>The company</h3>
+      <ul>
+        <li>About 20 to 200 employees <span class="tag">assumption</span></li>
+        <li>Already pays for AI assistant licenses</li>
+        <li>No AI or automation specialist on staff, and no plan to hire one</li>
+        <li>Has repeat, rule-heavy work: intake, scheduling, quoting, follow-up, reporting, customer contact</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>The person who signs</h3>
+      <ul>
+        <li>Owner, COO, or head of operations or customer service</li>
+        <li>Can name the two or three people who "know how things really work"</li>
+        <li>Wants to own the result, and is wary of renting an outside expert forever</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:24px">Why now</h2>
+  <div class="grid g3">
+    <div class="box green"><h3>The licenses are up for renewal</h3><p>Someone will ask what the company got for the money. "Our team built two workflows and can build more" is a good answer.</p></div>
+    <div class="box green"><h3>They cannot hire the skill</h3><p>A small company is unlikely to recruit an automation engineer. Teaching three to six people they already trust is the practical route.</p></div>
+    <div class="box green"><h3>Their people know the process</h3><p>The hard part of a workflow is knowing the steps and the exceptions. Their staff already know that. They only lack the building method.</p></div>
+  </div>
+
+  <details>
+    <summary>Who this is not for</summary>
+    <div class="in"><ul>
+      <li>Companies that want it done for them with no staff time. This program needs about 3 hours a week from each learner <span class="tag">assumption</span>.</li>
+      <li>Companies with their own automation team. They do not need the teaching.</li>
+      <li>Anyone connected to your employer, its customers, or its vendors. Keep those out of the pipeline entirely.</li>
+    </ul></div>
+  </details>
+  <details>
+    <summary>Why they would pick you to teach it</summary>
+    <div class="in"><p>18+ years of enterprise contact center and automation engineering, including work inside a Fortune 500 financial services enterprise. U.S. Navy veteran. Based in Dallas-Fort Worth. And the proof you already planned: working software, shown live by the person on the call, who is also the person teaching the class.</p></div>
+  </details>
+  <div class="nav"><button class="btn ghost" data-go="one">Back</button><button class="btn" data-go="offer">Next: the offer</button></div>
+</section>
+
+<!-- 3 -->
+<section class="panel sheet" id="p-offer" role="tabpanel">
+  <div class="kicker">The offer and the price, with the math</div>
+  <h2>Three things to sell. One of them is the business.</h2>
+
+  <div class="grid g3">
+    <div class="box">
+      <span class="tag g">The way in</span>
+      <h3 style="margin-top:8px">Find the Hours workshop</h3>
+      <div class="big">$1,500</div>
+      <p class="small">One session of 2.5 hours, on site in DFW or remote.</p>
+      <ul>
+        <li>The team lists its repeat work and puts hours on each item</li>
+        <li>They leave with a ranked list and a one-page build plan for the top process</li>
+        <li>The full $1,500 is credited to the program if they enroll within 30 days</li>
+      </ul>
+    </div>
+    <div class="box green">
+      <span class="tag g">The business</span>
+      <h3 style="margin-top:8px">The Team Program</h3>
+      <div class="big">$12,000</div>
+      <p class="small">Per team of up to 6 learners. 4 monthly payments of $3,000. 16 weeks.</p>
+      <ul>
+        <li>Weekly 90-minute live class, remote, recorded</li>
+        <li>Weekly 45-minute private lab for each team</li>
+        <li>Workflow 1 built together, workflow 2 built by the team</li>
+        <li>Final review with you, then the credential</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag g">After</span>
+      <h3 style="margin-top:8px">Practice Circle</h3>
+      <div class="big">$1,500<span style="font-size:16px"> / month</span></div>
+      <p class="small">For teams that finished the program. Month to month.</p>
+      <ul>
+        <li>Monthly 90-minute group clinic</li>
+        <li>One private 45-minute review a month</li>
+        <li>Agents monitor their running workflows</li>
+        <li>New hires can take the recorded course and earn the credential</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:24px">The price math</h2>
+  <div class="work mono">
+    Program price = $12,000 per team<br>
+    Payments = 4 x $3,000 = $12,000<br>
+    Per learner (full team of 6) = $12,000 / 6 = $2,000<br>
+    Per learner per week = $2,000 / 16 weeks = $125<br>
+    Workshop credit: $1,500 paid first, so the first program payment is $3,000 - $1,500 = $1,500
+  </div>
+
+  <details>
+    <summary>What changed from your working prices, and why</summary>
+    <div class="in">
+      <div class="tblwrap"><table>
+        <tr><th>Working price</th><th>This version</th><th>Why</th></tr>
+        <tr><td>$7,000 for 1 workflow<br>$10,000 for up to 3<br>$15,000 for up to 5</td><td>$12,000 per team, 2 workflows</td><td>Per-workflow pricing sells your build time. Per-team pricing sells their ability. One price is also easier to say out loud and easier to approve.</td></tr>
+        <tr><td>Paid monthly over four months</td><td>Kept: 4 x $3,000</td><td>The program runs 16 weeks, so the payments now match the calendar.</td></tr>
+        <tr><td>Care at $1,500 or $3,000 a month</td><td>Practice Circle at $1,500 a month. The $3,000 tier is dropped.</td><td>A $3,000 care tier means you are operating their workflows, which is the dependence this lane is designed to remove.</td></tr>
+      </table></div>
+      <p class="small" style="margin-top:10px">Monthly cash per active program client is $3,000, compared with $2,500 for the $10,000 package ($10,000 / 4).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>The 16 weeks, as a workbook</summary>
+    <div class="in">
+      <div class="tblwrap"><table>
+        <tr><th>Week</th><th>What the team does</th></tr>
+        <tr><td>Before</td><td>Find the Hours workshop. Pick workflow 1.</td></tr>
+        <tr class="hl"><td colspan="2">Part 1: we build it together (weeks 1 to 8)</td></tr>
+        <tr><td>1</td><td>Write the process down, step by step, as it really happens</td></tr>
+        <tr><td>2</td><td>Define inputs, outputs, and what "done" means</td></tr>
+        <tr><td>3</td><td>First working version. Agents draft it, the team tests it</td></tr>
+        <tr><td>4</td><td>Checkpoint: it runs start to finish on real examples</td></tr>
+        <tr><td>5</td><td>Exceptions, and when a person must step in</td></tr>
+        <tr><td>6</td><td>Monitoring: how you know it ran and what to do when it did not</td></tr>
+        <tr><td>7</td><td>Run it for real, with supervision</td></tr>
+        <tr><td>8</td><td>Review workflow 1. Pick workflow 2.</td></tr>
+        <tr class="hl"><td colspan="2">Part 2: you build it, I review (weeks 9 to 16)</td></tr>
+        <tr><td>9 to 11</td><td>The team maps and drafts workflow 2. Class time becomes a clinic.</td></tr>
+        <tr><td>12</td><td>Checkpoint: workflow 2 runs on real examples</td></tr>
+        <tr><td>13 to 15</td><td>Exceptions, monitoring, live running, a written runbook</td></tr>
+        <tr><td>16</td><td>Final review with Sammy. Credential awarded to each learner who took part in a running workflow.</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>About the credential</summary>
+    <div class="in"><p>Working name: <strong>iExecute Workflow Builder</strong>. It is iExecute's own credential. It is not accredited by any outside body, and every page that mentions it should say so. It is earned by showing a running workflow at the final review, not by attendance.</p></div>
+  </details>
+  <div class="nav"><button class="btn ghost" data-go="buyer">Back</button><button class="btn" data-go="first">Next: first 3 clients</button></div>
+</section>
+
+<!-- 4 -->
+<section class="panel sheet" id="p-first" role="tabpanel">
+  <div class="kicker">How the first 3 clients are won</div>
+  <h2>Teach for free once, teach for $1,500 next, then fill the first group.</h2>
+  <p>The selling is done by teaching. Each step is a smaller version of the product, so buyers see what they are getting before the larger price comes up.</p>
+
+  <div class="funnel">
+    <div class="stat"><div class="v">30</div><div class="l">people you already know, invited</div></div>
+    <div class="stat"><div class="v">10</div><div class="l">attend the free session</div></div>
+    <div class="stat"><div class="v">4</div><div class="l">book a paid workshop</div></div>
+    <div class="stat"><div class="v">3</div><div class="l">enroll in the program</div></div>
+  </div>
+  <p class="small" style="margin-top:8px"><span class="tag">assumption</span> These four numbers are planning guesses, not results. If fewer convert, repeat steps 3 to 5 with the next 30 names.</p>
+
+  <div style="margin-top:14px">
+    <div class="step"><div class="c">1</div><div><h3>Write down 30 names</h3><p>Owners and operations leaders at small and mid-size companies you know personally or through people you trust. Nobody tied to your employer.</p></div></div>
+    <div class="step"><div class="c">2</div><div><h3>Build one demo workflow and record it</h3><p>A five-minute screen recording of a real workflow running, built on a process of your own. This is the proof: working software.</p></div></div>
+    <div class="step"><div class="c">3</div><div><h3>Hold a free 45-minute remote lunch session</h3><p>Working title: "You bought the AI licenses. What should you build first?" Show the demo live. Walk through how to find the process that burns the most hours.</p></div></div>
+    <div class="step"><div class="c">4</div><div><h3>Offer the Find the Hours workshop to everyone who came</h3><p>$1,500, credited in full to the program. Personal follow-up within one day. It fits one of your on-site blocks of two to three hours.</p></div></div>
+    <div class="step"><div class="c">5</div><div><h3>Send each team its one-page build plan and the program offer</h3><p>They have a ranked list with hours on it and a plan for the top item. The program is how they get it built.</p></div></div>
+    <div class="step"><div class="c">6</div><div><h3>Start the first group on a fixed date</h3><p>A start date gives people a reason to decide. The first group runs with as few as two teams.</p></div></div>
+  </div>
+
+  <div class="box note" style="margin-top:14px">
+    <h3>Founding group price (your call)</h3>
+    <p>Offer the first three teams $9,000 (4 x $2,250) in return for honest written feedback and permission to publish what they built. That costs 3 x $3,000 = $9,000 in total and buys the case studies you do not have yet. You can test the effect on tab 6.</p>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="offer">Back</button><button class="btn" data-go="plan">Next: 30-day plan</button></div>
+</section>
+
+<!-- 5 -->
+<section class="panel sheet" id="p-plan" role="tabpanel">
+  <div class="kicker">30-day launch plan</div>
+  <h2>Week by week. Tick things off as you go.</h2>
+  <p class="small"><span class="tag">assumption</span> The launch month needs about 12 to 15 hours a week from you, more than the steady state. Ticks are saved in this browser only.</p>
+  <div class="row" style="margin-top:14px">
+    <div class="seg" id="wkseg" aria-label="Choose week">
+      <button data-w="1" aria-pressed="true">Wk 1</button><button data-w="2">Wk 2</button><button data-w="3">Wk 3</button><button data-w="4">Wk 4</button>
+    </div>
+    <span class="small" id="wkprog"></span>
+  </div>
+
+  <div class="wk on" data-w="1">
+    <h3 style="margin-top:16px">Week 1 (days 1 to 7): set it up</h3>
+    <label class="check"><input type="checkbox" data-k="w1a"><span>Confirm your employment agreement allows outside teaching and consulting, and note what is off limits</span></label>
+    <label class="check"><input type="checkbox" data-k="w1b"><span>Pick the class night and two lab windows you can hold for 16 weeks</span></label>
+    <label class="check"><input type="checkbox" data-k="w1c"><span>Settle the price, the founding group price, and the credential name</span></label>
+    <label class="check"><input type="checkbox" data-k="w1d"><span>Write the list of 30 names</span></label>
+    <label class="check"><input type="checkbox" data-k="w1e"><span>Choose the process for your demo workflow and start building it</span></label>
+    <label class="check"><input type="checkbox" data-k="w1f"><span>Edit the draft home page copy into your own voice</span></label>
+  </div>
+  <div class="wk" data-w="2">
+    <h3 style="margin-top:16px">Week 2 (days 8 to 14): make the proof</h3>
+    <label class="check"><input type="checkbox" data-k="w2a"><span>Finish the demo workflow and record the five-minute walkthrough</span></label>
+    <label class="check"><input type="checkbox" data-k="w2b"><span>Write the Find the Hours worksheet (one page)</span></label>
+    <label class="check"><input type="checkbox" data-k="w2c"><span>Outline lessons for weeks 1 to 4 of the program</span></label>
+    <label class="check"><input type="checkbox" data-k="w2d"><span>Invite the 30 people to the free lunch session, one personal note each</span></label>
+    <label class="check"><input type="checkbox" data-k="w2e"><span>Have a simple program agreement drafted and reviewed</span></label>
+  </div>
+  <div class="wk" data-w="3">
+    <h3 style="margin-top:16px">Week 3 (days 15 to 21): teach in public</h3>
+    <label class="check"><input type="checkbox" data-k="w3a"><span>Run the free 45-minute lunch session and record it</span></label>
+    <label class="check"><input type="checkbox" data-k="w3b"><span>Follow up with every attendee within one day</span></label>
+    <label class="check"><input type="checkbox" data-k="w3c"><span>Book paid Find the Hours workshops</span></label>
+    <label class="check"><input type="checkbox" data-k="w3d"><span>Run the first paid workshop. This is the first dollar.</span></label>
+  </div>
+  <div class="wk" data-w="4">
+    <h3 style="margin-top:16px">Week 4 (days 22 to 30): fill the first group</h3>
+    <label class="check"><input type="checkbox" data-k="w4a"><span>Run the remaining workshops</span></label>
+    <label class="check"><input type="checkbox" data-k="w4b"><span>Send each team its one-page build plan and the program offer</span></label>
+    <label class="check"><input type="checkbox" data-k="w4c"><span>Sign teams and collect first payments</span></label>
+    <label class="check"><input type="checkbox" data-k="w4d"><span>Announce the start date, about two weeks out</span></label>
+    <label class="check"><input type="checkbox" data-k="w4e"><span>Finish lessons for weeks 1 and 2 so you start two weeks ahead</span></label>
+  </div>
+
+  <div class="box green" style="margin-top:16px">
+    <h3>Time to first dollar</h3>
+    <p>About 3 weeks <span class="tag">assumption</span>: one paid Find the Hours workshop ($1,500) booked from the free session in week 3. The first $3,000 program payments arrive around weeks 4 to 6, when the first group signs.</p>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="first">Back</button><button class="btn" data-go="math">Next: revenue and hours</button></div>
+</section>
+
+<!-- 6 -->
+<section class="panel sheet" id="p-math" role="tabpanel">
+  <div class="kicker">Monthly revenue and hours</div>
+  <h2>Pick a client count.</h2>
+  <div class="row">
+    <div class="seg" id="cseg" aria-label="Client count">
+      <button data-c="3">3</button><button data-c="5">5</button><button data-c="10" aria-pressed="true">10</button>
+    </div>
+    <label class="check" style="padding:0"><input type="checkbox" id="founding"><span>What if program teams pay the founding price ($2,250 a month)?</span></label>
+  </div>
+  <p class="small" id="mix" style="margin-top:8px"></p>
+
+  <div class="grid g3">
+    <div class="stat"><div class="v" id="o-rev"></div><div class="l">revenue per month</div></div>
+    <div class="stat"><div class="v" id="o-hrs"></div><div class="l">your hours per week, of which <strong id="o-live"></strong> are live with people</div>
+      <div class="bar" aria-hidden="true"><i id="o-bar"></i><b style="left:66.67%"></b><b style="left:100%"></b></div>
+      <div class="scale"><span style="left:0">0</span><span style="left:66.67%;transform:translateX(-50%)">10</span><span style="right:0">15 hours</span></div>
+    </div>
+    <div class="stat"><div class="v" id="o-rate"></div><div class="l">revenue per hour of your time</div></div>
+  </div>
+
+  <div class="work mono" id="o-work"></div>
+
+  <h3 style="margin-top:20px">All three, side by side</h3>
+  <div class="tblwrap"><table id="o-tbl"></table></div>
+
+  <details open>
+    <summary>The formulas and every input</summary>
+    <div class="in">
+      <div class="work mono" style="margin-top:0">
+        P = clients in the 16-week program<br>
+        C = clients in the Practice Circle<br><br>
+        Monthly revenue = P x $3,000 + C x $1,500<br><br>
+        Weekly hours = 2.5 (running the business)<br>
+        &nbsp;+ 2.5 if P &gt; 0 (one shared class: 1.5 live + 1.0 prep)<br>
+        &nbsp;+ 1.5 x P (each team: 0.75 lab + 0.5 reviewing work + 0.25 one-time sessions)<br>
+        &nbsp;+ 0.5 if C &gt; 0 (monthly clinic: about 2.2 hours a month)<br>
+        &nbsp;+ 0.3 x C (each Circle client: about 1.3 hours a month)<br><br>
+        Live hours = 1.5 if P &gt; 0, + 1.0 x P, + (1.5 if C &gt; 0, + 0.75 x C) x 12 / 52<br>
+        Revenue per hour = monthly revenue / (weekly hours x 52 / 12)
+      </div>
+      <ul class="small">
+        <li><span class="tag">assumption</span> Client mix: 3 clients = 3 in program. 5 clients = 3 in program, 2 in Circle. 10 clients = 4 in program, 6 in Circle.</li>
+        <li><span class="tag">assumption</span> The program is capped at 4 teams at a time, in one shared class. A new group starts when the last one ends.</li>
+        <li><span class="tag">assumption</span> One-time sessions per team: a 2.5-hour workshop plus a 1.5-hour final review = 4 hours / 16 weeks = 0.25 a week.</li>
+        <li><span class="tag">assumption</span> Running the business (calls with prospects, invoices, posting) takes 2.5 hours a week once launched.</li>
+        <li><span class="tag">assumption</span> Six Circle clients at the 10-client level means most graduates stay on. If fewer stay, revenue and hours both fall.</li>
+        <li>Not counted: workshop fees (they are credited to the program), tooling costs (assume a few hundred dollars a month, to be confirmed), and taxes.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>The hard truth about live teaching time</summary>
+    <div class="in">
+      <p>Teaching happens at set times on the calendar, and it cannot be moved to when you are free or handed to an agent. The answer here is the shared class.</p>
+      <div class="work mono">
+        If each of 4 teams had a private class: 4 x (2.5 + 1.5) = 16.0 hours a week<br>
+        With one shared class: 2.5 + 4 x 1.5 = 8.5 hours a week
+      </div>
+      <p style="margin-top:10px">That is why the cap is 4 teams and why there is no private-class option on the price list. If a buyer insists on a private class, the answer is no.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>An example week at 10 clients</summary>
+    <div class="in">
+      <p class="small"><span class="tag">example</span> Days and times are placeholders for you to set.</p>
+      <div class="tblwrap"><table class="wrapok">
+        <tr><th>When</th><th>What</th><th class="num">Live</th></tr>
+        <tr><td>Tue 6:30 to 8:00 pm</td><td>Live class, all program teams, recorded</td><td class="num">1.5 h</td></tr>
+        <tr><td>Wed lunch, Wed evening</td><td>Private labs, teams A and B, 45 minutes each</td><td class="num">1.5 h</td></tr>
+        <tr><td>Thu lunch, Thu evening</td><td>Private labs, teams C and D, 45 minutes each</td><td class="num">1.5 h</td></tr>
+        <tr><td>Mon lunch, most weeks</td><td>One or two Circle private reviews, 45 minutes each</td><td class="num">about 1.0 h</td></tr>
+        <tr><td>First Mon evening of the month</td><td>Circle group clinic, 90 minutes</td><td class="num">1.5 h monthly</td></tr>
+        <tr><td>Sat morning, as needed</td><td>On-site workshop or final review in one block of two to three hours; otherwise lesson prep and reviewing team work</td><td class="num">varies</td></tr>
+      </table></div>
+    </div>
+  </details>
+  <div class="nav"><button class="btn ghost" data-go="plan">Back</button><button class="btn" data-go="risk">Next: risks</button></div>
+</section>
+
+<!-- 7 -->
+<section class="panel sheet" id="p-risk" role="tabpanel">
+  <div class="kicker">The top 3 risks</div>
+  <h2>Tap each one to see how to handle it.</h2>
+  <details open>
+    <summary><span class="tag">1</span> The class calendar collides with your full-time job</summary>
+    <div class="in">
+      <p>A class is a promise to be in a certain place at a certain time for 16 weeks. A bad week at work, travel, or plain tiredness puts that promise at risk, and a missed class is seen by every client at once.</p>
+      <ul>
+        <li>One class night, fixed before anyone signs. Labs only inside two set windows.</li>
+        <li>Never more than one program group at a time, and never more than 4 teams.</li>
+        <li>Two planned skip weeks written into the agreement, so the 16 weeks sit inside an 18-week window.</li>
+        <li>Every class is recorded, and lessons are prepared two weeks ahead, so a recorded lesson can stand in for a live one in an emergency.</li>
+        <li>On-site time only for the workshop and the final review, each inside one block of two to three hours.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">2</span> Learners do not do the work, and the team finishes with nothing running</summary>
+    <div class="in">
+      <p>If a team finishes with no running workflow and no credential, the client is unhappy and you have no result to point to. This is the largest risk in the lane, because the outcome depends on people you do not manage.</p>
+      <ul>
+        <li>The agreement names a sponsor at the client and commits each learner to about 3 hours a week.</li>
+        <li>Agents draft the first version, so learners are improving and testing something that exists, not starting from an empty page.</li>
+        <li>Checkpoints at weeks 4 and 12. A team that is behind gets a direct call with the sponsor that week.</li>
+        <li>Workflow 1 is built together in class on purpose, so every team has one running workflow by week 8 even if part 2 goes slowly.</li>
+        <li>The credential is earned by showing a running workflow. Say that on day one.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">3</span> Buyers say "just build it for me," and the first group does not fill</summary>
+    <div class="in">
+      <p>Some buyers want the result with no staff time. A program is also a bigger ask than a project when you have no graduates to point to yet.</p>
+      <ul>
+        <li>The $1,500 workshop is a small first purchase that produces something useful on its own.</li>
+        <li>Start the first group with two teams if that is what you have. The hours work at any size from 1 to 4.</li>
+        <li>Use the founding price once, in return for publishable results.</li>
+        <li>For buyers who want it done for them, say plainly that this is a teaching program and wish them well. Taking custom builds on the side breaks the hours plan.</li>
+      </ul>
+    </div>
+  </details>
+  <p class="small" style="margin-top:14px">Also worth your attention, covered on the next tab: your employment agreement, how client data is handled, and insurance.</p>
+  <div class="nav"><button class="btn ghost" data-go="math">Back</button><button class="btn" data-go="decide">Next: your decisions</button></div>
+</section>
+
+<!-- 8 -->
+<section class="panel sheet" id="p-decide" role="tabpanel">
+  <div class="kicker">What Sammy must decide or provide</div>
+  <h2>Eleven items. Six are decisions, five are things only you can supply.</h2>
+  <p class="small" id="dprog"></p>
+  <h3 style="margin-top:14px">Decide</h3>
+  <label class="check"><input type="checkbox" data-k="d1"><span><strong>Price.</strong> $12,000 per team as proposed, and whether the first three teams get the $9,000 founding price.</span></label>
+  <label class="check"><input type="checkbox" data-k="d2"><span><strong>Class night and lab windows.</strong> Whether weekday lunch slots are realistic with your job. If not, labs move to evenings and Saturday morning.</span></label>
+  <label class="check"><input type="checkbox" data-k="d3"><span><strong>Credential name and wording.</strong> "iExecute Workflow Builder" is a working name. Decide whether to use the word "certified" at all.</span></label>
+  <label class="check"><input type="checkbox" data-k="d4"><span><strong>What tools you teach on.</strong> The AI licenses each client already owns, or one standard set you require. One standard set is far less prep.</span></label>
+  <label class="check"><input type="checkbox" data-k="d5"><span><strong>Caps.</strong> 4 teams per group and 6 learners per team are proposed. Lower them if the first group feels heavy.</span></label>
+  <label class="check"><input type="checkbox" data-k="d6"><span><strong>Data rule.</strong> Proposed: client data stays in the client's own accounts, and teams practice on sample data until week 7.</span></label>
+  <h3 style="margin-top:14px">Provide</h3>
+  <label class="check"><input type="checkbox" data-k="d7"><span><strong>Confirmation that your employment agreement allows this,</strong> and a list of anything it rules out.</span></label>
+  <label class="check"><input type="checkbox" data-k="d8"><span><strong>The 30 names.</strong></span></label>
+  <label class="check"><input type="checkbox" data-k="d9"><span><strong>A demo workflow</strong> built on a process that is yours to show.</span></label>
+  <label class="check"><input type="checkbox" data-k="d10"><span><strong>The business basics:</strong> entity, agreement, a way to take monthly payments, and insurance. Get professional advice on these.</span></label>
+  <label class="check"><input type="checkbox" data-k="d11"><span><strong>Your face and voice on recordings.</strong> The recorded course only works if you are willing to be on it.</span></label>
+
+  <div class="box green" style="margin-top:16px">
+    <h3>If you pick this option</h3>
+    <p>You are choosing to be a teacher with a fixed calendar, not a builder with a queue of projects. In return you get the version of iExecute that fits 10 clients into about 13 hours a week and leaves every client able to say the name of the company truthfully.</p>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="risk">Back</button><button class="btn ghost" data-go="one">Back to start</button></div>
+</section>
+
+<footer>Draft for Sammy Ray. Every figure marked "assumption" is an estimate to be tested, not a result.</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem('ix2-'+k);localStorage.setItem('ix2-'+k,v)}catch(e){return null}}
+
+  /* tabs */
+  function show(t){
+    $$('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
+    $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});
+  }
+  $$('.tab').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go);window.scrollTo(0,0)})});
+  show('one');
+
+  /* weeks */
+  $$('#wkseg button').forEach(function(b){b.addEventListener('click',function(){
+    $$('#wkseg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $$('.wk').forEach(function(w){w.classList.toggle('on',w.dataset.w===b.dataset.w)});
+  })});
+
+  /* checklists */
+  function progress(){
+    var w=$$('#p-plan input[data-k]'), d=$$('#p-decide input[data-k]');
+    $('#wkprog').textContent=w.filter(function(i){return i.checked}).length+' of '+w.length+' launch tasks done';
+    $('#dprog').textContent=d.filter(function(i){return i.checked}).length+' of '+d.length+' settled';
+  }
+  $$('input[data-k]').forEach(function(i){
+    i.checked=store(i.dataset.k)==='1';
+    i.addEventListener('change',function(){store(i.dataset.k,i.checked?'1':'0');progress()});
+  });
+  progress();
+
+  /* the model: every displayed number comes from these inputs */
+  var M={
+    mix:{3:{P:3,C:0},5:{P:3,C:2},10:{P:4,C:6}},
+    progMonthly:3000, foundingMonthly:2250, circleMonthly:1500,
+    business:2.5, classFixed:2.5, perTeam:1.5, circleFixed:0.5, perCircle:0.3,
+    classLive:1.5, teamLive:1.0, clinicLiveMonthly:1.5, circleLiveMonthly:0.75,
+    weeksPerMonth:52/12
+  };
+  function calc(n,founding){
+    var m=M.mix[n], pm=founding?M.foundingMonthly:M.progMonthly;
+    var rev=m.P*pm+m.C*M.circleMonthly;
+    var hrs=M.business+(m.P>0?M.classFixed:0)+M.perTeam*m.P+(m.C>0?M.circleFixed:0)+M.perCircle*m.C;
+    var live=(m.P>0?M.classLive:0)+M.teamLive*m.P+((m.C>0?M.clinicLiveMonthly:0)+M.circleLiveMonthly*m.C)/M.weeksPerMonth;
+    return {P:m.P,C:m.C,pm:pm,rev:rev,hrs:hrs,live:live,rate:rev/(hrs*M.weeksPerMonth)};
+  }
+  var usd=function(x){return '$'+Math.round(x).toLocaleString('en-US')}, h1=function(x){return x.toFixed(1)};
+  var count=10;
+  function render(){
+    var f=$('#founding').checked, r=calc(count,f);
+    $('#o-rev').textContent=usd(r.rev);
+    $('#o-hrs').textContent=h1(r.hrs);
+    $('#o-live').textContent=h1(r.live);
+    $('#o-rate').textContent=usd(r.rate);
+    $('#o-bar').style.width=Math.min(100,r.hrs/15*100)+'%';
+    $('#mix').textContent='At '+count+' clients: '+r.P+' in the program, '+r.C+' in the Practice Circle (assumption).';
+    $('#o-work').innerHTML=
+      'Revenue = '+r.P+' x '+usd(r.pm)+' + '+r.C+' x '+usd(M.circleMonthly)+' = '+usd(r.rev)+' a month<br>'+
+      'Hours = '+h1(M.business)+' + '+h1(r.P>0?M.classFixed:0)+' + '+h1(M.perTeam)+' x '+r.P+' + '+h1(r.C>0?M.circleFixed:0)+' + '+h1(M.perCircle)+' x '+r.C+' = '+h1(r.hrs)+' a week<br>'+
+      'Per hour = '+usd(r.rev)+' / ('+h1(r.hrs)+' x 52 / 12) = '+usd(r.rate);
+    var rows='<tr><th>Clients</th><th>Program</th><th>Circle</th><th class="num">Monthly revenue</th><th class="num">Weekly hours</th><th class="num">Live hours</th><th class="num">Per hour</th></tr>';
+    [3,5,10].forEach(function(n){var x=calc(n,f);
+      rows+='<tr'+(n===count?' class="hl"':'')+'><td>'+n+'</td><td>'+x.P+'</td><td>'+x.C+'</td><td class="num">'+usd(x.rev)+'</td><td class="num">'+h1(x.hrs)+'</td><td class="num">'+h1(x.live)+'</td><td class="num">'+usd(x.rate)+'</td></tr>'});
+    $('#o-tbl').innerHTML=rows;
+  }
+  $$('#cseg button').forEach(function(b){b.addEventListener('click',function(){
+    count=+b.dataset.c;
+    $$('#cseg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    render();
+  })});
+  $('#founding').addEventListener('change',render);
+  render();
+})();
+</script>
+</body>
+</html>

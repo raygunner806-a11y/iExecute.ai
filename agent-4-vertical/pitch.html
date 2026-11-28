@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai | Pitch 4: HVAC Front Desk Pack</title>
+<style>
+:root{
+  --bg:#16181b; --panel:#1e2125; --panel2:#262a2f; --line:#383d45;
+  --text:#ebe9e4; --muted:#a6abb2; --accent:#ff6b1a; --accent-ink:#16181b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px;letter-spacing:.2px}
+.brand b{color:var(--accent)}
+.sku{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 22px}
+nav.tabs button{min-height:46px;padding:6px 4px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;font:600 13px var(--sans);cursor:pointer}
+nav.tabs button .n{display:block;font:11px var(--mono);color:var(--muted);opacity:.8}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.tabs button[aria-selected="true"] .n{color:var(--accent-ink)}
+@media(min-width:820px){nav.tabs{grid-template-columns:repeat(9,1fr)}}
+section.tab{display:none}
+section.tab.on{display:block}
+h1{font-size:26px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:20px;margin:28px 0 10px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted)}
+.label{font:12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 14px}
+.box.hot{border-color:var(--accent)}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec th,.spec td{text-align:left;padding:9px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.spec th{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:400;width:38%}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.num{font:700 30px var(--mono);color:var(--text);line-height:1.1}
+.num small{font-size:14px;color:var(--muted);font-weight:400}
+.tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:2px 6px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.tag.grey{border-color:var(--line);color:var(--muted)}
+button.card,button.pick,.seg button{font-family:var(--sans);cursor:pointer}
+button.card{display:block;width:100%;text-align:left;min-height:64px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font-size:15px}
+button.card .id{font:11px var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+button.card svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;float:right}
+button.card.on{border-color:var(--accent);background:var(--panel2);box-shadow:inset 0 3px 0 var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{min-height:46px;min-width:64px;padding:8px 16px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:15px}
+.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+ul.clean{margin:0 0 12px;padding-left:20px}
+ul.clean li{margin-bottom:6px}
+.formula{font:13px/1.6 var(--mono);background:#111315;border:1px solid var(--line);border-radius:6px;padding:12px;overflow-wrap:anywhere;margin:0 0 12px}
+.formula b{color:var(--accent);font-weight:600}
+.bar{height:14px;background:#111315;border:1px solid var(--line);border-radius:7px;position:relative;margin:8px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:7px}
+.bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);opacity:.6}
+.barlab{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:560px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+details[open]{border-color:var(--accent)}
+summary{min-height:52px;padding:14px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 18px var(--mono);color:var(--accent);width:16px;flex:none}
+details[open] summary::before{content:"\2212"}
+details .in{padding:0 16px 14px 42px}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 8px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.check.done{opacity:.6}
+.step{display:flex;gap:12px}
+.step .k{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font:700 14px var(--mono);display:flex;align-items:center;justify-content:center}
+.assume{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:4px 0 4px 10px;margin:0 0 12px}
+.win td:first-child,.win th:first-child{color:var(--accent)}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><b>i</b>Execute.ai <span class="muted" style="font-weight:400">/ Sammy Ray</span></div>
+  <div class="sku">Pitch 4 of 5 &middot; One vertical, one product &middot; Draft</div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Pitch sections"></nav>
+
+<!-- 1 OVERVIEW -->
+<section class="tab" id="t-overview">
+  <p class="label">The business in one sentence</p>
+  <h1>iExecute.ai installs one prebuilt product, the HVAC Front Desk Pack, in Dallas-Fort Worth heating and air companies, then teaches the office to run it.</h1>
+  <p class="lead muted">Five workflows that catch missed calls, follow up on open quotes, fill the tune-up calendar, ask for reviews, and send the owner one scoreboard every morning. Same box for every shop. Only the settings change.</p>
+  <div class="grid g2">
+    <div class="box hot">
+      <p class="label">Spec sheet</p>
+      <table class="spec">
+        <tr><th>Product</th><td>HVAC Front Desk Pack <span class="tag grey">IX-HVAC-5</span></td></tr>
+        <tr><th>Buyer</th><td>Owner of a DFW residential HVAC company, roughly 8 to 40 people <span class="tag">assumption</span></td></tr>
+        <tr><th>In the box</th><td>5 workflows, 2 training sessions, 5 one-page playbooks</td></tr>
+        <tr><th>Install time</th><td>30 days, about 14 of Sammy's hours <span class="tag">assumption</span></td></tr>
+        <tr><th>Price</th><td>$2,500 a month for 4 months, then $1,500 a month</td></tr>
+        <tr><th>On site</th><td>One visit of 2 to 3 hours. Everything else remote.</td></tr>
+        <tr><th>Goal</th><td>10 shops, one new install a month</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <p class="label">At 10 shops, no new sales</p>
+      <div class="num" id="ov-rev"></div>
+      <p class="muted">recurring revenue a month, for about <span id="ov-hrs"></span> hours a week of Sammy's time. Both figures come from the formulas on the Numbers tab.</p>
+      <p class="label" style="margin-top:18px">Why one product</p>
+      <ul class="clean">
+        <li>Sammy has 10 to 15 hours a week. Custom work for every client does not fit in that.</li>
+        <li>HVAC shops run the same front office from company to company, so the second install reuses the first.</li>
+        <li>The front office is phones, scheduling, and follow-up, which is what Sammy has done for 18+ years.</li>
+        <li>The owner still says "I execute." They own the accounts and the playbooks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 BUYER -->
+<section class="tab" id="t-buyer">
+  <p class="label">Who buys it and why now</p>
+  <h1>The owner of a residential heating and air company who is still the backup for the phones.</h1>
+  <div class="grid g2">
+    <div class="box">
+      <h3>Who</h3>
+      <ul class="clean">
+        <li>Owner-run residential service and replacement shop in DFW.</li>
+        <li>Roughly 8 to 40 people, with 1 to 4 in the office <span class="tag">assumption</span>.</li>
+        <li>Already pays for field service software and a phone system.</li>
+        <li>Nobody on staff whose job is automation.</li>
+      </ul>
+      <h3>What hurts</h3>
+      <ul class="clean">
+        <li>Calls that hit voicemail after 5 pm and on weekends.</li>
+        <li>Quotes for new systems that nobody follows up on.</li>
+        <li>Tune-up customers who drift away because no one reminded them.</li>
+        <li>Happy customers who never get asked for a review.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Why now</h3>
+      <ul class="clean">
+        <li><b>They already bought the tools.</b> Most shops pay for software with texting and reminder features that nobody switched on. That is the iExecute problem in a single industry: licenses bought, nothing built.</li>
+        <li><b>The calendar helps.</b> It is late November. Winter is the slower stretch for owners to look at the office before spring tune-ups and a Texas summer.</li>
+        <li><b>One job pays for it.</b> A replacement system is a large ticket, so one recovered job is easy for the owner to compare to the price. Sammy should confirm typical ticket sizes on discovery calls <span class="tag">assumption</span>.</li>
+        <li><b>They take calls early.</b> Owners are reachable before 8 am and after 5 pm, which is when Sammy is free.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Why HVAC beat the runners-up</h2>
+  <p class="muted">Scores are 1 to 5 and are judgment calls made for this pitch, not measured data. Tap an industry for the reasoning.</p>
+  <div class="seg" id="indseg"></div>
+  <div class="box" id="indbox"></div>
+  <div class="tw"><table class="spec" id="indtable"></table></div>
+</section>
+
+<!-- 3 PACK -->
+<section class="tab" id="t-pack">
+  <p class="label">What is in the box</p>
+  <h1>HVAC Front Desk Pack: five workflows, built once, configured per shop.</h1>
+  <p class="muted">Tap a workflow to see what it does and what changes from client to client.</p>
+  <div class="grid g5" id="wfcards"></div>
+  <div class="box hot" id="wfdetail" style="margin-top:12px"></div>
+  <div class="grid g2">
+    <div class="box">
+      <h3>Also in the box</h3>
+      <ul class="clean">
+        <li>A setup worksheet the office fills in once (hours, service area, who gets alerts).</li>
+        <li>Two one-hour training sessions for the owner and the office lead.</li>
+        <li>A one-page playbook for each workflow, written for the person at the front desk.</li>
+        <li>Accounts in the client's name. If they leave, they keep everything.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Not in the box, on purpose</h3>
+      <ul class="clean">
+        <li>No AI voice answering the phone in version one. Text-back is simpler to trust and to test.</li>
+        <li>No custom workflows. If a shop needs something outside the five, the answer is "not yet."</li>
+        <li>No replacing their field service software. The pack sits beside it.</li>
+        <li>No cold marketing texts. The pack only writes to people who called or are already customers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PRICE -->
+<section class="tab" id="t-price">
+  <p class="label">The offer and the price</p>
+  <h1>One box, one price: $2,500 a month for four months, then $1,500 a month.</h1>
+  <div class="grid g3">
+    <div class="box hot">
+      <p class="label">Install</p>
+      <div class="num">$10,000</div>
+      <p class="muted">4 payments of $2,500. First payment at signing. All five workflows live within 30 days.</p>
+    </div>
+    <div class="box">
+      <p class="label">Care, from month 5</p>
+      <div class="num">$1,500<small> / month</small></div>
+      <p class="muted">Monitoring, seasonal changes, a monthly 30-minute review, next-business-day fixes. Month to month.</p>
+    </div>
+    <div class="box">
+      <p class="label">Founding rate, first 3 shops</p>
+      <div class="num">$1,500<small> / month</small></div>
+      <p class="muted">Flat from day one, in return for permission to publish their real numbers and take one reference call.</p>
+    </div>
+  </div>
+  <h2>The math</h2>
+  <div class="formula">
+    Standard client, year one = 4 &times; $2,500 + 8 &times; $1,500 = <b>$22,000</b><br>
+    Founding client, year one = 12 &times; $1,500 = <b>$18,000</b><br>
+    Every year after = 12 &times; $1,500 = <b>$18,000</b> per client
+  </div>
+  <div class="grid g2">
+    <div class="box">
+      <h3>What changed from the working prices, and why</h3>
+      <table class="spec">
+        <tr><th>Was</th><td>$7,000 / $10,000 / $15,000 for 1, 3, or 5 workflows</td></tr>
+        <tr><th>Now</th><td>$10,000 for the full five. No tiers.</td></tr>
+        <tr><th>Why lower</th><td>Prebuilt costs about 14 hours to install against about 40 for five custom workflows <span class="tag">assumption</span>. $10,000 / 14 h = $714 an hour. $15,000 / 40 h = $375 an hour.</td></tr>
+        <tr><th>Why no tiers</th><td>Tiers invite scoping talks. A box has one price and the owner can say yes on the first call.</td></tr>
+        <tr><th>Kept</th><td>Four monthly payments. Care at $1,500.</td></tr>
+        <tr><th>Dropped</th><td>The $3,000 care tier. One product, one care plan.</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h3>What the owner weighs it against <span class="tag">example</span></h3>
+      <p class="muted">Illustrative numbers only. On a real call Sammy uses the owner's own figures.</p>
+      <div class="formula">
+        8 missed calls a week<br>
+        &times; 25% that would have booked<br>
+        &times; $400 average service ticket<br>
+        &times; 4.33 weeks a month<br>
+        = <b>$3,464</b> a month in booked work
+      </div>
+      <p class="muted">That example leaves out replacement quotes and tune-ups, which the other workflows handle.</p>
+      <h3>Client's own running costs</h3>
+      <p class="muted">Texting and phone usage are billed to the client's own accounts, not marked up. Expect a modest monthly amount that depends on volume; Sammy quotes it after the worksheet <span class="tag">assumption</span>.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>The promise</h3>
+    <p>All five workflows live within 30 days of the accounts being connected, or payments pause until they are. Sammy must approve this before it goes on the site.</p>
+  </div>
+</section>
+
+<!-- 5 FIRST 3 -->
+<section class="tab" id="t-first3">
+  <p class="label">How the first 3 clients are won</p>
+  <h1>Let them call the demo line. The product does the selling.</h1>
+  <p class="assume">Funnel assumption, to be replaced with real counts: 40 names &rarr; 10 conversations &rarr; 5 demos &rarr; 3 founding clients, across about 10 weeks.</p>
+  <div id="steps"></div>
+</section>
+
+<!-- 6 30 DAYS -->
+<section class="tab" id="t-plan">
+  <p class="label">30-day launch plan</p>
+  <h1>Four weeks, 12 hours a week, 48 hours total.</h1>
+  <p class="muted">34 hours go to building the pack. 14 go to finding the first client. Tap a week.</p>
+  <div class="seg" id="weekseg"></div>
+  <div class="box hot" id="weekbox"></div>
+  <div class="tw"><table class="spec" id="weektable"></table></div>
+  <p class="assume">Assumption: AI agents do the build work under Sammy's direction, so his hours are design, review, and testing. If the build runs long, week 4 selling still happens and hardening continues during the first install.</p>
+</section>
+
+<!-- 7 NUMBERS -->
+<section class="tab" id="t-numbers">
+  <p class="label">Monthly revenue and hours</p>
+  <h1>Pick a client count.</h1>
+  <div class="seg" id="nseg" aria-label="Number of clients"></div>
+  <div class="seg" id="mseg" aria-label="Mode"></div>
+  <p class="muted" id="modeNote"></p>
+  <div class="grid g3">
+    <div class="box hot"><p class="label">Revenue / month</p><div class="num" id="o-rev"></div><p class="muted" id="o-net"></p></div>
+    <div class="box"><p class="label">Sammy's hours / week</p><div class="num" id="o-wk"></div>
+      <div class="bar"><i id="o-bar"></i><s style="left:66.67%"></s></div>
+      <div class="barlab"><span>0</span><span>10 h</span><span>15 h</span></div></div>
+    <div class="box"><p class="label">Revenue per hour worked</p><div class="num" id="o-rate"></div><p class="muted" id="o-mo"></p></div>
+  </div>
+  <h2>The formulas, with this selection filled in</h2>
+  <div class="formula" id="o-formula"></div>
+  <h2>All six cases</h2>
+  <div class="tw"><table class="spec" id="alltable"></table></div>
+  <h2>Assumptions behind every number</h2>
+  <div class="grid g2">
+    <div class="box">
+      <table class="spec">
+        <tr><th>Install price</th><td>$2,500 a month for 4 months (clients 4 and up)</td></tr>
+        <tr><th>Founding price</th><td>$1,500 a month flat (clients 1 to 3)</td></tr>
+        <tr><th>Care price</th><td>$1,500 a month from month 5</td></tr>
+        <tr><th>Pace</th><td>One new install a month while growing</td></tr>
+        <tr><th>Retention</th><td>Every client stays on care. Each one who leaves removes $1,500 a month.</td></tr>
+        <tr><th>Tools cost</th><td>$300 + $60 per client a month, paid by Sammy <span class="tag">assumption</span></td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <table class="spec">
+        <tr><th>Install hours</th><td>20 h each for clients 1 to 3, 14 h each after <span class="tag">assumption</span></td></tr>
+        <tr><th>Care hours</th><td>3 h per client per month <span class="tag">assumption</span></td></tr>
+        <tr><th>Sales and admin</th><td>12 h a month growing, 4 h a month holding <span class="tag">assumption</span></td></tr>
+        <tr><th>Weeks per month</th><td>4.33</td></tr>
+        <tr><th>One-time build</th><td>34 h before client one + 6 extra hours on each of the first 3 installs = 52 h</td></tr>
+        <tr><th>Against custom</th><td>40 h custom &minus; 14 h pack = 26 h saved per client, so 52 h is earned back by the second standard install <span class="tag">assumption</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="box"><h3>Where 14 install hours go</h3>
+      <table class="spec">
+        <tr><th>1.0 h</th><td>Discovery call</td></tr>
+        <tr><th>2.0 h</th><td>Review the setup worksheet</td></tr>
+        <tr><th>2.0 h</th><td>Connect accounts, start number registration</td></tr>
+        <tr><th>3.0 h</th><td>Review the agent-built configuration, run test calls</td></tr>
+        <tr><th>2.5 h</th><td>One on-site visit</td></tr>
+        <tr><th>2.0 h</th><td>Two training sessions</td></tr>
+        <tr><th>1.5 h</th><td>Go-live watch and final review</td></tr>
+      </table></div>
+    <div class="box"><h3>Where 3 care hours go</h3>
+      <table class="spec">
+        <tr><th>1.0 h</th><td>Read scoreboards and agent alerts</td></tr>
+        <tr><th>1.0 h</th><td>Monthly 30-minute call, with prep</td></tr>
+        <tr><th>1.0 h</th><td>Template and seasonal changes</td></tr>
+      </table>
+      <p class="muted" style="margin-top:10px">Monitoring itself is done by AI agents. Sammy reads what they flag.</p></div>
+  </div>
+</section>
+
+<!-- 8 RISKS -->
+<section class="tab" id="t-risks">
+  <p class="label">Top 3 risks</p>
+  <h1>What could sink this, and what to do about each.</h1>
+  <details open>
+    <summary>1. "My software already does that." The biggest one.</summary>
+    <div class="in">
+      <p>Field service platforms and answering services already sell text-back, reminders, and review requests. An owner can fairly ask why they need a pack.</p>
+      <p><b>How to handle it</b></p>
+      <ul class="clean">
+        <li>Agree with them. Then ask whether it is switched on, tuned, and reporting. The sale is that it gets set up, measured, and taught, which is what did not happen with the licenses they already have.</li>
+        <li>Where their software has the feature, the pack turns that feature on and wires it into the Morning Scoreboard, and does not rebuild it.</li>
+        <li>Lead with the scoreboard. One morning message with yesterday's numbers is the part the owner does not have.</li>
+        <li>Watch for it in the first 10 conversations. If most owners already have all five running well, change industry before building more.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>2. Texting rules and carrier registration</summary>
+    <div class="in">
+      <p>Business texting in the U.S. requires registering the sender with carriers and following consent and opt-out rules. Registration can take days to weeks <span class="tag">assumption</span>, and mistakes carry legal exposure for the client.</p>
+      <p><b>How to handle it</b></p>
+      <ul class="clean">
+        <li>Start registration on day one of every install, in the client's own name.</li>
+        <li>Text only people who called the shop or are existing customers. No purchased lists.</li>
+        <li>Opt-out handling is built into every workflow and tested before go-live.</li>
+        <li>Pay an attorney once to review the standard templates and the client agreement. Budget $500 to $1,500 <span class="tag">assumption</span>.</li>
+        <li>Email is the fallback channel while a number is pending.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>3. One person with a full-time job</summary>
+    <div class="in">
+      <p>A shop's phones matter most at 7 pm in July. Sammy is at work during the day and cannot be on call. Each shop's software is also a little different, which can turn a 14-hour install into 30.</p>
+      <p><b>How to handle it</b></p>
+      <ul class="clean">
+        <li>Fail safe by design: if a workflow stops, calls go to voicemail exactly as they do today. Nothing gets worse than before.</li>
+        <li>Monitoring agents watch every workflow and alert Sammy and the office lead.</li>
+        <li>Promise next-business-day fixes in writing. Never promise instant.</li>
+        <li>Support two field service systems at launch and say no to the rest for now.</li>
+        <li>One install a month, hard stop at 10 clients until the hours on the Numbers tab are proven.</li>
+        <li>The playbooks let the office handle small changes without Sammy.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- 9 DECISIONS -->
+<section class="tab" id="t-decide">
+  <p class="label">What Sammy must decide or provide</p>
+  <h1>Ten items. <span id="dcount" class="muted"></span></h1>
+  <p class="muted">Tap to tick off. Ticks are not saved when the page closes.</p>
+  <div id="decisions"></div>
+</section>
+
+<footer>iExecute.ai &middot; Sammy Ray &middot; Draft for review. Every figure marked as an assumption or example is an estimate, not a result. No clients, results, or testimonials are claimed anywhere in this file.</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+var esc=function(s){return String(s)};
+
+/* ---------- tabs ---------- */
+var TABS=[['overview','Overview'],['buyer','Buyer'],['pack','The Pack'],['price','Price'],['first3','First 3'],['plan','30 Days'],['numbers','Numbers'],['risks','Risks'],['decide','Decide']];
+var nav=$('tabs');
+TABS.forEach(function(t,i){
+  var b=document.createElement('button');
+  b.setAttribute('role','tab');b.id='tab-'+t[0];b.dataset.t=t[0];
+  b.innerHTML='<span class="n">0'+(i+1)+'</span>'+t[1];
+  b.onclick=function(){show(t[0])};
+  nav.appendChild(b);
+});
+function show(id){
+  TABS.forEach(function(t){
+    $('t-'+t[0]).classList.toggle('on',t[0]===id);
+    $('tab-'+t[0]).setAttribute('aria-selected',t[0]===id?'true':'false');
+  });
+  window.scrollTo(0,0);
+}
+
+/* ---------- industries ---------- */
+var CRIT=['Fit with Sammy\'s background','DFW density','Same process shop to shop','Ability to pay','Remote delivery','Light compliance load'];
+var IND=[
+ {n:'HVAC',full:'Residential HVAC companies',s:[5,5,5,4,5,4],why:'The front office is a small contact center: inbound calls, booking, dispatch, follow-up. Every shop runs it the same way. North Texas heat makes air conditioning a necessity, so there are many shops within driving distance. One replacement job is a large ticket. Nothing in the work needs Sammy on site beyond one visit. Texting rules apply but there is no health or legal-privilege data.'},
+ {n:'Dental',full:'Dental practices',s:[4,5,4,4,4,2],why:'Strong on recalls and scheduling, and there are plenty of practices. It lost because patient information brings health privacy obligations that a one-person side business should not take on first, and because practice software is often closed, which makes each install slower.'},
+ {n:'Injury law',full:'Personal injury law firms',s:[4,4,3,5,4,2],why:'Intake is worth a lot per case and firms can pay. It lost because lawyer advertising and solicitation rules shape every message, intake vendors already crowd the space, and each firm runs intake differently enough that one box would not fit many.'},
+ {n:'Property mgmt',full:'Residential property managers',s:[4,4,3,3,5,4],why:'Maintenance requests and leasing calls are repetitive and remote-friendly. It lost because margins are thinner, the pain is spread across tenants and owners so nobody feels it sharply, and processes vary by portfolio type.'}
+];
+function total(a){return a.reduce(function(x,y){return x+y},0)}
+var indseg=$('indseg');
+IND.forEach(function(d,i){
+  var b=document.createElement('button');b.textContent=d.n;b.onclick=function(){pickInd(i)};indseg.appendChild(b);
+});
+function pickInd(i){
+  [].forEach.call(indseg.children,function(b,j){b.classList.toggle('on',i===j)});
+  var d=IND[i];
+  $('indbox').innerHTML='<h3>'+d.full+' <span class="tag'+(i?' grey':'')+'">'+total(d.s)+' / 30'+(i?'':' &middot; chosen')+'</span></h3><p style="margin:0">'+d.why+'</p>';
+}
+(function(){
+  var h='<tr><th>Criterion</th>'+IND.map(function(d){return '<th>'+d.n+'</th>'}).join('')+'</tr>';
+  CRIT.forEach(function(c,ci){h+='<tr><td>'+c+'</td>'+IND.map(function(d){return '<td>'+d.s[ci]+'</td>'}).join('')+'</tr>'});
+  h+='<tr><td><b>Total of 30</b></td>'+IND.map(function(d,i){return '<td><b'+(i?'':' style="color:var(--accent)"')+'>'+total(d.s)+'</b></td>'}).join('')+'</tr>';
+  $('indtable').innerHTML=h;
+  [].forEach.call($('indtable').querySelectorAll('th'),function(th){th.style.width='auto'});
+})();
+
+/* ---------- workflows ---------- */
+var ICON={
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>',
+ chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'
+};
+var WF=[
+ {id:'WF-01',n:'Missed-Call Catch',ic:'phone',does:'When a call to the shop goes unanswered, the caller gets a text from the shop, designed to arrive in under a minute. It asks what is wrong, the address, and how urgent it is. Routine jobs get a booking link. No-cooling and no-heat calls alert the on-call tech.',trig:'A missed or after-hours call on the main line.',same:['The conversation flow and the questions','Emergency detection rules','Opt-out handling','Logging every caught call to the scoreboard'],cfg:['Business hours and holidays','Service area ZIP codes','Who is on call and how to reach them','Booking link or calendar','Shop name and tone of voice']},
+ {id:'WF-02',n:'Quote Chase',ic:'doc',does:'Every open quote for a repair or a new system gets a short, polite follow-up on a set schedule. When the customer replies, the message goes straight to the person who wrote the quote. The sequence stops the moment the job is sold or declined.',trig:'A quote marked open in the shop\'s software, or a daily export of open quotes.',same:['Follow-up timing: day 2, day 5, day 12','Stop rules on sold, declined, or opt-out','Reply routing','Open-quote dollars on the scoreboard'],cfg:['Where open quotes come from','Who gets the replies','Whether financing is mentioned','Minimum quote size to follow up on','Wording approved by the owner']},
+ {id:'WF-03',n:'Tune-Up Recall',ic:'cal',does:'Twice a year, maintenance-plan members and past customers get a reminder to book a tune-up, with a link to pick a time. People who do not respond get one more nudge. People who book drop out of the list.',trig:'The spring and fall dates the shop chooses.',same:['Reminder and nudge sequence','Removing people once they book','Opt-out handling','Booked tune-ups on the scoreboard'],cfg:['Customer list source','Spring and fall start dates','How many tune-up slots per day','Plan price and renewal wording','Which customers to leave out']},
+ {id:'WF-04',n:'Job Wrap-Up',ic:'star',does:'When a job is closed, the customer gets a thank-you and one question: how did we do? Happy answers get the shop\'s review link. Unhappy answers go to the owner or manager the same day, so the shop can call before a public review appears.',trig:'A job marked complete.',same:['The one-question check','Routing of unhappy replies','One request per job, no nagging','Review requests and replies on the scoreboard'],cfg:['Review link','Who gets unhappy-reply alerts','Delay after job close','Job types to skip','Technician name in the message or not']},
+ {id:'WF-05',n:'Morning Scoreboard',ic:'chart',does:'One message to the owner every morning: calls missed and caught yesterday, jobs booked from them, open quotes and their dollar total, tune-ups booked, review requests sent and answered. This is how the owner sees the pack working, and how Sammy checks on it remotely.',trig:'Every morning at the time the owner picks.',same:['The metrics and layout','Weekly and monthly roll-ups','Alert if any workflow went quiet'],cfg:['Who receives it','Delivery time and channel','Which numbers come first','Targets the owner wants to see against']}
+];
+var cards=$('wfcards');
+WF.forEach(function(w,i){
+  var b=document.createElement('button');b.className='card';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[w.ic]+'</svg><span class="id">'+w.id+'</span>'+w.n;
+  b.onclick=function(){pickWf(i)};cards.appendChild(b);
+});
+function li(a){return '<ul class="clean">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function pickWf(i){
+  [].forEach.call(cards.children,function(b,j){b.classList.toggle('on',i===j)});
+  var w=WF[i];
+  $('wfdetail').innerHTML='<p class="label">'+w.id+'</p><h3 style="font-size:20px">'+w.n+'</h3><p>'+w.does+'</p>'+
+   '<table class="spec"><tr><th>Starts when</th><td>'+w.trig+'</td></tr></table>'+
+   '<div class="grid g2" style="margin-top:12px"><div><p class="label">Same for every shop</p>'+li(w.same)+'</div><div><p class="label">Configured per client</p>'+li(w.cfg)+'</div></div>';
+}
+
+/* ---------- first 3 steps ---------- */
+var STEPS=[
+ ['Stand up the demo line','A phone number for a made-up shop, clearly named as a demo. Anyone can call it, let it ring, and get the text-back on their own phone. Working software is the proof, built by the person on the call.'],
+ ['Build a list of 40','DFW residential HVAC companies, owner-run, roughly 8 to 40 people. Sammy builds the list. Signs of fit: reviews that mention trouble reaching the office, or a main line that goes to voicemail after hours.'],
+ ['Start with warm paths','The company that services Sammy\'s own home. Contractors used by friends and neighbors. Veteran-owned business groups in DFW. Local trade association chapter meetings. Supply house counters. Ask for a 20-minute look, not a sale.'],
+ ['Run the missed-call check on cold names','Call the main line once, after hours. If it goes to voicemail, send the owner one short, honest note: who Sammy is, when he called, what a caller would have received with the pack, and the demo number. One note, one follow-up a week later, then stop.'],
+ ['Give a 20-minute demo','By phone or video, before 8 am or after 5 pm. The owner calls the demo line. Sammy asks for three numbers: missed calls a week, open quotes right now, and tune-up customers who have lapsed.'],
+ ['Make the founding offer','Three spots at $1,500 a month flat. In return: permission to publish the shop\'s real scoreboard numbers and one reference call. Live in 30 days or payments pause.'],
+ ['Install one a month and publish the numbers','Client one\'s real results, shared with permission, become the proof for clients two and three, and then for the standard price from client four on. Until those results exist, the site shows no results at all.']
+];
+$('steps').innerHTML=STEPS.map(function(s,i){
+  return '<details'+(i===0?' open':'')+'><summary>Step '+(i+1)+': '+s[0]+'</summary><div class="in"><p style="margin:0">'+s[1]+'</p></div></details>';
+}).join('');
+
+/* ---------- 30-day plan ---------- */
+var WEEKS=[
+ {t:'Build the core',build:12,sell:0,items:['Build WF-01 Missed-Call Catch and WF-05 Morning Scoreboard against a demo shop.','Set up the demo line.','Sammy: confirm employer outside-work policy, form the business entity, open tool accounts.'],out:'A demo number that texts back.'},
+ {t:'Finish the box',build:10,sell:2,items:['Build WF-02 Quote Chase, WF-03 Tune-Up Recall, WF-04 Job Wrap-Up.','Write the setup worksheet.','Send text templates and the agreement for attorney review.','Start the list of 40.'],out:'All five workflows run on demo data.'},
+ {t:'Test and start talking',build:8,sell:4,items:['Try to break it: wrong numbers, opt-outs, duplicate calls, holidays.','Write the five one-page playbooks.','Warm paths first, then the first 10 missed-call notes.','Sammy decides whether the home page goes live.'],out:'A tested pack and the first conversations.'},
+ {t:'Demos and the first yes',build:4,sell:8,items:['Run demos before 8 am and after 5 pm.','Fix what demo feedback exposes.','Sign the first founding client and schedule the install.','Send the first $1,500 invoice.'],out:'One founding client signed.'}
+];
+var wseg=$('weekseg');
+WEEKS.forEach(function(w,i){var b=document.createElement('button');b.textContent='Week '+(i+1);b.onclick=function(){pickWeek(i)};wseg.appendChild(b)});
+function pickWeek(i){
+  [].forEach.call(wseg.children,function(b,j){b.classList.toggle('on',i===j)});
+  var w=WEEKS[i];
+  $('weekbox').innerHTML='<p class="label">Week '+(i+1)+' &middot; '+(w.build+w.sell)+' hours</p><h3 style="font-size:20px">'+w.t+'</h3>'+li(w.items)+
+   '<table class="spec"><tr><th>Build hours</th><td>'+w.build+'</td></tr><tr><th>Selling hours</th><td>'+w.sell+'</td></tr><tr><th>Done when</th><td>'+w.out+'</td></tr></table>';
+}
+(function(){
+  var b=0,s=0,h='<tr><th>Week</th><th>Focus</th><th>Build h</th><th>Sell h</th><th>Total h</th></tr>';
+  WEEKS.forEach(function(w,i){b+=w.build;s+=w.sell;h+='<tr><td>'+(i+1)+'</td><td>'+w.t+'</td><td>'+w.build+'</td><td>'+w.sell+'</td><td>'+(w.build+w.sell)+'</td></tr>'});
+  h+='<tr><td></td><td><b>Total</b></td><td><b>'+b+'</b></td><td><b>'+s+'</b></td><td><b>'+(b+s)+'</b></td></tr>';
+  $('weektable').innerHTML=h;
+  [].forEach.call($('weektable').querySelectorAll('th'),function(th){th.style.width='auto'});
+})();
+
+/* ---------- numbers ---------- */
+var A={install:2500,care:1500,founding:1500,foundingSpots:3,payMonths:4,
+       hInstallEarly:20,hInstall:14,hCare:3,hSalesGrow:12,hSalesHold:4,wpm:4.33,toolBase:300,toolPer:60};
+function calc(n,mode){
+  var r={n:n,mode:mode};
+  if(mode==='grow'){
+    r.full=Math.min(A.payMonths,Math.max(0,n-A.foundingSpots)); /* clients paying $2,500 this month */
+    r.other=n-r.full;                                          /* clients paying $1,500 this month */
+    r.rev=r.full*A.install+r.other*A.care;
+    r.hI=n<=A.foundingSpots?A.hInstallEarly:A.hInstall;        /* the one install under way */
+    r.hC=A.hCare*(n-1);
+    r.hS=A.hSalesGrow;
+  }else{
+    r.full=0;r.other=n;r.rev=n*A.care;r.hI=0;r.hC=A.hCare*n;r.hS=A.hSalesHold;
+  }
+  r.hMo=r.hI+r.hC+r.hS;
+  r.hWk=Math.round(r.hMo/A.wpm*10)/10;
+  r.tools=A.toolBase+A.toolPer*n;
+  r.net=r.rev-r.tools;
+  r.rate=Math.round(r.rev/r.hMo);
+  return r;
+}
+var state={n:3,mode:'grow'};
+var nseg=$('nseg'),mseg=$('mseg');
+[3,5,10].forEach(function(n){var b=document.createElement('button');b.textContent=n+' clients';b.dataset.n=n;b.onclick=function(){state.n=n;render()};nseg.appendChild(b)});
+[['grow','Growing'],['hold','Holding']].forEach(function(m){var b=document.createElement('button');b.textContent=m[1];b.dataset.m=m[0];b.onclick=function(){state.mode=m[0];render()};mseg.appendChild(b)});
+function render(){
+  [].forEach.call(nseg.children,function(b){b.classList.toggle('on',+b.dataset.n===state.n)});
+  [].forEach.call(mseg.children,function(b){b.classList.toggle('on',b.dataset.m===state.mode)});
+  var r=calc(state.n,state.mode),g=state.mode==='grow';
+  $('modeNote').textContent=g?'Growing: client number '+r.n+' is being installed this month, one new client has started each month, and Sammy is still selling.':'Holding: all '+r.n+' clients are past their four install payments and on care. No installs, no active selling.';
+  $('o-rev').textContent=money(r.rev);
+  $('o-net').innerHTML=money(r.net)+' after '+money(r.tools)+' in tools <span class="tag">assumption</span>';
+  $('o-wk').innerHTML=r.hWk.toFixed(1)+'<small> h</small>';
+  $('o-bar').style.width=Math.min(100,r.hWk/15*100)+'%';
+  $('o-rate').textContent=money(r.rate);
+  $('o-mo').textContent=r.hMo+' hours a month';
+  var f;
+  if(g){
+    f='Clients paying $2,500 = min(4, max(0, N &minus; 3)) = min(4, max(0, '+r.n+' &minus; 3)) = '+r.full+'<br>'+
+      'Clients paying $1,500 = N &minus; that = '+r.other+'<br>'+
+      'Revenue = '+r.full+' &times; $2,500 + '+r.other+' &times; $1,500 = <b>'+money(r.rev)+'</b><br><br>'+
+      'Hours = 1 install ('+r.hI+' h) + (N &minus; 1) &times; 3 h care + 12 h sales and admin<br>'+
+      '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= '+r.hI+' + '+r.hC+' + '+r.hS+' = <b>'+r.hMo+' h a month</b><br>';
+  }else{
+    f='Revenue = N &times; $1,500 = '+r.n+' &times; $1,500 = <b>'+money(r.rev)+'</b><br><br>'+
+      'Hours = N &times; 3 h care + 4 h admin = '+r.hC+' + '+r.hS+' = <b>'+r.hMo+' h a month</b><br>';
+  }
+  f+='Per week = '+r.hMo+' &divide; 4.33 = <b>'+r.hWk.toFixed(1)+' h</b><br><br>'+
+     'Tools = $300 + $60 &times; '+r.n+' = '+money(r.tools)+' &nbsp; Net = '+money(r.rev)+' &minus; '+money(r.tools)+' = <b>'+money(r.net)+'</b><br>'+
+     'Per hour = '+money(r.rev)+' &divide; '+r.hMo+' = <b>'+money(r.rate)+'</b>';
+  $('o-formula').innerHTML=f;
+}
+(function(){
+  var h='<tr><th>Clients</th><th>Mode</th><th>Revenue / mo</th><th>Hours / mo</th><th>Hours / wk</th><th>Net of tools</th></tr>';
+  ['grow','hold'].forEach(function(m){[3,5,10].forEach(function(n){var r=calc(n,m);
+    h+='<tr><td>'+n+'</td><td>'+(m==='grow'?'Growing':'Holding')+'</td><td>'+money(r.rev)+'</td><td>'+r.hMo+'</td><td>'+r.hWk.toFixed(1)+'</td><td>'+money(r.net)+'</td></tr>'})});
+  $('alltable').innerHTML=h;
+  [].forEach.call($('alltable').querySelectorAll('th'),function(th){th.style.width='auto'});
+  var ov=calc(10,'hold');$('ov-rev').textContent=money(ov.rev);$('ov-hrs').textContent=ov.hWk.toFixed(1);
+})();
+
+/* ---------- decisions ---------- */
+var DEC=[
+ ['Decide','HVAC only for the first six months. No plumbers, roofers, or dentists, even when they ask.'],
+ ['Decide','The price: $2,500 a month for four months, then $1,500. Founding rate of $1,500 flat for the first three.'],
+ ['Decide','The promise: live in 30 days or payments pause.'],
+ ['Confirm','That your employer\'s outside-work and conflict-of-interest policy allows this, in writing if possible.'],
+ ['Provide','Business basics: an entity, a bank account, liability coverage, and a one-page client agreement.'],
+ ['Decide','Budget: tools at $480 to $900 a month for 3 to 10 clients, plus $500 to $1,500 once for attorney review. All assumptions.'],
+ ['Decide','Your calendar: which mornings before 8 and evenings after 5 are open for demos, and which 2 to 3 hour block each week is open for an on-site visit.'],
+ ['Decide','The two field service systems to support at launch, chosen after the first 10 conversations.'],
+ ['Provide','The list of 40 shops, your warm introductions, a headshot, a short bio, and whether Navy service appears on the page.'],
+ ['Decide','The product name. Keep "HVAC Front Desk Pack" or rename it.']
+];
+var dbox=$('decisions');
+DEC.forEach(function(d,i){
+  var l=document.createElement('label');l.className='check';
+  l.innerHTML='<input type="checkbox" aria-label="Item '+(i+1)+'"><span><span class="tag grey" style="margin:0 6px 0 0">'+d[0]+'</span>'+d[1]+'</span>';
+  l.querySelector('input').onchange=function(){l.classList.toggle('done',this.checked);count()};
+  dbox.appendChild(l);
+});
+function count(){$('dcount').textContent=dbox.querySelectorAll('input:checked').length+' of '+DEC.length+' settled.'}
+
+/* ---------- init ---------- */
+pickInd(0);pickWf(0);pickWeek(0);render();count();show('overview');
+})();
+</script>
+</body>
+</html>

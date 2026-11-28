@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai — License Activation pitch for Sammy Ray</title>
+<style>
+:root{
+  --bg:#f4f5f8; --card:#ffffff; --ink:#0e1626; --muted:#566074; --line:#e1e5ec;
+  --blue:#1456ff; --blue-dark:#0b3fd1; --blue-soft:#e9efff; --track:#dfe4ee;
+  --warn-bg:#fff5dc; --warn-ink:#7a5200; --ok:#0a7a4b; --bad:#b3261e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+h3{font-size:1rem;margin-bottom:6px}
+p{margin-bottom:10px}
+p:last-child{margin-bottom:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;font-size:1.1rem}
+.brand span{color:var(--blue)}
+.lane{font-size:.82rem;color:var(--muted)}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
+nav.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:.8rem;font-weight:600;padding:4px 6px;cursor:pointer;line-height:1.15}
+nav.tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+main.wrap{padding:20px 16px 48px}
+section.panel{display:none}
+section.panel.on{display:block}
+.lead{color:var(--muted);margin-bottom:16px;max-width:70ch}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.card.blue .muted{color:#d5e0ff}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.big{font-size:1.9rem;font-weight:750;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.one{font-size:1.25rem;line-height:1.35;font-weight:650;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+.tag.ex{background:var(--blue-soft);color:var(--blue-dark)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.seg button{flex:1 1 0;min-width:84px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:650;font-size:.92rem;cursor:pointer;color:var(--ink);padding:6px 10px}
+.seg button[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dark)}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:8px 0 8px 22px;border-top:1px solid var(--line);position:relative}
+ul.clean li:first-child{border-top:0}
+ul.clean li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+ul.clean.no li::before{background:var(--track)}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;background:#f1f4fa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:right;padding:9px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;color:var(--muted);font-weight:600;font-size:.78rem}
+tr.hl td{background:var(--blue-soft);font-weight:650}
+.gauge{width:100%;max-width:260px;display:block;margin:0 auto}
+.gauge .trk{fill:none;stroke:var(--track);stroke-width:16;stroke-linecap:round}
+.gauge .fil{fill:none;stroke:var(--blue);stroke-width:16;stroke-linecap:round;transition:stroke-dasharray .35s}
+.gauge .fil.over{stroke:var(--bad)}
+.gauge text{font-family:inherit;fill:var(--ink)}
+.gauge .gv{font-size:30px;font-weight:750;text-anchor:middle}
+.gauge .gl{font-size:11px;fill:var(--muted);text-anchor:middle}
+.bar{height:12px;background:var(--track);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s}
+label.fld{display:block;font-size:.86rem;font-weight:600;margin-bottom:12px}
+label.fld .tag{margin-left:4px}
+input[type=number]{width:100%;min-height:44px;border:1px solid #c9d0dc;border-radius:10px;font:inherit;padding:8px 10px;margin-top:4px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--blue)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.kv:first-of-type{border-top:0}
+.kv b{white-space:nowrap}
+.steps{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+.steps button{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-size:.82rem;font-weight:650;cursor:pointer;color:var(--ink);padding:4px}
+.steps button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details summary{min-height:56px;padding:12px 16px;cursor:pointer;font-weight:650;display:flex;align-items:center;gap:10px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--blue);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details .body{padding:0 16px 16px}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.check:first-of-type{border-top:0}
+.check input{flex:0 0 22px;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.check span{display:block}
+.check small{display:block;color:var(--muted);font-size:.84rem}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.9rem;margin-top:12px}
+footer{color:var(--muted);font-size:.8rem;padding:0 0 32px}
+@media (min-width:720px){
+  h1{font-size:1.8rem} h2{font-size:1.5rem}
+  nav.tabs .wrap{grid-template-columns:repeat(8,1fr)}
+  nav.tabs button{font-size:.84rem}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g21{grid-template-columns:2fr 1fr}
+  .steps{grid-template-columns:repeat(6,1fr)}
+  .one{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="brand">iExecute<span>.ai</span></div>
+      <div class="lane">Option 3 of 5 · License Activation · prepared for Sammy Ray</div>
+    </div>
+    <div class="lane"><strong>You own the AI seats. We make them work.</strong></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Pitch sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="buyer" aria-selected="false">Buyer</button>
+    <button role="tab" data-tab="offer" aria-selected="false">Offer &amp; price</button>
+    <button role="tab" data-tab="first3" aria-selected="false">First 3 clients</button>
+    <button role="tab" data-tab="launch" aria-selected="false">30 days</button>
+    <button role="tab" data-tab="money" aria-selected="false">Revenue &amp; hours</button>
+    <button role="tab" data-tab="risks" aria-selected="false">Risks</button>
+    <button role="tab" data-tab="decide" aria-selected="false">Decisions</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- OVERVIEW -->
+<section class="panel on" id="overview">
+  <div class="grid g21">
+    <div class="card">
+      <p class="small muted">The business in one sentence</p>
+      <p class="one">iExecute.ai takes the AI seats a company already pays for and turns them into three working workflows in four months, built and taught by Sammy Ray, so the team can say "I execute."</p>
+      <div class="note">Why this lane wins: the budget is already approved. Nobody has to be sold on buying AI. They bought it. The sale is "make the thing you already pay for do real work," and the proof is working software in their own tools, built by the person on the call.</div>
+    </div>
+    <div class="card">
+      <p class="small"><span class="tag ex">Example</span> <span class="muted">not client data</span></p>
+      <svg class="gauge" viewBox="0 0 200 122" role="img" aria-label="Example gauge: 15 of 50 seats used weekly">
+        <path class="trk" d="M20 100 A80 80 0 0 1 180 100"/>
+        <path class="fil" id="ovGauge" d="M20 100 A80 80 0 0 1 180 100"/>
+        <text class="gv" x="100" y="92">30%</text>
+        <text class="gl" x="100" y="116">15 of 50 seats used weekly</text>
+      </svg>
+      <p class="small muted" style="text-align:center">The picture this business sells against: seats paid for versus seats doing work.</p>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:12px">
+    <div class="card"><p class="small muted">Step 1 · Seat Check</p><p class="big">$1,500</p><p class="small muted">Two weeks. Paid up front. One working starter workflow included.</p></div>
+    <div class="card"><p class="small muted">Step 2 · Activation</p><p class="big">$10,000</p><p class="small muted">Up to 3 workflows. $2,500 a month for 4 months.</p></div>
+    <div class="card"><p class="small muted">Step 3 · Care</p><p class="big">$1,500<span style="font-size:1rem">/mo</span></p><p class="small muted">Monitoring, fixes, and a monthly usage meter.</p></div>
+    <div class="card blue"><p class="small muted">At 10 clients <span class="tag">Assumption</span></p><p class="big">$17,000<span style="font-size:1rem">/mo</span></p><p class="small muted">About 14 hours a week for Sammy. Math on the Revenue tab.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>How it works in three lines</h3>
+    <ul class="clean">
+      <li><strong>Read the meter.</strong> Open the client's own admin console and look at who uses the seats. Then find the three or four processes burning the most hours.</li>
+      <li><strong>Build on what they own.</strong> AI agents build each workflow on the licenses the client already pays for. Sammy reviews every one before the client sees it.</li>
+      <li><strong>Teach it until they say "I execute."</strong> Each workflow has a named owner on the client's team, a short guide, and a live teaching session.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- BUYER -->
+<section class="panel" id="buyer">
+  <h2>Who buys it and why now</h2>
+  <p class="lead">Small and mid-size companies that bought AI assistant seats or copilot licenses, have no AI or automation specialist, and cannot point to one process that changed.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Pick a buyer</h3>
+      <div class="seg" id="buyerSeg">
+        <button data-b="ops" aria-pressed="true">Owner / COO</button>
+        <button data-b="it" aria-pressed="false">IT manager</button>
+        <button data-b="fin" aria-pressed="false">Finance lead</button>
+      </div>
+      <p class="small muted">What they are thinking</p>
+      <p id="bThink" style="font-weight:600"></p>
+      <p class="small muted">What they want</p>
+      <p id="bWant"></p>
+      <p class="small muted">What Sammy says first</p>
+      <p id="bSay"></p>
+    </div>
+    <div class="card">
+      <h3>Why now</h3>
+      <ul class="clean">
+        <li><strong>The renewal forces the question.</strong> Seat licenses renew on a schedule. Each renewal, someone has to answer "are we using this?"</li>
+        <li><strong>The money is already spent.</strong> This is not a new budget line for AI. It is getting value from an existing one.</li>
+        <li><strong>The usage data already exists.</strong> Most admin consoles show who is active. The proof of the problem is one screen away, in the client's own account.</li>
+        <li><strong>Nobody on staff owns it.</strong> Without a specialist, seats get used for one-off questions and never become a process.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">These are reasoned claims, not measured market data. No market statistics are used anywhere in this pitch.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Good fit</h3>
+      <ul class="clean">
+        <li>25 to 250 employees <span class="tag">Assumption</span></li>
+        <li>20 or more paid AI seats, bought in the last two years</li>
+        <li>Repeating office work: intake, quoting, scheduling, reporting, follow-up, support replies</li>
+        <li>One person who can approve about $2,500 a month</li>
+        <li>Can meet by video; Dallas-Fort Worth is a plus, not a requirement</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Not a fit</h3>
+      <ul class="clean no">
+        <li>Companies that have not bought any AI seats yet (a different sale)</li>
+        <li>Companies with their own automation team</li>
+        <li>Work that needs Sammy on site every week</li>
+        <li>Anyone who wants a strategy deck instead of working software</li>
+        <li>Any company that would create a conflict with Sammy's full-time job</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="panel" id="offer">
+  <h2>The offer and the price</h2>
+  <p class="lead">Three steps, each with a fixed price. The working price points stay. One thing is added: a small paid first step that reads the client's own usage data and leaves a working workflow behind.</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <p class="small muted">Step 1</p><h3>Seat Check</h3>
+      <p class="big">$1,500</p>
+      <p class="small muted">Once, paid up front. Two weeks.</p>
+      <ul class="clean small">
+        <li>Usage reading from the client's admin console: seats paid, seats active</li>
+        <li>The three or four processes burning the most hours, ranked</li>
+        <li>One starter workflow, working, in their own tool</li>
+        <li>An honest note on any seats they should stop paying for</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--blue)">
+      <p class="small muted">Step 2</p><h3>Activation</h3>
+      <div class="seg" id="tierSeg" style="margin-top:6px">
+        <button data-t="1" aria-pressed="false">1</button>
+        <button data-t="3" aria-pressed="true">Up to 3</button>
+        <button data-t="5" aria-pressed="false">Up to 5</button>
+      </div>
+      <p class="big" id="tPrice"></p>
+      <p class="small muted" id="tPay"></p>
+      <div class="formula" id="tMath"></div>
+      <p class="small" id="tNote"></p>
+    </div>
+    <div class="card">
+      <p class="small muted">Step 3</p><h3>Care</h3>
+      <div class="seg" id="careSeg" style="margin-top:6px">
+        <button data-c="1500" aria-pressed="true">Standard</button>
+        <button data-c="3000" aria-pressed="false">Plus</button>
+      </div>
+      <p class="big" id="cPrice"></p>
+      <p class="small muted">Month to month, after Activation ends.</p>
+      <ul class="clean small" id="cList"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Why keep the prices and add the Seat Check</h3>
+    <ul class="clean">
+      <li><strong>Kept: $7,000 / $10,000 / $15,000 over four months.</strong> Four payments match four months of delivery, so the client never pays far ahead of what they can see working.</li>
+      <li><strong>Default is "up to 3" at $10,000.</strong> The method is to find the three or four processes burning the most hours. Three is the natural package, and it costs $3,333 per workflow against $7,000 for one.</li>
+      <li><strong>Added: Seat Check at $1,500.</strong> It is small enough to approve without a committee <span class="tag">Assumption</span>, it gets cash in during the first month, and it replaces the free proposal with paid discovery that ends in working software.</li>
+      <li><strong>Kept: Care at $1,500 or $3,000.</strong> Care is what makes ten clients possible on a side-business schedule. See the Revenue tab.</li>
+    </ul>
+    <p class="small muted" style="margin-top:10px">Example first-year value of one client <span class="tag ex">Example</span>: $1,500 Seat Check + $10,000 Activation + 7 months of Standard Care at $1,500 = <strong>$22,000</strong>.</p>
+  </div>
+
+  <h2 style="margin-top:24px">The client's math: idle seats and recovered hours</h2>
+  <p class="lead">Sammy uses this on the first call, with the client's own numbers. Every default below is a placeholder to replace.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Inputs</h3>
+      <label class="fld">AI seats paid for <span class="tag">Assumption</span>
+        <input type="number" id="inSeats" min="0" step="1" value="50" inputmode="numeric"></label>
+      <label class="fld">Price per seat, per month ($) <span class="tag">Assumption</span>
+        <input type="number" id="inPrice" min="0" step="1" value="30" inputmode="decimal"></label>
+      <label class="fld">Seats used at least weekly: <span id="usedLbl">30</span>% <span class="tag">Assumption</span>
+        <input type="range" id="inUsed" min="0" max="100" step="5" value="30"></label>
+      <label class="fld">Hours saved per workflow, per week <span class="tag">Assumption</span>
+        <input type="number" id="inHrs" min="0" step="0.5" value="5" inputmode="decimal"></label>
+      <label class="fld">Loaded cost of one staff hour ($) <span class="tag">Assumption</span>
+        <input type="number" id="inCost" min="0" step="1" value="40" inputmode="decimal"></label>
+      <p class="small muted">Workflows are fixed at 3 (the default package). A month is 52 ÷ 12 weeks.</p>
+    </div>
+    <div class="card">
+      <h3>Results</h3>
+      <svg class="gauge" viewBox="0 0 200 122" role="img" aria-label="Seat utilization gauge">
+        <path class="trk" d="M20 100 A80 80 0 0 1 180 100"/>
+        <path class="fil" id="calcGauge" d="M20 100 A80 80 0 0 1 180 100"/>
+        <text class="gv" x="100" y="92" id="calcPct">30%</text>
+        <text class="gl" x="100" y="116" id="calcSeats"></text>
+      </svg>
+      <div class="kv"><span>Idle seat spend per month</span><b id="oIdleM"></b></div>
+      <div class="kv"><span>Idle seat spend per year</span><b id="oIdleY"></b></div>
+      <div class="kv"><span>Value of hours recovered per month</span><b id="oHrsM"></b></div>
+      <div class="kv"><span>Months for recovered hours to cover $11,500</span><b id="oPay"></b></div>
+      <div class="formula" id="oFormula"></div>
+      <div class="note">Be straight with the client: idle seat spend is the reason the conversation starts, and it is usually the smaller number. Recovered hours are what pay for the work. $11,500 is the Seat Check plus Activation for up to 3.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST 3 -->
+<section class="panel" id="first3">
+  <h2>How the first 3 clients are won</h2>
+  <p class="lead">No ads, no cold lists. People Sammy already knows, one free 20-minute reading of their own usage screen, and a small working build made in front of them.</p>
+
+  <div class="steps" id="stepBtns"></div>
+  <div class="card">
+    <p class="small muted" id="stepWhen"></p>
+    <h3 id="stepTitle"></h3>
+    <p id="stepBody"></p>
+    <p class="small"><strong>Done when:</strong> <span id="stepDone"></span></p>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>The funnel to three clients <span class="tag">Assumption</span></h3>
+    <p class="small muted">Planning numbers to manage against, not measured conversion rates. Replace them with real counts after week 2.</p>
+    <div id="funnel"></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Founding client terms</h3>
+      <p>The first three clients pay full price. In return for a written case study with real numbers and one reference call, they get their first two months of Standard Care at no charge after Activation ends.</p>
+      <p class="small muted">Cost to Sammy: 3 × 2 × $1,500 = $9,000 of Care not billed, spread over months 5 and 6. It does not change the build revenue on the Revenue tab.</p>
+    </div>
+    <div class="card">
+      <h3>A second channel worth testing</h3>
+      <p>Local IT service firms and license resellers sold many of these seats and want them renewed. An unused seat is a seat that gets cancelled. Offer them a simple referral arrangement: they introduce, Sammy activates, the renewal holds.</p>
+      <p class="small muted">Untested idea. Try three conversations in the first 30 days before counting on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH -->
+<section class="panel" id="launch">
+  <h2>30-day launch plan</h2>
+  <p class="lead">Four weeks at 12 to 13 hours each <span class="tag">Assumption</span>, around a full-time job. Goal for day 30: two Seat Checks paid and one Activation proposal out.</p>
+  <div class="seg" id="weekSeg">
+    <button data-w="0" aria-pressed="true">Week 1</button>
+    <button data-w="1" aria-pressed="false">Week 2</button>
+    <button data-w="2" aria-pressed="false">Week 3</button>
+    <button data-w="3" aria-pressed="false">Week 4</button>
+  </div>
+  <div class="grid g21">
+    <div class="card">
+      <p class="small muted" id="wDays"></p>
+      <h3 id="wTitle"></h3>
+      <ul class="clean" id="wList"></ul>
+    </div>
+    <div class="card">
+      <p class="small muted">Sammy's hours this week</p>
+      <p class="big" id="wHours"></p>
+      <div class="bar"><i id="wBar"></i></div>
+      <p class="small muted">of a 15-hour weekly ceiling</p>
+      <p class="small" style="margin-top:12px"><strong>Done when:</strong> <span id="wDone"></span></p>
+      <p class="small"><strong>Cash in by end of week:</strong> <span id="wCash"></span></p>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Time to first dollar: about three weeks from launch <span class="tag">Assumption</span>, as a $1,500 Seat Check paid up front. This depends on one of roughly 12 conversations in weeks 2 and 3 saying yes.</p>
+</section>
+
+<!-- MONEY -->
+<section class="panel" id="money">
+  <h2>Monthly revenue and hours</h2>
+  <p class="lead">Steady state, with every input shown so the numbers can be recomputed by hand.</p>
+  <div class="seg" id="nSeg">
+    <button data-n="3" aria-pressed="true">3 clients</button>
+    <button data-n="5" aria-pressed="false">5 clients</button>
+    <button data-n="10" aria-pressed="false">10 clients</button>
+  </div>
+  <div class="grid g3">
+    <div class="card blue">
+      <p class="small muted">Monthly revenue <span class="tag">Assumption</span></p>
+      <p class="big" id="mRev"></p>
+      <p class="small muted" id="mMix"></p>
+    </div>
+    <div class="card">
+      <p class="small muted">Sammy's hours per week <span class="tag">Assumption</span></p>
+      <svg class="gauge" viewBox="0 0 200 122" role="img" aria-label="Weekly hours against a 15 hour ceiling">
+        <path class="trk" d="M20 100 A80 80 0 0 1 180 100"/>
+        <path class="fil" id="hGauge" d="M20 100 A80 80 0 0 1 180 100"/>
+        <text class="gv" x="100" y="92" id="mHrs"></text>
+        <text class="gl" x="100" y="116">of a 15 hour weekly ceiling</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p class="small muted">Revenue per hour of Sammy's time</p>
+      <p class="big" id="mRate"></p>
+      <p class="small muted">Monthly revenue ÷ (weekly hours × 52 ÷ 12). Gross, before tools, insurance, and tax.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>The formulas, with this scenario's numbers</h3>
+    <div class="formula" id="fRev"></div>
+    <div class="formula" id="fHrs"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>All three scenarios</h3>
+    <table>
+      <thead><tr><th>Clients</th><th>In build</th><th>On Care</th><th>Revenue / mo</th><th>Hours / wk</th></tr></thead>
+      <tbody id="mTable"></tbody>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Inputs <span class="tag">Assumption</span></h3>
+      <ul class="clean small">
+        <li>Build client pays $2,500 a month ($10,000 ÷ 4, the "up to 3" package)</li>
+        <li>Care client pays $1,500 a month (Standard)</li>
+        <li>Build client takes 3 hours a week of Sammy: 1 call or teaching session, 1.5 reviewing and testing what the agents built, 0.5 notes and invoicing</li>
+        <li>Care client takes 0.75 hours a week: a monthly meter review, a monthly call, and fixes</li>
+        <li>Selling and admin take a fixed 2 hours a week</li>
+        <li>An on-site kickoff block of two to three hours replaces that week's call and review; it is not extra</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What this does not include</h3>
+      <ul class="clean small no">
+        <li>Seat Check fees ($1,500 each, one time). They are extra in the month they land.</li>
+        <li>Costs: AI agent tooling, insurance, software, tax. Sammy needs to supply real figures.</li>
+        <li>Empty build slots. The model assumes a finished build is replaced right away.</li>
+        <li>Care drop-off. The 10-client row needs 8 clients to stay on Care. If half leave, it takes about 16 finished builds to hold 8.</li>
+        <li>Founding terms: the first three clients' two free Care months.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Honest ceiling: Sammy can run three builds at once and stay under 15 hours a week. Each build runs four months, so the tenth client starts no earlier than month 13 (3 builds in months 1 to 4, 3 more in months 5 to 8, 3 more in months 9 to 12, the tenth in month 13). That is the best case, with every slot refilled the day it opens. At ten clients, builds drop to two so the hours fit.</div>
+</section>
+
+<!-- RISKS -->
+<section class="panel" id="risks">
+  <h2>Top 3 risks and how to handle each</h2>
+  <p class="lead">Tap a risk to open it.</p>
+  <details open>
+    <summary><span class="num">1</span>The buyer cancels the idle seats instead of paying to use them</summary>
+    <div class="body">
+      <p><strong>Why it could happen:</strong> pointing at wasted seat spend invites the cheapest fix. Idle seat spend is often a few hundred to a couple of thousand dollars a month <span class="tag">Assumption</span>, which is less than the Activation fee.</p>
+      <p><strong>How to handle it:</strong></p>
+      <ul class="clean">
+        <li>Use the seat meter to open the conversation, then move to hours. The calculator on the Offer tab shows both, and says plainly which one is bigger.</li>
+        <li>Put seat right-sizing inside the Seat Check. Telling a client which seats to drop earns the trust that sells the build.</li>
+        <li>Never promise the work "pays for itself in seat savings." Promise working workflows and measured hours.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">2</span>Sammy's time: a full-time job, daytime calls, and one person</summary>
+    <div class="body">
+      <p><strong>Why it could happen:</strong> clients work business hours. Sammy has 10 to 15 hours a week and on-site blocks of only two to three hours. One hard week at the day job stalls every client at once.</p>
+      <p><strong>How to handle it:</strong></p>
+      <ul class="clean">
+        <li>Publish fixed call windows (for example early morning, lunch, and after 5) and put them in the contract.</li>
+        <li>Cap builds at three at a time. Run a waitlist rather than a fourth build.</li>
+        <li>Default to written updates and short recorded walkthroughs; one live call a week per build client.</li>
+        <li>Confirm in writing that Sammy's employment terms allow this side business, and turn away any client that would create a conflict.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">3</span>The seats cannot do what the workflow needs, or the vendor closes the gap</summary>
+    <div class="body">
+      <p><strong>Why it could happen:</strong> what a seat license can automate differs by product and plan, and client admins may restrict features. Vendors also keep adding built-in features and their own onboarding help, which could make a thin "adoption" service unnecessary.</p>
+      <p><strong>How to handle it:</strong></p>
+      <ul class="clean">
+        <li>Check capability during the Seat Check, before quoting. The starter workflow is the test.</li>
+        <li>If a workflow needs something outside the license, say so and price it before building. No surprise software bills.</li>
+        <li>Sell the outcome, not the tool: a process that runs, an owner who can run it, and hours measured. That holds up as the tools change.</li>
+        <li>Start with two seat products Sammy knows well and say no to the rest for now.</li>
+      </ul>
+    </div>
+  </details>
+  <div class="card">
+    <h3>Also watch</h3>
+    <p class="small">Client data. AI agents do the build, so each contract needs a short plain statement of what data the agents can touch, where the work runs, and that Sammy reviews everything before it goes live. Use least-privilege access and the client's own accounts wherever possible.</p>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section class="panel" id="decide">
+  <h2>What Sammy must decide or provide</h2>
+  <p class="lead">Tick items as they are settled. <strong><span id="dCount">0</span> of <span id="dTotal">0</span> settled.</strong> (Ticks are not saved when the page closes.)</p>
+  <div class="bar" style="margin-bottom:14px"><i id="dBar" style="width:0"></i></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Decide</h3>
+      <div id="dDecide"></div>
+    </div>
+    <div class="card">
+      <h3>Provide</h3>
+      <div id="dProvide"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">iExecute.ai · License Activation · draft for Sammy Ray's review. Every figure marked Assumption is an estimate to be replaced with real numbers. No clients, results, or market statistics in this document are real.</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var num=function(n){return (Math.round(n*100)/100).toString()};
+  var ARC=Math.PI*80;
+  function gauge(el,frac,over){
+    var f=Math.max(0,Math.min(1,frac));
+    el.style.strokeDasharray=(ARC*f)+' '+(ARC*2);
+    el.style.visibility=f<=0?'hidden':'visible';
+    el.classList.toggle('over',!!over);
+  }
+  function seg(containerId,cb){
+    var c=$(containerId);
+    c.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      [].forEach.call(c.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      cb(b);
+    });
+  }
+
+  /* Tabs */
+  var tabs=document.querySelectorAll('nav.tabs button');
+  [].forEach.call(tabs,function(t){
+    t.addEventListener('click',function(){
+      [].forEach.call(tabs,function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+      [].forEach.call(document.querySelectorAll('section.panel'),function(p){p.classList.toggle('on',p.id===t.dataset.tab)});
+      window.scrollTo(0,0);
+    });
+  });
+  gauge($('ovGauge'),15/50);
+
+  /* Buyer */
+  var BUY={
+    ops:{think:'"We pay for these seats every month and I could not tell you what we get for it."',
+         want:'Two or three processes that visibly take less staff time, without hiring a specialist.',
+         say:'"Show me the three jobs your team dreads every week. I will build the first one with you watching, in the tool you already pay for."'},
+    it:{think:'"I rolled it out, ran a lunch-and-learn, and usage is flat. Renewal is coming and I will be asked."',
+        want:'A usage story to bring to the renewal conversation, and someone to do the build work they have no time for.',
+        say:'"Open your admin console and let us read the usage screen together. Twenty minutes, no charge, and you keep the notes."'},
+    fin:{think:'"This line renews soon. Do we keep it, cut it, or make it earn its place?"',
+         want:'A clear answer on which seats to keep, and a number for hours saved that holds up.',
+         say:'"I will tell you which seats to drop and which to put to work. Both answers come in the same two-week Seat Check."'}
+  };
+  function buyer(k){$('bThink').textContent=BUY[k].think;$('bWant').textContent=BUY[k].want;$('bSay').textContent=BUY[k].say}
+  seg('buyerSeg',function(b){buyer(b.dataset.b)}); buyer('ops');
+
+  /* Tiers */
+  var TIER={
+    1:{total:7000,label:'1 workflow',note:'For a client with one clear, painful process. Costs the most per workflow.'},
+    3:{total:10000,label:'up to 3 workflows',note:'The default. Matches the method: the three processes burning the most hours.'},
+    5:{total:15000,label:'up to 5 workflows',note:'Only after a Seat Check finds five real candidates. Takes about 4.5 hours a week of Sammy instead of 3 (assumption), so it uses one and a half build slots.'}
+  };
+  function tier(k){
+    var t=TIER[k],n=+k,m=t.total/4;
+    $('tPrice').textContent=money(t.total);
+    $('tPay').textContent=t.label+' · '+money(m)+' a month for 4 months';
+    $('tMath').textContent=money(t.total)+' ÷ 4 = '+money(m)+' a month · '+money(t.total)+' ÷ '+n+' = '+money(t.total/n)+' per workflow';
+    $('tNote').textContent=t.note;
+  }
+  seg('tierSeg',function(b){tier(b.dataset.t)}); tier('3');
+
+  var CARE={
+    1500:['Agents watch every workflow and flag failures','Fixes when a tool or a process changes','Monthly usage meter: seats paid, seats active, runs per workflow','One 30-minute call a month with Sammy'],
+    3000:['Everything in Standard','One new or rebuilt workflow each quarter','A teaching session for new staff each quarter','Takes about 1.5 hours a week of Sammy instead of 0.75 (assumption)']
+  };
+  function care(k){
+    $('cPrice').innerHTML=money(+k)+'<span style="font-size:1rem">/mo</span>';
+    $('cList').innerHTML=CARE[k].map(function(x){return '<li>'+x+'</li>'}).join('');
+  }
+  seg('careSeg',function(b){care(b.dataset.c)}); care('1500');
+
+  /* Calculator */
+  function val(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+  function calc(){
+    var seats=Math.round(val('inSeats')),price=val('inPrice'),used=val('inUsed')/100,hrs=val('inHrs'),cost=val('inCost');
+    var WF=3,COST=11500,WPM=52/12;
+    var active=Math.round(seats*used),idleM=seats*price*(1-used),idleY=idleM*12,hrsM=WF*hrs*cost*WPM;
+    $('usedLbl').textContent=Math.round(used*100);
+    $('calcPct').textContent=Math.round(used*100)+'%';
+    $('calcSeats').textContent=active+' of '+seats+' seats used weekly';
+    gauge($('calcGauge'),used);
+    $('oIdleM').textContent=money(idleM);
+    $('oIdleY').textContent=money(idleY);
+    $('oHrsM').textContent=money(hrsM);
+    $('oPay').textContent=hrsM>0?(Math.round(COST/hrsM*10)/10).toFixed(1):'n/a';
+    $('oFormula').innerHTML='Idle spend = '+seats+' seats × '+money(price)+' × (1 − '+Math.round(used*100)+'%) = '+money(idleM)+' a month<br>'+
+      'Hours value = 3 workflows × '+num(hrs)+' h × '+money(cost)+' × 52 ÷ 12 = '+money(hrsM)+' a month';
+  }
+  ['inSeats','inPrice','inUsed','inHrs','inCost'].forEach(function(id){$(id).addEventListener('input',calc)}); calc();
+
+  /* First 3 */
+  var STEPS=[
+    {s:'List',when:'Week 1',t:'Write down 40 people who would take a call',b:'Former colleagues who moved to smaller companies, business owners in Dallas-Fort Worth, people from veteran and local business groups, and friends of friends. Only people at companies that already pay for AI seats. No strangers yet.',d:'40 names with a company and a reason each one might care.'},
+    {s:'Ask',when:'Weeks 2–3',t:'Offer a free 20-minute seat reading',b:'A short personal note, sent by Sammy, one at a time: "If your company pays for AI seats, I will read your usage screen with you for 20 minutes. No slides, no charge." The ask is small and specific, and the answer is in their own account.',d:'12 readings booked.'},
+    {s:'Read',when:'Weeks 2–4',t:'Read the meter together, on video',b:'They share the admin console usage page. Sammy notes seats paid and seats active, then asks one question: "Which weekly job would you hand off first?" He ends by offering the Seat Check if there is a real process to fix.',d:'Each reading ends with a clear yes, no, or a date to decide.'},
+    {s:'Check',when:'Weeks 3–6',t:'Sell and deliver the $1,500 Seat Check',b:'Two weeks. Agents draft the ranked process list and build one starter workflow in the client\'s own tool. Sammy reviews it and walks the client through it live. This is the proof: working software, not a deck.',d:'5 Seat Checks paid and delivered, each with a working starter workflow.'},
+    {s:'Activate',when:'Weeks 5–10',t:'Propose Activation the day the Seat Check is delivered',b:'One page: the three workflows, the named owner for each, $2,500 a month for four months, founding terms. The starter workflow is already running, so the decision is whether to keep going, not whether to begin.',d:'3 Activations signed, first monthly payment received on each.'},
+    {s:'Repeat',when:'Month 3 on',t:'Turn each client into the next two conversations',b:'With permission, write up each founding client\'s before-and-after meter. Ask each one for two introductions. Bring the same write-up to the IT service firms and resellers who sold the seats.',d:'Six warm introductions and one published case study with real numbers.'}
+  ];
+  var sb=$('stepBtns');
+  sb.innerHTML=STEPS.map(function(s,i){return '<button data-i="'+i+'" aria-pressed="'+(i===0)+'">'+(i+1)+'. '+s.s+'</button>'}).join('');
+  function step(i){var s=STEPS[i];$('stepWhen').textContent='Step '+(i+1)+' of 6 · '+s.when;$('stepTitle').textContent=s.t;$('stepBody').textContent=s.b;$('stepDone').textContent=s.d}
+  seg('stepBtns',function(b){step(+b.dataset.i)}); step(0);
+
+  var FUN=[['People contacted',40],['Free seat readings held',12],['Seat Checks sold',5],['Activations signed',3]];
+  $('funnel').innerHTML=FUN.map(function(f){return '<div class="kv" style="border:0;padding-bottom:0"><span>'+f[0]+'</span><b>'+f[1]+'</b></div><div class="bar"><i style="width:'+(f[1]/40*100)+'%"></i></div>'}).join('')+
+    '<p class="small muted" style="margin-top:10px">If all five Seat Checks happen: 5 × $1,500 = $7,500 one-time, before any Activation revenue.</p>';
+
+  /* Launch */
+  var WEEKS=[
+    {days:'Days 1–7',t:'Set up the business and the Seat Check kit',h:12,
+     l:['Confirm the side business is allowed under Sammy\'s employment terms','Settle the decisions on the Decisions tab: prices, call windows, the two seat products to support','Set up the basics: business entity, bank account, invoicing, a one-page contract, insurance quote','Build the Seat Check kit: usage-reading checklist, intake questions, one-page report template','Have agents build two demo workflows on Sammy\'s own seats to show on calls','Put the landing page draft up for Sammy\'s own review (publishing is his call)'],
+     done:'Sammy can take a payment, sign a contract, and show a working demo.',cash:'$0'},
+    {days:'Days 8–14',t:'Start conversations',h:12,
+     l:['Finish the list of 40 people','Send 20 personal notes offering the free seat reading','Hold the first 4 readings','Talk to 3 local IT service firms or resellers about referrals','Post once in Sammy\'s own words about what a usage screen shows'],
+     done:'4 readings held, 4 more booked.',cash:'$0'},
+    {days:'Days 15–21',t:'First paid work',h:13,
+     l:['Send the other 20 notes','Hold 5 more readings','Sell the first Seat Check; collect $1,500 up front','Kick it off: admin console reading and process interviews, by video','Agents begin the starter workflow; Sammy reviews daily in short blocks'],
+     done:'First Seat Check paid and under way.',cash:'$1,500 (assumption: 1 Seat Check)'},
+    {days:'Days 22–30',t:'Deliver, propose, and review',h:12,
+     l:['Deliver the first Seat Check with the starter workflow working','Hand over the Activation proposal the same day','Sell and start a second Seat Check','Hold the remaining readings','Count the real funnel numbers and replace the assumptions in this pitch'],
+     done:'2 Seat Checks paid, 1 Activation proposal out, real conversion numbers in hand.',cash:'$3,000 (assumption: 2 Seat Checks)'}
+  ];
+  function week(i){
+    var w=WEEKS[i];
+    $('wDays').textContent=w.days;$('wTitle').textContent=w.t;
+    $('wList').innerHTML=w.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    $('wHours').textContent=w.h+' h';$('wBar').style.width=(w.h/15*100)+'%';
+    $('wDone').textContent=w.done;$('wCash').textContent=w.cash;
+  }
+  seg('weekSeg',function(b){week(+b.dataset.w)}); week(0);
+
+  /* Revenue model */
+  var M={BUILD_FEE:2500,CARE_FEE:1500,BUILD_H:3,CARE_H:0.75,FIXED_H:2,CAP:15,
+         mix:{3:{b:3,c:0},5:{b:3,c:2},10:{b:2,c:8}}};
+  function rev(n){var x=M.mix[n];return x.b*M.BUILD_FEE+x.c*M.CARE_FEE}
+  function hrs(n){var x=M.mix[n];return x.b*M.BUILD_H+x.c*M.CARE_H+M.FIXED_H}
+  function model(n){
+    var x=M.mix[n],r=rev(n),h=hrs(n);
+    $('mRev').textContent=money(r);
+    $('mMix').textContent=x.b+' in build, '+x.c+' on Care';
+    $('mHrs').textContent=num(h)+' h';
+    gauge($('hGauge'),h/M.CAP,h>M.CAP);
+    $('mRate').textContent=money(r/(h*52/12));
+    $('fRev').textContent='Revenue = (build clients × $2,500) + (Care clients × $1,500) = ('+x.b+' × $2,500) + ('+x.c+' × $1,500) = '+money(r)+' a month';
+    $('fHrs').textContent='Hours = (build clients × 3) + (Care clients × 0.75) + 2 = ('+x.b+' × 3) + ('+x.c+' × 0.75) + 2 = '+num(h)+' hours a week';
+    $('mTable').innerHTML=[3,5,10].map(function(k){var y=M.mix[k];
+      return '<tr'+(k===n?' class="hl"':'')+'><td>'+k+'</td><td>'+y.b+'</td><td>'+y.c+'</td><td>'+money(rev(k))+'</td><td>'+num(hrs(k))+'</td></tr>'}).join('');
+  }
+  seg('nSeg',function(b){model(+b.dataset.n)}); model(3);
+
+  /* Decisions */
+  var DEC=[
+    ['Is the side business allowed?','Check Sammy\'s employment terms for outside work and conflict rules before taking a dollar.'],
+    ['Keep the Seat Check at $1,500, paid up front?','And decide whether to offer the "no three processes found, no charge" promise shown on the landing page draft.'],
+    ['Lead with "up to 3" at $10,000?','The recommendation here is yes, with 1 and 5 offered only after a Seat Check.'],
+    ['Which two seat products to support first?','Pick the two Sammy knows best. Say no to the rest for now.'],
+    ['Call windows','Which fixed weekly slots can clients book, around the full-time job?'],
+    ['On-site policy','Dallas-Fort Worth only, one block of two to three hours per client at kickoff, or none at all?'],
+    ['Founding client terms','Two free Care months in return for a case study and a reference call: yes or no?'],
+    ['Final tagline','"You own the AI seats. We make them work." or the original direction.']
+  ];
+  var PROV=[
+    ['Business basics','Entity, bank account, invoicing tool, contract template, insurance.'],
+    ['A contact email and booking link','The landing page form is a placeholder until these exist.'],
+    ['A short bio and a photo','18+ years in enterprise contact center and automation engineering; U.S. Navy veteran; Dallas-Fort Worth. Sammy\'s words, Sammy\'s call on what to include.'],
+    ['Real cost figures','Agent tooling, software, and insurance per month, so net income can be worked out.'],
+    ['A data handling statement','What client data the build agents can touch, and where the work runs.'],
+    ['The list of 40 people','Only Sammy can write it.'],
+    ['Two demo workflows','Built on Sammy\'s own seats, ready to show on a call.']
+  ];
+  function checks(arr){return arr.map(function(d){return '<label class="check"><input type="checkbox"><span><strong>'+d[0]+'</strong><small>'+d[1]+'</small></span></label>'}).join('')}
+  $('dDecide').innerHTML=checks(DEC);$('dProvide').innerHTML=checks(PROV);
+  var boxes=$('decide').querySelectorAll('input[type=checkbox]');
+  $('dTotal').textContent=boxes.length;
+  $('decide').addEventListener('change',function(){
+    var n=$('decide').querySelectorAll('input:checked').length;
+    $('dCount').textContent=n;$('dBar').style.width=(n/boxes.length*100)+'%';
+  });
+})();
+</script>
+</body>
+</html>
