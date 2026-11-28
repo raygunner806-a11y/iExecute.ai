@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai — Bring one task. Watch it get built in 30 minutes.</title>
+<meta name="description" content="A free 30-minute live build with Sammy Ray. Bring one task that eats your week and a few samples. Watch a working fix get built. You keep it.">
+<style>
+:root{
+  --bg:#0a0d0a;--panel:#111611;--panel2:#161d16;--line:#243024;--text:#e7efe4;--muted:#9db09a;
+  --acc:#b6ff3c;--acc-dim:#6f9c25;--warn:#ffcf5c;--bad:#ff7a6b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+h1{font-size:clamp(32px,8vw,56px)}
+h2{font-size:clamp(25px,5vw,36px)}
+h3{font-size:18px}
+p{margin:0 0 14px}
+.mono{font-family:var(--mono)}
+.acc{color:var(--acc)}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--text);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.brand i{font-style:normal;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#0a0d0a;font-family:var(--mono);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
+.hero{padding:36px 0 28px;display:grid;gap:26px}
+@media(min-width:820px){.hero{grid-template-columns:1.25fr .75fr;align-items:center;padding:64px 0 48px}}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.lead{font-size:clamp(18px,3.4vw,21px);color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.term .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);align-items:center}
+.term .bar s{width:10px;height:10px;border-radius:50%;background:var(--line);text-decoration:none;display:inline-block}
+.term .body{padding:18px;text-align:center}
+.clock{font-family:var(--mono);font-size:clamp(60px,19vw,92px);font-weight:700;color:var(--acc);line-height:1;text-shadow:0 0 26px rgba(182,255,60,.25)}
+.term pre{font-family:var(--mono);font-size:13px;text-align:left;margin:16px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.term pre b{color:var(--acc);font-weight:400}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card.hl{border-color:var(--acc-dim)}
+.num{font-family:var(--mono);color:var(--acc);font-size:14px;margin-bottom:6px}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:8px 0 8px 24px;position:relative;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li:before{content:">";position:absolute;left:2px;color:var(--acc);font-family:var(--mono)}
+ul.no li:before{content:"x";color:var(--bad)}
+.tl{display:grid;gap:0;margin-top:8px}
+.tl div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl div:last-child{border-bottom:0}
+.tl span{font-family:var(--mono);color:var(--acc);font-size:14px;padding-top:2px}
+.price{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--acc);line-height:1.1}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;min-height:54px;padding:15px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"[+]";font-family:var(--mono);color:var(--acc);flex:0 0 auto}
+details[open] summary:before{content:"[-]"}
+details p{padding:0 16px 6px}
+form label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:14px}
+form input,form select,form textarea{display:block;width:100%;min-height:48px;margin-top:5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:16px;padding:10px 12px}
+form textarea{min-height:110px;resize:vertical}
+.msg{display:none;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:12px;font-family:var(--mono);font-size:14px;margin-top:14px}
+.msg.on{display:block}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#top"><i>i</i>Execute.ai</a>
+  <a class="btn sm" href="#book">Book a live build</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <div class="eyebrow"><span class="dot"></span>LIVE SESSION &middot; FREE &middot; 30 MINUTES ON THE CLOCK</div>
+    <h1>Bring one task that eats your week. Watch me build the fix in <span class="acc">30 minutes</span>.</h1>
+    <p class="lead">No slide deck. A working session on your real problem, using your own sample files. You keep what we build, whether or not we ever work together.</p>
+    <div class="cta">
+      <a class="btn" href="#book">Book a live build</a>
+      <a class="btn ghost" href="#how">See how the 30 minutes run</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">With Sammy Ray. Early morning, lunch, evening and Saturday slots, Central time.</p>
+  </div>
+  <div class="term" aria-label="Session clock illustration">
+    <div class="bar"><s></s><s></s><s></s><span style="margin-left:6px">live-build.session</span></div>
+    <div class="body">
+      <div class="clock" id="clock">30:00</div>
+      <pre><b>&gt;</b> task: one, yours
+<b>&gt;</b> input: your samples
+<b>&gt;</b> output: on screen by minute 16
+<b>&gt;</b> minute 24: you run it
+<b>&gt;</b> minute 30: you keep it</pre>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>You bought the AI licenses. Nothing is running on them.</h2>
+  <div class="grid g2">
+    <p>That is the most common story I hear. The seats are paid for. A few people use them to tidy up emails. The work that actually burns hours, the quotes, the intake, the invoices, the weekly report, still gets done by hand.</p>
+    <p>You do not need another presentation about what AI could do. You need to see one of your own tasks done, on your own examples, by the person who would do the work. So that is the first call.</p>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">01 / BEFORE</div><h3>Send one task and a few samples</h3><p class="small muted">Fill in a short form. Tell me the task, what "done" looks like, and attach three to five examples with private details removed. I run them the night before so I know we are not wasting your time.</p></div>
+    <div class="card"><div class="num">02 / LIVE</div><h3>We build it on a call</h3><p class="small muted">The clock is on screen. I direct an AI agent and explain each step. You correct me as we go. Around minute 24, you run it yourself.</p></div>
+    <div class="card"><div class="num">03 / AFTER</div><h3>You keep it</h3><p class="small muted">Same day, you get the working prototype, the recording, a one-page map of where your hours are going, and a fixed price if you want it running for real.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>The 30 minutes</h3>
+    <div class="tl">
+      <div><span>00-03</span><p style="margin:0">We agree on the task in one sentence and what a good result looks like.</p></div>
+      <div><span>03-06</span><p style="margin:0">Your samples go up on screen.</p></div>
+      <div><span>06-14</span><p style="margin:0">First build. I ask how you do it today and shape it to your rules.</p></div>
+      <div><span>14-16</span><p style="margin:0">First result on screen. You tell me what is wrong with it.</p></div>
+      <div><span>16-24</span><p style="margin:0">Second build. We fix the two biggest problems and add your approval step.</p></div>
+      <div><span>24-27</span><p style="margin:0">You run it yourself on a fresh example.</p></div>
+      <div><span>27-30</span><p style="margin:0">Clock stops. I tell you plainly what this is and what it is not yet.</p></div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">Book 45 minutes. Five to say hello, thirty on the clock, ten to talk about what comes next, if anything.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What fits in 30 minutes, and what does not</h2>
+  <div class="grid g2">
+    <div class="card hl">
+      <h3>Good fits</h3>
+      <ul class="clean">
+        <li>Sorting incoming requests and drafting the replies</li>
+        <li>Pulling fields out of invoices, forms or PDFs into a clean sheet</li>
+        <li>Turning a raw export into the weekly report someone writes by hand</li>
+        <li>Turning a messy request into a ticket or a draft quote</li>
+        <li>Turning call or meeting notes into action items and follow-ups</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Not on the first call</h3>
+      <ul class="clean no">
+        <li>Logging in to your systems or connecting to live software</li>
+        <li>Real customer data, health records or card numbers</li>
+        <li>Anything that spans several systems at once</li>
+        <li>A finished tool you can rely on every day</li>
+      </ul>
+      <p class="small muted" style="margin:12px 0 0">What you get on the call is a working prototype on your samples. Making it dependable is the paid work, and I will say so on the call.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>If it does not come together live</h3>
+    <p style="margin:0">Live work sometimes goes sideways. If we reach minute 20 with nothing useful on screen, I stop the clock, say so, and send you a working version with a short recorded walkthrough within 48 hours. No charge. And if your task is not a good fit for AI at all, I will tell you that before we waste the half hour.</p>
+  </div>
+</section>
+
+<section>
+  <h2>If you want it running for real</h2>
+  <p class="muted">Fixed prices, paid in four monthly payments, the first one when we start. I build it and teach it. Your team runs it. That is the "I" in iExecute.</p>
+  <div class="grid g3">
+    <div class="card hl"><div class="num">FINISH THE LIVE BUILD</div><div class="price">$7,000</div><p class="small muted">4 payments of $1,750</p><p class="small">The workflow from your call, connected, tested, watched and taught. Running within 30 days of getting access.</p></div>
+    <div class="card"><div class="num">UP TO 3 WORKFLOWS</div><div class="price">$10,000</div><p class="small muted">4 payments of $2,500</p><p class="small">The three processes burning the most hours, turned into workflows that run on their own. First one in 30 days.</p></div>
+    <div class="card"><div class="num">UP TO 5 WORKFLOWS</div><div class="price">$15,000</div><p class="small muted">4 payments of $3,750</p><p class="small">The full set, delivered inside four months.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="num">CARE</div><div class="price">$1,500<span class="small muted"> / month</span></div><p class="small">Up to 3 workflows watched, fixed when something breaks, and reviewed with you once a month. Replies within one business day.</p></div>
+    <div class="card"><div class="num">CARE PLUS</div><div class="price">$3,000<span class="small muted"> / month</span></div><p class="small">Up to 5 workflows, plus one change or small new build each month and two calls a month.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:14px">Every workflow comes with a one-page runbook and a recorded teaching session, so the person who owns it on your team can run it without me.</p>
+</section>
+
+<section>
+  <h2>Who you will be on the call with</h2>
+  <div class="grid g2">
+    <div>
+      <p>I am Sammy Ray. I have spent more than 18 years in enterprise contact center and automation engineering, taking messy, high-volume work and making it run the same way every time.</p>
+      <p>I am a U.S. Navy veteran and I live in the Dallas-Fort Worth area. iExecute.ai is how I bring that experience to companies that do not have an automation specialist on staff.</p>
+    </div>
+    <div class="card">
+      <h3>How I work</h3>
+      <ul class="clean">
+        <li>I run your discovery, your calls and your final review myself.</li>
+        <li>AI agents do the building and the monitoring, under my review.</li>
+        <li>Almost everything is remote. Short on-site visits are possible in DFW.</li>
+        <li>I take a small number of clients so each one gets my attention.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions people ask</h2>
+  <details><summary>Is the live build really free?</summary><p>Yes. It is how I show you the work instead of describing it. You keep the prototype and the recording either way.</p></details>
+  <details><summary>Is it really built from nothing in 30 minutes?</summary><p>No, and I will not pretend it is. I start from a tested starter for your kind of task and I run your samples the night before. Everything specific to you is built in front of you.</p></details>
+  <details><summary>What do I need to bring?</summary><p>One task, three to five sample inputs with private details removed, and the person who can decide whether it is worth finishing.</p></details>
+  <details><summary>Will you see our private data?</summary><p>Not on the first call. Please send scrubbed samples only. If we work together afterward, we agree in writing on what I can access and how it is handled.</p></details>
+  <details><summary>Can I just keep the prototype and do the rest myself?</summary><p>Yes. Some people will, and that is fine. If you later want it connected to your systems, watched, and taught to your team, you know where I am.</p></details>
+  <details><summary>Do we need to buy new software?</summary><p>Usually not. The point is to get real use out of the AI licenses you already pay for. If something extra is needed, I will name it and its cost before you commit.</p></details>
+</section>
+
+<section id="book">
+  <h2>Book a live build</h2>
+  <p class="muted">Tell me the task. I will reply with times and a link for your samples.</p>
+  <div class="card hl">
+    <form id="bookForm" action="#" novalidate>
+      <div class="grid g2">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <div class="grid g2">
+        <label>Company<input type="text" name="company" autocomplete="organization"></label>
+        <label>Which kind of task is it?
+          <select name="pattern">
+            <option>Sorting requests and drafting replies</option>
+            <option>Pulling data out of documents</option>
+            <option>Building a regular report</option>
+            <option>Turning requests into tickets or quotes</option>
+            <option>Turning notes into follow-ups</option>
+            <option>Not sure</option>
+          </select></label>
+      </div>
+      <label>The one task that eats your week, in a sentence or two<textarea name="task" required></textarea></label>
+      <label>Best time for you (Central time)
+        <select name="slot">
+          <option>Early morning, before 8:00</option>
+          <option>Lunch hour</option>
+          <option>Evening, after 6:30</option>
+          <option>Saturday morning</option>
+        </select></label>
+      <button class="btn" type="submit">Request my live build</button>
+      <div class="msg" id="formMsg" role="status">Draft page: this form is not connected yet. Nothing was sent.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="mono"><span class="acc">i</span>Execute.ai &middot; Sammy Ray &middot; Dallas-Fort Worth, Texas</div>
+  <div style="margin-top:6px">Watch me build it. Then you execute.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>

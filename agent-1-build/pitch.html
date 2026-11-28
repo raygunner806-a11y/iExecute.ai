@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai | Option 1: Done-for-you builds</title>
+<style>
+:root{
+  --ink:#0a1424; --ink2:#111f36; --ink3:#1a2c49; --line:#2a3d5e;
+  --text:#e9eef6; --muted:#a9b6ca; --amber:#f2a93b; --amber2:#ffcf7a; --ok:#7fd1a8; --warn:#ff8f6b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:1.7rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+p{margin:0 0 1em} ul,ol{margin:0 0 1em;padding-left:1.2em} li{margin-bottom:.4em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:1.15rem;letter-spacing:.01em}
+.brand b{color:var(--amber);font-weight:600}
+.kicker{color:var(--amber);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.92rem;margin:4px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid var(--line);padding:8px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{min-height:44px;padding:6px 4px;border:1px solid var(--line);background:var(--ink2);color:var(--muted);border-radius:8px;font:600 .8rem var(--sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#1a1202}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--amber2);outline-offset:2px}
+main{padding:24px 0 56px}
+.panel{display:none} .panel.on{display:block}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card.hi{border-color:var(--amber)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.lead{font-family:var(--serif);font-size:1.5rem;line-height:1.3;color:#fff;text-wrap:balance}
+.lead em{color:var(--amber);font-style:normal}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
+.tag.ex{border-color:var(--muted);color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.stat{font-family:var(--serif);font-size:1.9rem;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{font:400 .8rem var(--sans);color:var(--muted)}
+.label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.seg button,.btn{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid var(--line);background:var(--ink3);color:var(--text);border-radius:8px;font:600 .9rem var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1202}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;background:var(--ink);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere;color:var(--amber2)}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600;font-size:.78rem}
+.tbl td.n,.tbl th.n{text-align:right}
+.tbl tr.cur td{color:var(--amber2)}
+.scroll{overflow-x:auto}
+.meter{height:12px;background:var(--ink);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px;position:relative}
+.meter i{display:block;height:100%;background:var(--amber);border-radius:999px;width:0;transition:width .25s}
+.meter.over i{background:var(--warn)}
+.flag{font-size:.88rem;font-weight:600}
+.flag.ok{color:var(--ok)} .flag.over{color:var(--warn)}
+details{background:var(--ink2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;min-height:48px;padding:12px 16px;font-family:var(--serif);font-size:1.08rem;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--amber);font:600 1.3rem var(--sans)}
+details[open] summary::after{content:"\2212"}
+details .body{padding:0 16px 14px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#1a1202;font:700 .85rem var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.steps button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);color:var(--text);font:700 .95rem var(--sans);cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1202}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--amber)}
+.check b{display:block}
+.tier{cursor:pointer;text-align:left;width:100%;color:var(--text);font:inherit}
+.tier[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.price{font-family:var(--serif);font-size:1.7rem;color:#fff}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}
+.bar span{flex:none;width:92px;color:var(--muted)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--amber)}
+.bar i.c{background:#5b7fb8}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;color:var(--muted);font-size:.82rem}
+@media(min-width:720px){
+  h1{font-size:2.1rem} .lead{font-size:1.9rem}
+  .tabs{grid-template-columns:repeat(8,1fr)} .tab{font-size:.85rem}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Option 1 of 5 &middot; prepared for Sammy Ray</div>
+  <div class="brand"><b>i</b>Execute.ai</div>
+  <h1 style="margin-top:8px">Done-for-you builds</h1>
+  <p class="sub">The client hands over the process. Your shop hands back a running workflow, and teaches them to run it.</p>
+</div></header>
+
+<nav><div class="wrap"><div class="tabs" role="tablist" aria-label="Pitch sections">
+  <button class="tab" role="tab" data-tab="one" aria-selected="true">Business</button>
+  <button class="tab" role="tab" data-tab="buyer" aria-selected="false">Buyer</button>
+  <button class="tab" role="tab" data-tab="offer" aria-selected="false">Offer</button>
+  <button class="tab" role="tab" data-tab="first3" aria-selected="false">First 3</button>
+  <button class="tab" role="tab" data-tab="plan" aria-selected="false">30 days</button>
+  <button class="tab" role="tab" data-tab="math" aria-selected="false">Numbers</button>
+  <button class="tab" role="tab" data-tab="risks" aria-selected="false">Risks</button>
+  <button class="tab" role="tab" data-tab="decide" aria-selected="false">Decide</button>
+</div></div></nav>
+
+<main><div class="wrap">
+
+<!-- BUSINESS -->
+<section class="panel on" id="p-one" role="tabpanel">
+  <div class="card hi">
+    <div class="label">The business in one sentence</div>
+    <p class="lead">iExecute.ai takes the three or four processes burning the most hours at a small company and hands them back as <em>running workflows</em>, for a fixed price paid over four months.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><div class="label">Headline price</div><div class="stat">$10,000</div><p class="small muted" style="margin:.4em 0 0">Up to 3 workflows. $2,500 a month for 4 months.</p></div>
+    <div class="card"><div class="label">Capacity rule</div><div class="stat">3 builds</div><p class="small muted" style="margin:.4em 0 0">Never more than three builds in progress. This is what keeps it a side business.</p></div>
+    <div class="card"><div class="label">At 10 clients <span class="tag">assumption</span></div><div class="stat">$18,000<small> / month</small></div><p class="small muted" style="margin:.4em 0 0">About 13.6 hours a week. Formula on the Numbers tab.</p></div>
+  </div>
+  <div class="card">
+    <h3>Why this lane wins</h3>
+    <ul>
+      <li><b>It sells the thing buyers already want.</b> They bought licenses and got nothing built. They are not asking for a course or a strategy. They want it done.</li>
+      <li><b>The proof is the product.</b> A workflow that runs is easier to believe than a slide deck, and it is built by the same person who was on the discovery call.</li>
+      <li><b>It fits your calendar.</b> You run discovery, client calls, and final review. AI agents do the build and the monitoring. Nearly all of it is remote.</li>
+      <li><b>A fixed price is a simple yes.</b> One page, one number, one monthly payment. No hourly billing to argue about.</li>
+      <li><b>"I execute" stays true.</b> Every build ends with a teaching session and a one-page runbook, so the client runs it and owns it.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>How a build runs</h3>
+    <div class="grid g4">
+      <div><div class="label">Week 0</div><b>Hours audit call</b><p class="small muted">30 minutes. Find the processes that burn the most hours. Pick up to three.</p></div>
+      <div><div class="label">Months 1 to 3</div><b>One workflow a month</b><p class="small muted">A one-page spec, the build, your review, then a live handover.</p></div>
+      <div><div class="label">Month 4</div><b>Tune and teach</b><p class="small muted">Fix what real use turns up. Train the owner of each workflow.</p></div>
+      <div><div class="label">After</div><b>Care, if they want it</b><p class="small muted">Monitoring and fixes for a monthly fee. Optional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUYER -->
+<section class="panel" id="p-buyer" role="tabpanel">
+  <h2>Who buys it, and why now</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="label">The buyer</div>
+      <h3>The owner or operations lead at a 20 to 200 person company</h3>
+      <ul>
+        <li>No AI or automation specialist on staff, and no plan to hire one.</li>
+        <li>Already paying for AI seats that mostly get used to rewrite emails.</li>
+        <li>Can sign off on a few thousand dollars a month without a committee.</li>
+        <li>Has one person who can name the process and own it afterwards.</li>
+      </ul>
+      <p class="small muted">Good fits <span class="tag ex">examples</span>: professional services firms, home services companies, distributors, property managers, medical and dental office groups. Dallas-Fort Worth first, anywhere in the U.S. by video.</p>
+    </div>
+    <div class="card">
+      <div class="label">Why now</div>
+      <h3>The licenses are paid for and nothing is running</h3>
+      <ul>
+        <li><b>Renewal is coming.</b> Someone will ask what the company got for the AI spend. A running workflow is an answer.</li>
+        <li><b>The gap is building, not buying.</b> Tools are easy to buy. Turning a messy process into something that runs by itself takes an engineer.</li>
+        <li><b>Hiring is out of reach.</b> A company this size cannot justify a full-time automation hire for four processes.</li>
+        <li><b>The work is now affordable.</b> With AI agents doing the build under your review, a fixed price in the low five figures is workable.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="label">What they hand over <span class="tag ex">examples, not client work</span></div>
+    <p class="small muted">Tap a process to see what the finished workflow would do.</p>
+    <div class="seg" id="exSeg">
+      <button data-ex="0" aria-pressed="true">Quote follow-up</button>
+      <button data-ex="1" aria-pressed="false">Invoice intake</button>
+      <button data-ex="2" aria-pressed="false">Inbox triage</button>
+      <button data-ex="3" aria-pressed="false">New customer setup</button>
+      <button data-ex="4" aria-pressed="false">Weekly report</button>
+    </div>
+    <div id="exOut" class="card" style="margin:0;background:var(--ink)"></div>
+  </div>
+  <div class="card">
+    <h3>Who this is not for</h3>
+    <p class="small muted" style="margin:0">Companies with their own engineering team, anyone who needs on-site work every week, and anyone who cannot give system access within a week of signing. Saying no to these protects your hours.</p>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="panel" id="p-offer" role="tabpanel">
+  <h2>The offer and the price</h2>
+  <p class="muted">Recommendation: <b style="color:var(--text)">keep your three price points</b> and change what sits around them. Tap a tier for the math.</p>
+  <div class="grid g3" id="tiers">
+    <button class="card tier" data-tier="0" aria-pressed="false"><div class="label">One</div><div class="price">$7,000</div><div class="small muted">1 workflow</div></button>
+    <button class="card tier" data-tier="1" aria-pressed="true"><div class="label">Three &middot; lead with this</div><div class="price">$10,000</div><div class="small muted">Up to 3 workflows</div></button>
+    <button class="card tier" data-tier="2" aria-pressed="false"><div class="label">Five</div><div class="price">$15,000</div><div class="small muted">Up to 5 workflows</div></button>
+  </div>
+  <div class="card hi" id="tierOut"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>What every tier includes</h3>
+      <ul>
+        <li>A one-page spec per workflow, signed before the build starts.</li>
+        <li>The build, tested on the client's real work.</li>
+        <li>Your personal review before anything reaches the client.</li>
+        <li>A live handover and teaching session, recorded, plus a one-page runbook.</li>
+        <li>30 days of fixes after each handover at no charge.</li>
+        <li>Accounts in the client's name. They own what was built.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What counts as one workflow</h3>
+      <p>One trigger, one outcome, up to three systems, one named owner on the client side. Anything bigger is two workflows.</p>
+      <h3>The promise <span class="tag">your call</span></h3>
+      <p style="margin:0">First workflow running within 30 days of kickoff, or payments pause until it is. The clock starts when the client has given system access.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Why keep the prices, and what changes</h3>
+    <ul>
+      <li><b>Keep $7,000 / $10,000 / $15,000.</b> The monthly payment ($1,750, $2,500, $3,750) is small enough for one person to approve. That matters more than a higher total.</li>
+      <li><b>Lead with Three.</b> $7,000 for one makes $10,000 for three look like the obvious choice, and three workflows fill the four months well.</li>
+      <li><b>Change: one workflow a month.</b> The client sees a running workflow before the second payment. Trust goes up, refund risk goes down.</li>
+      <li><b>Change: first payment at signing.</b> No build work starts before money moves.</li>
+      <li><b>Change: revisit after client three.</b> At the hours assumed here, Three and Five pay you less per hour than One. If builds take longer than assumed, raise Three to $12,000 and Five to $18,000 for client four onward.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Ongoing care, optional</h3>
+    <div class="scroll"><table class="tbl">
+      <tr><th>Plan</th><th class="n">Monthly</th><th>Covers</th><th class="n">Your hours <span class="tag">assumption</span></th></tr>
+      <tr><td>Care</td><td class="n">$1,500</td><td>Monitoring, fixes, and a monthly health note for up to 3 workflows</td><td class="n">2 / month</td></tr>
+      <tr><td>Care Plus</td><td class="n">$3,000</td><td>The same for up to 5 workflows, one small change a month, and a 30-minute call</td><td class="n">4 / month</td></tr>
+    </table></div>
+    <p class="small muted" style="margin:.8em 0 0">Kept at your working prices. Month to month, cancel any time. Care is what turns a four-month project into steady income, so offer it at every month-4 handover.</p>
+  </div>
+</section>
+
+<!-- FIRST 3 -->
+<section class="panel" id="p-first3" role="tabpanel">
+  <h2>How the first 3 clients are won</h2>
+  <p class="muted">No ads, no cold lists. People who already know you, one working demo, and a short call. Tap each step.</p>
+  <div class="steps" id="stepBtns" aria-label="Steps"></div>
+  <div class="card hi" id="stepOut"></div>
+  <div class="card">
+    <h3>The funnel <span class="tag">assumption</span></h3>
+    <div class="bar"><span>30 notes</span><i style="width:100%"></i></div>
+    <div class="bar"><span>10 calls</span><i style="width:33%"></i></div>
+    <div class="bar"><span>5 proposals</span><i style="width:17%"></i></div>
+    <div class="bar"><span>3 clients</span><i style="width:10%"></i></div>
+    <p class="small muted" style="margin:.8em 0 0">These ratios are guesses for warm, personal outreach. Nothing here has been tested yet. If 30 notes produce fewer than 6 calls, the message is wrong, so change it before sending more.</p>
+  </div>
+  <div class="card">
+    <h3>Time to first dollar <span class="tag">assumption</span></h3>
+    <p style="margin:0">About 30 to 45 days from the day you start. It assumes the demo is ready by the end of week 1, the first notes go out in week 2, and one of the first ten calls signs. The first monthly payment is due at signing, so the first dollar arrives before the build starts.</p>
+  </div>
+</section>
+
+<!-- 30 DAYS -->
+<section class="panel" id="p-plan" role="tabpanel">
+  <h2>30-day launch plan</h2>
+  <p class="muted">Sized for about 12 hours a week around a full-time job.</p>
+  <div class="seg" id="weekSeg">
+    <button data-week="0" aria-pressed="true">Week 1</button>
+    <button data-week="1" aria-pressed="false">Week 2</button>
+    <button data-week="2" aria-pressed="false">Week 3</button>
+    <button data-week="3" aria-pressed="false">Week 4</button>
+  </div>
+  <div class="card hi" id="weekOut"></div>
+  <div class="card">
+    <h3>Day 30 checkpoint</h3>
+    <div class="grid g3">
+      <div><div class="label">Good</div><p class="small" style="margin:0">One signed client, first payment in, two proposals open.</p></div>
+      <div><div class="label">Fine</div><p class="small" style="margin:0">No signature yet, but six or more calls held and two proposals out.</p></div>
+      <div><div class="label">Change course</div><p class="small" style="margin:0">Fewer than four calls from 30 notes. Rework the message and the list before anything else.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="panel" id="p-math" role="tabpanel">
+  <h2>Monthly revenue and hours</h2>
+  <p class="muted">Every figure below is computed from the inputs shown. All hours are <span class="tag">assumptions</span> until the first build is measured.</p>
+  <div class="card">
+    <div class="label">Active clients</div>
+    <div class="seg" id="nSeg">
+      <button data-n="3" aria-pressed="false">3</button>
+      <button data-n="5" aria-pressed="false">5</button>
+      <button data-n="10" aria-pressed="true">10</button>
+    </div>
+    <div class="label">Build tier for clients in build</div>
+    <div class="seg" id="tSeg">
+      <button data-t="0" aria-pressed="false">One</button>
+      <button data-t="1" aria-pressed="true">Three</button>
+      <button data-t="2" aria-pressed="false">Five</button>
+    </div>
+    <div class="label">Care plan for clients in care</div>
+    <div class="seg" id="cSeg" style="margin-bottom:0">
+      <button data-c="0" aria-pressed="true">$1,500</button>
+      <button data-c="1" aria-pressed="false">$3,000</button>
+    </div>
+  </div>
+  <div class="grid g4">
+    <div class="card"><div class="label">Monthly revenue</div><div class="stat" id="oRev"></div><div class="small muted" id="oSplit"></div></div>
+    <div class="card"><div class="label">Your hours / week</div><div class="stat" id="oWk"></div><div class="meter" id="oMeter"><i></i></div><div class="flag" id="oFlag"></div></div>
+    <div class="card"><div class="label">Your hours / month</div><div class="stat" id="oMo"></div><div class="small muted">build + care + sales and admin</div></div>
+    <div class="card"><div class="label">Revenue per hour of yours</div><div class="stat" id="oRate"></div><div class="small muted">before tool costs and tax</div></div>
+  </div>
+  <div class="card">
+    <h3>The formulas, with the numbers filled in</h3>
+    <div class="label">Revenue</div>
+    <div class="formula">monthly revenue = build clients &times; (tier price &divide; 4) + care clients &times; care fee</div>
+    <div class="formula" id="fRev"></div>
+    <div class="label" style="margin-top:12px">Hours</div>
+    <div class="formula">monthly hours = build clients &times; (8 + 12 &times; workflows) &divide; 4 + care clients &times; care hours + 12<br>weekly hours = monthly hours &divide; 4.33</div>
+    <div class="formula" id="fHrs"></div>
+  </div>
+  <div class="card">
+    <h3>Side by side at these settings</h3>
+    <div class="scroll"><table class="tbl" id="cmp"></table></div>
+  </div>
+  <div class="card">
+    <h3>Steady-state assumptions <span class="tag">assumptions</span></h3>
+    <ul>
+      <li><b>Three builds at a time, never more.</b> So 3 clients means 3 in build and 0 in care. 5 means 3 in build and 2 in care. 10 means 3 in build and 7 in care.</li>
+      <li><b>Hours per build:</b> 8 hours per client (discovery, proposal, kickoff, monthly check-ins) plus 12 hours per workflow (process walk-through, spec, review and testing, handover and teaching, fixes). One = 20 hours, Three = 44, Five = 68, spread over 4 months.</li>
+      <li><b>Sales and admin:</b> 12 hours a month, flat.</li>
+      <li><b>Weeks per month:</b> 4.33. Your ceiling is taken as 15 hours a week.</li>
+      <li><b>Tool costs:</b> not subtracted. Client platforms sit in client-owned accounts and are paid by the client. Your own build tooling is assumed at about $300 a month and needs a real quote.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>What the model is honest about</h3>
+    <ul>
+      <li><b>Build revenue ends.</b> Each client pays for four months and stops unless they take care. You need a new build roughly every 6 weeks to keep three slots full.</li>
+      <li><b>Ten active clients is a year-two picture.</b> If half of finished clients take care, 7 care clients takes 14 finished builds. With three slots of four months each, that is about 20 months after the first three kickoffs, and only if every slot refills at once.</li>
+      <li><b>Five is the year-one target.</b> 3 in build plus 2 in care is reachable around month 8 on the same assumptions.</li>
+      <li><b>Yearly build ceiling:</b> 3 slots &times; 3 cycles &times; $10,000 = $90,000, if every slot is a Three build and none sits empty. Expect less in year one.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="panel" id="p-risks" role="tabpanel">
+  <h2>The top 3 risks</h2>
+  <p class="muted">Tap each one for how to handle it.</p>
+  <details open>
+    <summary><span class="num">1</span>Your hours are the ceiling, and a stalled build blocks a slot</summary>
+    <div class="body">
+      <p>You have 10 to 15 hours a week. A client who is slow with access or feedback can hold one of only three slots for months while paying the same monthly amount.</p>
+      <ul>
+        <li>Hold the cap at three builds. Client four goes on a dated waitlist. A waitlist also helps you sell.</li>
+        <li>Access checklist due before kickoff. The 30-day clock and the build start when access is complete.</li>
+        <li>Put a pause clause in the agreement: if the client goes quiet for 14 days, the build pauses and the slot can go to the next client. Payments continue on schedule.</li>
+        <li>Track your real hours on build one. If a workflow takes more than 12 of your hours, change the price or the scope before client four.</li>
+        <li>No more than two Five builds at once. Three of them would pass 15 hours a week (see the Numbers tab).</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">2</span>Scope grows because "a workflow" is fuzzy</summary>
+    <div class="body">
+      <p>A fixed price only works if the size of the work is fixed. Clients will ask for one more step, one more system, one more exception.</p>
+      <ul>
+        <li>Define it in writing: one trigger, one outcome, up to three systems, one owner.</li>
+        <li>One-page spec per workflow, signed before the build starts. The spec lists what is out.</li>
+        <li>New requests go on a list for the next workflow slot or for Care Plus. The answer is "yes, next", never "yes, also".</li>
+        <li>Turn down processes that nobody at the client can describe from start to finish. Those are consulting projects, not builds.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">3</span>A workflow breaks or gets something wrong after handover</summary>
+    <div class="body">
+      <p>AI agents do the build and the monitoring. If one sends a wrong message to a customer or stops working in month five, your name is on it.</p>
+      <ul>
+        <li>You review every workflow yourself before handover. That stays true at any client count.</li>
+        <li>A person approves anything that moves money or goes to a customer, at least for the first 30 days.</li>
+        <li>Every workflow logs what it did and alerts when it fails, so a failure is noticed quickly.</li>
+        <li>30 days of free fixes after each handover, then the care plan. Say plainly that without care the client runs it themselves.</li>
+        <li>Have the services agreement reviewed by a lawyer and carry professional liability insurance before client one.</li>
+      </ul>
+    </div>
+  </details>
+  <div class="card">
+    <h3>Also worth naming</h3>
+    <p class="small muted" style="margin:0">Before any outreach, confirm that your full-time employer's outside-work and conflict-of-interest rules allow this, and keep the business fully separate from that job: your own equipment, your own accounts, your own hours, and no clients connected to it.</p>
+  </div>
+</section>
+
+<!-- DECIDE -->
+<section class="panel" id="p-decide" role="tabpanel">
+  <h2>What you must decide or provide</h2>
+  <p class="muted">Check items off as you go. <span id="doneCount">0</span> of <span id="totalCount">0</span> done. Nothing is saved or sent.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Decide</h3><div id="decList"></div></div>
+    <div class="card"><h3>Provide</h3><div id="provList"></div></div>
+  </div>
+  <div class="card hi">
+    <h3>If you pick this option, the first move is</h3>
+    <p style="margin:0">Block two evenings this week to build the demo workflow, and write down the 30 names. Everything else follows from those two things.</p>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">iExecute.ai &middot; Option 1, done-for-you builds &middot; draft for Sammy Ray. Every hour, ratio, and timeline on this page is an estimate until measured on a real build. No clients, results, or testimonials are claimed.</div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var r1=function(n){return (Math.round(n*10)/10).toFixed(1)};
+
+  // ---- model inputs (single source of truth) ----
+  var TIERS=[{name:'One',price:7000,wf:1},{name:'Three',price:10000,wf:3},{name:'Five',price:15000,wf:5}];
+  var CARE=[{fee:1500,hrs:2},{fee:3000,hrs:4}];
+  var MONTHS=4, HRS_CLIENT=8, HRS_WF=12, SALES=12, WEEKS=4.33, CEIL=15, MAXBUILD=3;
+  var buildHrs=function(t){return HRS_CLIENT+HRS_WF*t.wf};
+  function calc(n,ti,ci){
+    var t=TIERS[ti],c=CARE[ci],b=Math.min(n,MAXBUILD),k=n-b;
+    var pay=t.price/MONTHS, rev=b*pay+k*c.fee;
+    var mo=b*buildHrs(t)/MONTHS+k*c.hrs+SALES, wk=mo/WEEKS;
+    return {t:t,c:c,b:b,k:k,pay:pay,rev:rev,mo:mo,wk:wk,rate:rev/mo};
+  }
+
+  // ---- tabs ----
+  $$('.tab').forEach(function(b){b.addEventListener('click',function(){
+    $$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.tab)});
+    window.scrollTo(0,0);
+  })});
+  function seg(id,attr,fn){var bs=$$('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});fn(+b.dataset[attr]);})});}
+
+  // ---- buyer examples ----
+  var EX=[
+    ['Quote follow-up','Today: quotes go out and nobody chases them.','Workflow: every open quote gets a drafted follow-up on day 3 and day 7, the salesperson approves with one tap, and replies are logged against the quote.'],
+    ['Invoice intake','Today: someone retypes supplier invoices from email into the accounting system.','Workflow: invoices are read as they arrive, matched to the purchase order, and queued for approval. Mismatches go to a person with the reason attached.'],
+    ['Inbox triage','Today: a shared inbox and voicemail box that one person sorts by hand all morning.','Workflow: each message is labeled, routed to the right person, and given a drafted reply. Urgent ones raise an alert.'],
+    ['New customer setup','Today: a new customer means six forms, three systems, and a checklist on paper.','Workflow: one intake form creates the records, sends the welcome packet, books the kickoff, and tells the team what is still missing.'],
+    ['Weekly report','Today: a manager spends Friday afternoon pulling numbers into a spreadsheet.','Workflow: the numbers are pulled every Friday, checked against last week, and sent as a one-page summary with anything unusual called out.']
+  ];
+  function showEx(i){$('#exOut').innerHTML='<h3>'+EX[i][0]+' <span class="tag ex">example</span></h3><p class="small muted">'+EX[i][1]+'</p><p class="small" style="margin:0">'+EX[i][2]+'</p>';}
+  seg('exSeg','ex',showEx);showEx(0);
+
+  // ---- offer tiers ----
+  function showTier(i){
+    var t=TIERS[i],h=buildHrs(t),pay=t.price/MONTHS;
+    $$('#tiers .tier').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.tier===i?'true':'false')});
+    $('#tierOut').innerHTML='<h3>'+t.name+': '+usd(t.price)+' for '+(t.wf===1?'1 workflow':'up to '+t.wf+' workflows')+'</h3>'+
+      '<div class="grid g3"><div><div class="label">Client pays</div><div class="stat">'+usd(pay)+'<small> / month &times; 4</small></div></div>'+
+      '<div><div class="label">Your hours <span class="tag">assumption</span></div><div class="stat">'+h+'<small> total, '+(h/MONTHS)+' / month</small></div></div>'+
+      '<div><div class="label">Per hour of yours <span class="tag">assumption</span></div><div class="stat">'+usd(t.price/h)+'</div></div></div>'+
+      '<div class="formula">'+usd(t.price)+' &divide; 4 months = '+usd(pay)+' a month<br>8 hours per client + 12 hours &times; '+t.wf+' workflow'+(t.wf>1?'s':'')+' = '+h+' hours<br>'+usd(t.price)+' &divide; '+h+' hours = '+usd(t.price/h)+' per hour</div>'+
+      '<p class="small muted" style="margin:0">Per workflow the client pays '+usd(t.price/t.wf)+'. Hours are a starting estimate, to be replaced with measured hours after the first build.</p>';
+  }
+  $$('#tiers .tier').forEach(function(b){b.addEventListener('click',function(){showTier(+b.dataset.tier)})});showTier(1);
+
+  // ---- first 3 steps ----
+  var STEPS=[
+    ['Clear the runway','Confirm your employer\'s outside-work rules allow this. Set up the business entity, a bank account, a one-page services agreement, and insurance. No outreach before this is done.'],
+    ['Build one demo workflow','Pick a common process (quote follow-up or inbox triage) and build it end to end on made-up data. Record a 3-minute screen video. It is labeled as a demo, never as client work.'],
+    ['Write down 30 names','People you already know who own or run operations at 20 to 200 person companies, with no connection to your employer. Former colleagues who moved on, veterans in business, neighbors, your accountant\'s other clients.'],
+    ['Send 10 personal notes a week','Three sentences, written by you, one person at a time: what you are doing, the demo video, and an offer of a free 30-minute hours audit. No mass email.'],
+    ['Run the hours audit call','30 minutes by video. Ask what eats the week. List the processes, estimate hours for each with them, and pick the top one to three. Show the demo live. Do not pitch until the last five minutes.'],
+    ['Send a one-page proposal within 48 hours','Name the workflows in their words, the tier, the monthly payment, the start date, and the 30-day promise. One page. Follow up once after three days and once after seven.'],
+    ['Offer founding terms to the first three','Same price, no discount. In return for being early, they agree to let you measure hours saved and write it up, and to take one reference call. This is where your first real proof comes from.'],
+    ['Deliver workflow one fast, then ask','Get the first workflow running inside 30 days. At that handover, ask for one introduction to another owner. Clients two and three most likely come from here and from the remaining names.']
+  ];
+  var sb=$('#stepBtns');
+  STEPS.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1)+': '+s[0]);b.setAttribute('aria-pressed',i===0?'true':'false');
+    b.addEventListener('click',function(){showStep(i)});sb.appendChild(b);});
+  function showStep(i){$$('button',sb).forEach(function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')});
+    $('#stepOut').innerHTML='<div class="label">Step '+(i+1)+' of '+STEPS.length+'</div><h3>'+STEPS[i][0]+'</h3><p style="margin:0">'+STEPS[i][1]+'</p>';}
+  showStep(0);
+
+  // ---- 30 day plan ----
+  var WEEKS_PLAN=[
+    ['Week 1: Get ready to be paid','About 12 hours',['Confirm employer outside-work rules in writing.','Form the entity, open the bank account, pick an invoicing tool.','Draft the one-page services agreement and send it for legal review.','Build the demo workflow on made-up data and record the 3-minute video.','Write the list of 30 names.'],'Done when: demo video exists and the list has 30 names.'],
+    ['Week 2: Open the doors','About 12 hours',['Put the landing page live on iexecute.ai (your call, not done here).','Send the first 10 personal notes.','Write the hours audit call script and the proposal template.','Write the one-page workflow spec template and the access checklist.','Hold the first one or two calls if anyone answers quickly.'],'Done when: 10 notes sent and the proposal template is ready.'],
+    ['Week 3: Calls and proposals','About 12 hours',['Send 10 more notes.','Hold three to five hours audit calls, in the evening or at lunch.','Send each proposal within 48 hours of the call.','Offer founding terms to anyone who is a clear fit.','Note every objection you hear. They become the FAQ.'],'Done when: at least two proposals are out.'],
+    ['Week 4: First signature','About 12 hours',['Send the last 10 notes and follow up on open proposals.','Sign client one, collect the first monthly payment, and get the access checklist back.','Hold the kickoff and the first process walk-through (a two to three hour block, on-site if local).','Start the build on workflow one.','Start a simple log of your own hours per task.'],'Done when: one agreement signed and the first payment received.']
+  ];
+  function showWeek(i){var w=WEEKS_PLAN[i];$('#weekOut').innerHTML='<div class="label">'+w[1]+' <span class="tag">assumption</span></div><h3>'+w[0]+'</h3><ul>'+w[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="small" style="margin:0;color:var(--amber2)">'+w[3]+'</p>';}
+  seg('weekSeg','week',showWeek);showWeek(0);
+
+  // ---- numbers ----
+  var S={n:10,t:1,c:0};
+  function render(){
+    var m=calc(S.n,S.t,S.c);
+    $('#oRev').textContent=usd(m.rev);
+    $('#oSplit').textContent=m.b+' in build, '+m.k+' in care';
+    $('#oWk').textContent=r1(m.wk);
+    $('#oMo').textContent=r1(m.mo).replace('.0','');
+    $('#oRate').textContent=usd(m.rate);
+    var over=m.wk>CEIL,mt=$('#oMeter');mt.classList.toggle('over',over);$('i',mt).style.width=Math.min(100,m.wk/CEIL*100)+'%';
+    var f=$('#oFlag');f.className='flag '+(over?'over':'ok');f.textContent=over?'Over the 15 hour ceiling':'Inside the 15 hour ceiling';
+    $('#fRev').innerHTML=m.b+' &times; ('+usd(m.t.price)+' &divide; 4) + '+m.k+' &times; '+usd(m.c.fee)+' = '+usd(m.b*m.pay)+' + '+usd(m.k*m.c.fee)+' = <b>'+usd(m.rev)+'</b>';
+    $('#fHrs').innerHTML=m.b+' &times; (8 + 12 &times; '+m.t.wf+') &divide; 4 + '+m.k+' &times; '+m.c.hrs+' + 12 = '+(m.b*buildHrs(m.t)/MONTHS)+' + '+(m.k*m.c.hrs)+' + 12 = <b>'+m.mo+' hours a month</b><br>'+m.mo+' &divide; 4.33 = <b>'+r1(m.wk)+' hours a week</b>';
+    var h='<tr><th>Clients</th><th>Build / care</th><th class="n">Revenue / mo</th><th class="n">Hours / mo</th><th class="n">Hours / wk</th><th class="n">Per hour</th></tr>';
+    [3,5,10].forEach(function(n){var x=calc(n,S.t,S.c);h+='<tr'+(n===S.n?' class="cur"':'')+'><td>'+n+'</td><td>'+x.b+' / '+x.k+'</td><td class="n">'+usd(x.rev)+'</td><td class="n">'+x.mo+'</td><td class="n">'+r1(x.wk)+(x.wk>CEIL?' *':'')+'</td><td class="n">'+usd(x.rate)+'</td></tr>'});
+    $('#cmp').innerHTML=h+'<tr><td colspan="6" class="muted small">* over the 15 hour weekly ceiling. Highlighted row is the selected client count.</td></tr>';
+  }
+  seg('nSeg','n',function(v){S.n=v;render()});seg('tSeg','t',function(v){S.t=v;render()});seg('cSeg','c',function(v){S.c=v;render()});render();
+
+  // ---- decisions ----
+  var DEC=[
+    ['Pick this lane','Done-for-you builds as the whole business, not one of several offers.'],
+    ['Confirm the prices','Keep $7,000 / $10,000 / $15,000 over four months, with a review after client three.'],
+    ['Approve the 30-day promise','First workflow running in 30 days or payments pause. Strong, but it is a real commitment.'],
+    ['Set the build cap','Three builds at a time, with a waitlist. Two if Five builds are in the mix.'],
+    ['Choose the build stack','Which automation platform and AI tooling the agents build on. Fewer is better.'],
+    ['Decide who owns the accounts','Recommended: client-owned accounts, so the client owns the workflow and pays the platform directly.'],
+    ['Set the geography','Dallas-Fort Worth for the on-site blocks, remote everywhere else, or remote only.'],
+    ['Decide on founding terms','Whether the first three clients trade a case study and a reference for an early slot.']
+  ];
+  var PROV=[
+    ['Employer clearance','Written confirmation that outside work of this kind is allowed.'],
+    ['Your weekly hours','The specific 10 to 15 hours, on the calendar, including two daytime call windows.'],
+    ['The list of 30 names','Only you can write it.'],
+    ['One demo workflow','Built on made-up data, with a 3-minute video.'],
+    ['Entity, bank account, insurance','And a services agreement reviewed by a lawyer.'],
+    ['A way to take payment','Monthly invoices by bank transfer or card.'],
+    ['A short bio and a photo','For the home page. 18+ years in enterprise contact center and automation engineering, U.S. Navy veteran, Dallas-Fort Worth.'],
+    ['A contact address','The landing page draft uses hello@iexecute.ai as a placeholder. It does not exist yet.']
+  ];
+  function list(el,items){items.forEach(function(it){var l=document.createElement('label');l.className='check';
+    l.innerHTML='<input type="checkbox"><span><b>'+it[0]+'</b><span class="small muted">'+it[1]+'</span></span>';el.appendChild(l);});}
+  list($('#decList'),DEC);list($('#provList'),PROV);
+  var boxes=$$('#p-decide input');$('#totalCount').textContent=boxes.length;
+  boxes.forEach(function(b){b.addEventListener('change',function(){$('#doneCount').textContent=boxes.filter(function(x){return x.checked}).length})});
+})();
+</script>
+</body>
+</html>

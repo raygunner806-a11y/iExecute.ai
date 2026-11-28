@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExecute.ai — The 30-Minute Live Build (Pitch 5)</title>
+<style>
+:root{
+  --bg:#0a0d0a;--panel:#111611;--panel2:#161d16;--line:#243024;--text:#e7efe4;--muted:#9db09a;
+  --acc:#b6ff3c;--acc-dim:#6f9c25;--warn:#ffcf5c;--bad:#ff7a6b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.01em}
+h2{font-size:clamp(21px,3.4vw,28px)}
+h3{font-size:17px}
+p{margin:0 0 12px}
+.mono{font-family:var(--mono)}
+.acc{color:var(--acc)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:700;font-size:17px}
+.brand i{font-style:normal;color:var(--acc)}
+.live{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 20px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+@media(min-width:860px){nav.tabs{grid-template-columns:repeat(8,1fr)}}
+nav.tabs button{min-height:46px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:12.5px;padding:4px 2px;cursor:pointer;line-height:1.2}
+nav.tabs button b{display:block;color:var(--acc-dim);font-weight:400;font-size:11px}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#0a0d0a;border-color:var(--acc);font-weight:700}
+nav.tabs button[aria-selected="true"] b{color:#0a0d0a}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px}
+.card.hl{border-color:var(--acc-dim)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g13{grid-template-columns:320px 1fr}}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--muted);margin:0 6px 6px 0}
+.tag.a{border-color:var(--warn);color:var(--warn)}
+.tag.ex{border-color:var(--acc-dim);color:var(--acc)}
+.one{font-size:clamp(19px,3.2vw,26px);line-height:1.35;font-weight:600}
+.clock{font-family:var(--mono);font-size:clamp(56px,16vw,96px);font-weight:700;color:var(--acc);letter-spacing:.02em;line-height:1;text-shadow:0 0 24px rgba(182,255,60,.25)}
+.bar{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--acc);width:0}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li:before{content:">";position:absolute;left:2px;color:var(--acc);font-family:var(--mono)}
+ul.no li:before{content:"x";color:var(--bad)}
+.btn{min-height:46px;padding:10px 16px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#0a0d0a;font-family:var(--mono);font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{flex:1 1 auto;min-height:46px;min-width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;font-family:var(--mono);font-size:14px;cursor:pointer;padding:6px 10px}
+.seg button.on{background:var(--acc);color:#0a0d0a;border-color:var(--acc);font-weight:700}
+.ros{display:grid;gap:6px}
+.ros button{display:flex;gap:10px;align-items:center;text-align:left;min-height:48px;width:100%;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--line);color:var(--text);border-radius:6px;padding:8px 10px;cursor:pointer;font-family:var(--sans);font-size:15px}
+.ros button .t{font-family:var(--mono);font-size:12.5px;color:var(--acc);flex:0 0 92px}
+.ros button.on{border-color:var(--acc);border-left-color:var(--acc);background:#1a2413}
+.ros button.pre .t,.ros button.post .t{color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-family:var(--mono);font-size:14px}
+.kv div{padding:6px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.kv div:nth-child(even){text-align:right;color:var(--acc);white-space:nowrap}
+.kv .tot{border-top:1px solid var(--acc-dim);border-bottom:0;font-weight:700;color:var(--text)}
+.kv .tot:nth-child(even){color:var(--acc)}
+.big{font-family:var(--mono);font-size:clamp(28px,6vw,40px);font-weight:700;color:var(--acc);line-height:1.1}
+label.f{display:block;font-size:13.5px;color:var(--muted);margin:0 0 10px}
+label.f span.a{color:var(--warn);font-family:var(--mono);font-size:11px;margin-left:4px}
+label.f input,label.f select{display:block;width:100%;min-height:46px;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:16px;padding:8px 10px}
+label.f input:focus,label.f select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.formula{font-family:var(--mono);font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-wrap:anywhere;margin:10px 0 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+details summary{cursor:pointer;min-height:52px;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"[+]";font-family:var(--mono);color:var(--acc);flex:0 0 auto}
+details[open] summary:before{content:"[-]"}
+details .in{padding:0 16px 16px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--mono);color:#0a0d0a;background:var(--acc);border-radius:6px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tier{display:flex;flex-direction:column}
+.tier .p{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--acc)}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:#b6ff3c;flex:0 0 auto}
+.meter{position:relative;height:26px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.meter span{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.meter i{position:absolute;top:0;bottom:0;border-left:2px dashed var(--warn)}
+.note{border-left:3px solid var(--warn);padding:6px 0 6px 12px;color:var(--muted);font-size:14px;margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.week{border-left:3px solid var(--acc);padding-left:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i>i</i>Execute.ai <span class="muted" style="font-weight:400">/ pitch 5 of 5</span></div>
+  <div class="live"><span class="dot"></span>THE 30-MINUTE LIVE BUILD &middot; prepared for Sammy Ray</div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Pitch sections">
+  <button role="tab" data-tab="biz" aria-selected="true"><b>01</b>Business</button>
+  <button role="tab" data-tab="call" aria-selected="false"><b>02</b>The call</button>
+  <button role="tab" data-tab="offer" aria-selected="false"><b>03</b>Offer</button>
+  <button role="tab" data-tab="first" aria-selected="false"><b>04</b>First 3</button>
+  <button role="tab" data-tab="plan" aria-selected="false"><b>05</b>30 days</button>
+  <button role="tab" data-tab="num" aria-selected="false"><b>06</b>Numbers</button>
+  <button role="tab" data-tab="risk" aria-selected="false"><b>07</b>Risks</button>
+  <button role="tab" data-tab="dec" aria-selected="false"><b>08</b>Decide</button>
+</nav>
+
+<!-- 01 BUSINESS -->
+<section class="panel on" id="p-biz">
+  <div class="grid g13">
+    <div class="card hl" style="text-align:center">
+      <div class="mono small muted">session clock</div>
+      <div class="clock">30:00</div>
+      <div class="mono small muted">one task &middot; your samples &middot; you keep it</div>
+    </div>
+    <div class="card">
+      <div class="mono small acc">THE BUSINESS IN ONE SENTENCE</div>
+      <p class="one">On a free 30-minute call, Sammy builds a working fix for one real task while the prospect watches, then sells the finished, taught, monitored version as a fixed-price package.</p>
+      <p class="muted">Every other consultant opens with a deck and a promise. This one opens with the thing itself. The discovery call and the proof are the same 30 minutes.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Who buys it</h3>
+      <ul class="clean">
+        <li>Owner, COO or operations lead at a company of roughly 20 to 200 people.</li>
+        <li>No AI or automation specialist on staff. IT is one person or an outside firm.</li>
+        <li>Already paying for AI seats. People use them to rewrite emails, and that is all.</li>
+        <li>Office-heavy work: quotes, intake, invoices, scheduling, weekly reports, follow-ups.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px"><span class="tag ex">examples</span>insurance agencies, property managers, home-service companies, freight brokers, accounting firms, clinic back offices. These are example types, not named prospects.</p>
+    </div>
+    <div class="card">
+      <h3>Why now</h3>
+      <ul class="clean">
+        <li>The licenses are bought. Renewal is coming, and there is nothing to show for the spend.</li>
+        <li>They have sat through AI slide decks and trust none of them.</li>
+        <li>Agent tooling is now good enough that a narrow task really can be built in half an hour, if it is scoped well.</li>
+        <li>A live build cannot be faked. It is the one pitch a skeptic will sit through.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Why this lane wins for Sammy in particular</h3>
+    <div class="grid g3">
+      <div><div class="mono acc small">FITS THE CALENDAR</div><p class="small">A 45-minute slot fits before work, at lunch, in the evening, or on Saturday. No travel. No proposal writing: the build is the proposal.</p></div>
+      <div><div class="mono acc small">FITS THE SKILL</div><p class="small">18+ years of contact center and automation engineering means Sammy can hear a messy process and shape it on the spot. That is hard to copy.</p></div>
+      <div><div class="mono acc small">FITS THE NAME</div><p class="small">At minute 24 the prospect runs it themselves. They say "I execute" before they have paid anything.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE CALL -->
+<section class="panel" id="p-call">
+  <div class="card">
+    <h2>The 45-minute slot, with 30 minutes on the clock</h2>
+    <p class="muted">Tap any block to see what Sammy does, what the prospect does, and the guard rail. "Run the clock" plays the session at one second per minute.</p>
+    <div class="grid g13">
+      <div style="text-align:center">
+        <div class="clock" id="rosClock" style="font-size:clamp(48px,13vw,72px)">30:00</div>
+        <div class="bar"><span id="rosBar"></span></div>
+        <button class="btn" id="rosPlay" type="button">Run the clock</button>
+        <button class="btn ghost" id="rosReset" type="button">Reset</button>
+      </div>
+      <div class="ros" id="rosList"></div>
+    </div>
+    <div class="card hl" style="margin:16px 0 0" id="rosDetail" aria-live="polite"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>What is built in 30 minutes</h3>
+      <p class="small muted">The rule: one input, one transformation, one output, with a person approving the result.</p>
+      <ul class="clean">
+        <li><b>Inbox triage.</b> Sort incoming requests and draft the replies.</li>
+        <li><b>Document to data.</b> Pull fields from invoices, forms or PDFs into a clean sheet.</li>
+        <li><b>Report builder.</b> Turn a raw export into the weekly summary someone writes by hand.</li>
+        <li><b>Request to record.</b> Turn a messy request into a structured ticket or a draft quote.</li>
+        <li><b>Notes to follow-ups.</b> Turn a call or meeting transcript into action items and drafts.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Five patterns, five rehearsed starter kits. The prospect picks one on the intake form. If the task fits none of them, Sammy says so before the call and offers a normal conversation instead.</p>
+    </div>
+    <div class="card">
+      <h3>What is not built in 30 minutes</h3>
+      <ul class="clean no">
+        <li>No logins to the prospect's systems. No connections to live software.</li>
+        <li>No real customer data. Scrubbed samples only, sent 24 hours ahead.</li>
+        <li>No health records, card numbers or anything regulated.</li>
+        <li>No multi-system chains, no error handling, no monitoring, no security review.</li>
+        <li>No promise that the prototype is ready for daily use.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">That list is not a weakness. It is the paid work. Sammy reads it out at minute 27.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>How it reliably works live</h3>
+      <ul class="clean">
+        <li><b>Intake gate.</b> A five-minute form: the task, the pattern, three to five sample inputs, what "done" looks like.</li>
+        <li><b>30-minute prep.</b> The night before, Sammy runs their samples through the starter kit in private. He knows it works before he dials in.</li>
+        <li><b>Said out loud.</b> "I start from a tested starter. Everything specific to you gets built in front of you." No pretending it is from zero.</li>
+        <li><b>Sammy talks, the agent types.</b> He directs an AI agent and narrates, so the prospect sees the delivery model too.</li>
+        <li><b>Checkpoint at 16:00.</b> If there is no output on screen by then, he moves to the fallback without drama.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What the prospect keeps</h3>
+      <p class="small muted">Sent the same day, whether or not they buy. Call it the Keep Kit.</p>
+      <ul class="clean">
+        <li>The working prototype: instructions, settings and their sample outputs, exported as files.</li>
+        <li>The recording of the session.</li>
+        <li>A one-page Hours Map: the three or four processes they named, with their own hour estimates.</li>
+        <li>A fixed-price quote, good for 14 days.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8px">When a live build goes wrong</h3>
+  <details><summary>The tool or the connection fails mid-call</summary><div class="in"><p>Sammy shows the run from last night's prep on their own samples: "I ran your samples as a safety net. Here is that run while I restart." A phone hotspot is the backup connection. If the call drops entirely, he rebooks within the week and sends the prep run that day.</p></div></details>
+  <details><summary>The task turns out bigger than one input and one output</summary><div class="in"><p>He shrinks it on the spot to the first step, says so plainly, and builds that. The rest goes on the Hours Map as paid scope. A smaller thing that works beats a bigger thing that half works.</p></div></details>
+  <details><summary>Nothing useful is on screen by minute 20</summary><div class="in"><p>He stops the clock and calls it: "This did not come together live. That is on me." Then the 48-hour finish: a working prototype and a five-minute recorded walkthrough within two days, at no charge. Honest recovery is its own kind of proof.</p></div></details>
+  <details><summary>The task is not a fit for AI at all</summary><div class="in"><p>He says so, explains why in two sentences, and still sends the Hours Map. No sale is attempted. That prospect is the most likely source of a referral.</p></div></details>
+</section>
+
+<!-- 03 OFFER -->
+<section class="panel" id="p-offer">
+  <div class="card">
+    <h2>The offer: free front door, three fixed prices, two care plans</h2>
+    <p class="muted">I kept Sammy's three price points. I changed what the first one means and when the first payment lands. Reasons are below the cards.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card tier"><div class="mono small muted">STEP 0</div><h3>The Live Build</h3><div class="p">$0</div><p class="small">45-minute slot, 30 on the clock. They keep the Keep Kit.</p><p class="small muted">Cost to Sammy: 1.5 hours per call held <span class="tag a">assumption</span></p></div>
+    <div class="card tier hl"><div class="mono small muted">PACKAGE 1</div><h3>Finish the Live Build</h3><div class="p">$7,000</div><p class="small">The workflow from the call, made real: connected, tested, monitored, taught. Running within 30 days of access.</p><p class="mono small acc">4 x $1,750 monthly</p></div>
+    <div class="card tier"><div class="mono small muted">PACKAGE 2</div><h3>The Hours Map, built</h3><div class="p">$10,000</div><p class="small">Up to 3 workflows from the Hours Map. First one running in 30 days, the rest inside four months.</p><p class="mono small acc">4 x $2,500 monthly</p></div>
+  </div>
+  <div class="grid g3">
+    <div class="card tier"><div class="mono small muted">PACKAGE 3</div><h3>The full set</h3><div class="p">$15,000</div><p class="small">Up to 5 workflows inside four months.</p><p class="mono small acc">4 x $3,750 monthly</p></div>
+    <div class="card tier"><div class="mono small muted">CARE</div><h3>Keep it running</h3><div class="p">$1,500<span class="small muted">/mo</span></div><p class="small">Up to 3 workflows watched by agents, fixes when something breaks, one 30-minute review a month, reply within one business day.</p></div>
+    <div class="card tier"><div class="mono small muted">CARE PLUS</div><h3>Keep it growing</h3><div class="p">$3,000<span class="small muted">/mo</span></div><p class="small">Up to 5 workflows, plus one change or small new build each month, and two calls a month.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>The math</h3>
+      <div class="kv">
+        <div>$7,000 / 4 payments</div><div>$1,750 a month</div>
+        <div>$10,000 / 4 payments</div><div>$2,500 a month</div>
+        <div>$15,000 / 4 payments</div><div>$3,750 a month</div>
+        <div>$7,000 / 1 workflow</div><div>$7,000 each</div>
+        <div>$10,000 / 3 workflows</div><div>$3,333 each</div>
+        <div>$15,000 / 5 workflows</div><div>$3,000 each</div>
+      </div>
+      <p class="small muted" style="margin-top:10px">Every workflow ships with a one-page runbook and a recorded teaching session, so the client's own person runs it.</p>
+    </div>
+    <div class="card">
+      <h3>What I changed, and why</h3>
+      <ul class="clean">
+        <li><b>First payment is due at signing.</b> Month one of four. Cash arrives the day the work starts, not 30 days later.</li>
+        <li><b>The $7,000 package is named after the call.</b> The prospect already owns a prototype. "Finish it" is an easier yes than "start something".</li>
+        <li><b>The live build stays free.</b> A fee would turn the front door into a product and slow the first 40 conversations.</li>
+        <li><b>No cheaper tier.</b> A $2,000 "tidy up the prototype" option would fill Sammy's 10 to 15 hours with small jobs.</li>
+        <li><b>Care is defined by workflow count and reply time.</b> It can be delivered around a full-time job.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Payback check Sammy runs on the wrap-up <span class="tag ex">example</span></h3>
+    <p class="small muted">The prospect supplies these numbers on the call. Defaults below are illustrative only.</p>
+    <div class="grid g2">
+      <div>
+        <label class="f">Package<select id="pbPkg"><option value="7000">$7,000 — 1 workflow</option><option value="10000" selected>$10,000 — up to 3</option><option value="15000">$15,000 — up to 5</option></select></label>
+        <label class="f">Hours a week these processes take today <span class="a">prospect's estimate</span><input id="pbH" type="number" min="0" step="1" value="25" inputmode="decimal"></label>
+        <label class="f">Share of those hours the workflows remove, % <span class="a">assumption</span><input id="pbS" type="number" min="0" max="100" step="5" value="60" inputmode="decimal"></label>
+        <label class="f">Loaded cost of an hour, $ <span class="a">prospect's estimate</span><input id="pbC" type="number" min="0" step="1" value="40" inputmode="decimal"></label>
+      </div>
+      <div>
+        <div class="mono small muted">labor value freed per month</div>
+        <div class="big" id="pbSave">$0</div>
+        <div class="mono small muted" style="margin-top:12px">months to pay back the package</div>
+        <div class="big" id="pbMonths">0</div>
+        <div class="formula">value per month = hours x share x cost x 4.333 weeks<br>payback months = package price / value per month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FIRST 3 -->
+<section class="panel" id="p-first">
+  <div class="card">
+    <h2>How the first 3 clients are won</h2>
+    <p class="muted">No ads, no cold lists. Forty personal invitations to people Sammy already knows, and a calendar with five slots a week.</p>
+    <div class="step"><div class="n">1</div><div><b>Write the list of 40.</b> People Sammy knows who own or run operations at small and mid-size companies. Former colleagues who moved on, neighbors, fellow veterans, church, kids' sports, local business groups. Leave off anyone tied to his day job.</div></div>
+    <div class="step"><div class="n">2</div><div><b>Send one short personal note each.</b> "I am doing a handful of free live builds. Send me one task that eats your week and a few samples. I will build a working fix in 30 minutes while you watch. You keep it." Link to the home page.</div></div>
+    <div class="step"><div class="n">3</div><div><b>Intake form does the screening.</b> Task, pattern, samples, what done looks like. No samples, no slot.</div></div>
+    <div class="step"><div class="n">4</div><div><b>Prep for 30 minutes the night before.</b> Run their samples through the starter kit. Save that run as the safety net.</div></div>
+    <div class="step"><div class="n">5</div><div><b>Hold the live build.</b> Clock on screen. Prospect drives at minute 24. Before hanging up, book a 15-minute decision call inside five days.</div></div>
+    <div class="step"><div class="n">6</div><div><b>Send the Keep Kit the same day.</b> Prototype, recording, Hours Map, fixed quote good for 14 days.</div></div>
+    <div class="step"><div class="n">7</div><div><b>Decision call.</b> One question: "Do you want this running for real?" Signature and first payment the same day.</div></div>
+    <div class="step"><div class="n">8</div><div><b>Ask every attendee for two things.</b> One introduction, and permission to share a short clip of their session with names removed. Real recordings become the marketing. Nothing is invented.</div></div>
+  </div>
+
+  <div class="card hl">
+    <h3>Funnel calculator</h3>
+    <p class="small muted">Every input below is an assumption until Sammy has real calls behind him. Change any of them.</p>
+    <div class="seg"><button type="button" id="preFirst" class="on">First-3 push (40 warm invitations)</button><button type="button" id="preSteady">Steady month (25 cooler invitations)</button></div>
+    <div class="grid g2">
+      <div>
+        <label class="f">Invitations sent <span class="a">assumption</span><input id="fInv" type="number" min="0" step="1" value="40" inputmode="decimal"></label>
+        <label class="f">Share who book a live build, % <span class="a">assumption</span><input id="fBook" type="number" min="0" max="100" step="1" value="40" inputmode="decimal"></label>
+        <label class="f">Share who show up, % <span class="a">assumption</span><input id="fShow" type="number" min="0" max="100" step="1" value="80" inputmode="decimal"></label>
+        <label class="f">Share of held builds that buy, % <span class="a">assumption</span><input id="fClose" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"></label>
+        <label class="f">Prep hours per booked build <span class="a">assumption</span><input id="fPrep" type="number" min="0" step="0.25" value="0.5" inputmode="decimal"></label>
+        <label class="f">Call plus follow-up hours per held build <span class="a">assumption</span><input id="fCall" type="number" min="0" step="0.25" value="1" inputmode="decimal"></label>
+        <label class="f">Average package signed, $ <span class="a">assumption</span><input id="fPkg" type="number" min="0" step="500" value="10000" inputmode="decimal"></label>
+      </div>
+      <div>
+        <div class="kv">
+          <div>Live builds booked</div><div id="oBooked">0</div>
+          <div>Live builds held</div><div id="oHeld">0</div>
+          <div>New clients</div><div id="oClients">0</div>
+          <div>Sammy's hours on live builds</div><div id="oHours">0</div>
+          <div>...of which on calls that did not close or did not show</div><div id="oLost">0</div>
+          <div>Hours per client won</div><div id="oPer">0</div>
+          <div>Contract value signed</div><div id="oVal">$0</div>
+          <div>Cash at signing (first of 4 payments)</div><div id="oCash">$0</div>
+        </div>
+        <div class="formula">booked = invitations x book %<br>held = booked x show %<br>clients = held x close %<br>hours = booked x prep + held x call<br>unconverted hours = (booked - held) x prep + (held - clients) x (prep + call)<br>cash at signing = clients x package / 4</div>
+      </div>
+    </div>
+    <p class="note">Fractions are kept on purpose. 3.2 clients means "probably three, maybe four", not a promise.</p>
+  </div>
+</section>
+
+<!-- 05 PLAN -->
+<section class="panel" id="p-plan">
+  <div class="card"><h2>30-day launch plan</h2><p class="muted">Planned at about 12 hours a week. Hour figures are estimates.</p></div>
+  <div class="card week"><div class="mono acc small">WEEK 1 &middot; DAYS 1-7 &middot; about 12 hours</div><h3>Decide and build the kit</h3>
+    <ul class="clean"><li>Confirm the day job's outside-work rules. Write down which industries are off limits.</li><li>Pick the tool stack for live builds: one AI agent tool, one automation platform, one recorder.</li><li>Build the five starter kits. Rehearse each one twice against a timer.</li><li>Write the intake form, the Keep Kit template and the one-page quote.</li><li>Choose five weekly call slots and open the booking calendar.</li></ul></div>
+  <div class="card week"><div class="mono acc small">WEEK 2 &middot; DAYS 8-14 &middot; about 12 hours</div><h3>Practice with friendly people</h3>
+    <ul class="clean"><li>Put the home page live on iexecute.ai (Sammy does this; nothing here is published).</li><li>Hold four practice live builds with friends who are not prospects. Record them.</li><li>Fix whatever broke. Tighten the intake form.</li><li>Write the list of 40. Send the first 20 invitations.</li></ul></div>
+  <div class="card week"><div class="mono acc small">WEEK 3 &middot; DAYS 15-21 &middot; about 13 hours</div><h3>Real live builds</h3>
+    <ul class="clean"><li>Hold four or five live builds. Keep Kit out the same day, every time.</li><li>Send the second 20 invitations.</li><li>Book a decision call for each build held.</li><li>Ask each attendee for one introduction.</li></ul></div>
+  <div class="card week"><div class="mono acc small">WEEK 4 &middot; DAYS 22-30 &middot; about 13 hours</div><h3>Close, start, and read the numbers</h3>
+    <ul class="clean"><li>Hold decision calls. Sign the first client and take the first payment.</li><li>Hold four or five more live builds.</li><li>Kick off client one. Agents start the build. Sammy reviews.</li><li>Share the first session clip, with permission and names removed.</li><li>Count booked, held and closed. Apply the stop rule in the Risks tab.</li></ul></div>
+  <div class="card hl"><h3>Where day 30 should land <span class="tag a">assumptions</span></h3>
+    <div class="kv"><div>Invitations sent</div><div>40</div><div>Live builds booked (40%)</div><div>16</div><div>Live builds held by day 30 (the rest spill into month 2)</div><div>about 9</div><div>Clients signed by day 30</div><div>1, with 2 more in month 2</div><div>Cash collected by day 30 (one first payment of $1,750 to $3,750)</div><div>$1,750+</div></div>
+    <p class="note">Time to first dollar: around day 28 to 35, assuming the first signature comes from the week-3 builds and payment is due at signing.</p></div>
+</section>
+
+<!-- 06 NUMBERS -->
+<section class="panel" id="p-num">
+  <div class="card">
+    <h2>Monthly revenue and hours</h2>
+    <p class="muted">Pick a client count. Every line is computed from the assumptions listed underneath.</p>
+    <div class="seg" id="nSeg"><button type="button" data-n="3">3 clients</button><button type="button" data-n="5">5 clients</button><button type="button" data-n="10" class="on">10 clients</button></div>
+    <div class="grid g2">
+      <div class="card" style="margin:0"><div class="mono small muted">revenue per month</div><div class="big" id="nRev">$0</div><div class="mono small muted" id="nRevHr"></div></div>
+      <div class="card" style="margin:0"><div class="mono small muted">Sammy's hours per week</div><div class="big" id="nHrs">0</div>
+        <div class="meter" aria-hidden="true"><span id="nMeter"></span><i style="left:66.67%"></i><i style="left:100%"></i></div>
+        <div class="mono small muted">dashed lines: 10 and 15 hours a week</div></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Revenue lines</h3><div class="kv" id="nRevLines"></div>
+      <div class="formula">revenue = (n7 x 1,750) + (n10 x 2,500) + (n15 x 3,750) + (c1 x 1,500) + (c2 x 3,000)</div></div>
+    <div class="card"><h3>Hours lines (per month)</h3><div class="kv" id="nHrLines"></div>
+      <div class="formula">hours/month = (n7 x 4) + (n10 x 7) + (n15 x 10) + (c1 x 2) + (c2 x 4) + 6.5 + 6 + 4<br>hours/week = hours/month / 4.333</div></div>
+  </div>
+  <div class="card">
+    <h3>Steady-state assumptions <span class="tag a">all assumptions</span></h3>
+    <ul class="clean">
+      <li>A "client" is anyone paying that month: either inside the four monthly build payments, or on a care plan.</li>
+      <li>At 10 clients: one new client a month, each in build for four months (4 in build). 60% move to care and stay 10 months on average (0.6 x 10 = 6 on care).</li>
+      <li>Client mix at each level is fixed as shown in the revenue lines. A different mix changes the totals.</li>
+      <li>Sammy's hours per month per client: 4 for a $7,000 build, 7 for a $10,000 build, 10 for a $15,000 build, 2 for Care, 4 for Care Plus. Agents do the building and the watching. These hours are discovery, client calls, teaching and final review.</li>
+      <li>Selling: 5 live builds booked a month, 4 held, at 0.5 hours prep each and 1 hour per held call = 6.5 hours, including the calls that do not close.</li>
+      <li>Outreach: 6 hours a month. Admin and invoicing: 4 hours a month.</li>
+      <li>Revenue is gross. Tools are not subtracted (about $400 a month, an estimate), nor are taxes or insurance.</li>
+      <li>A month is 4.333 weeks (52 / 12).</li>
+    </ul>
+    <p class="note">At 10 clients Sammy is at 14.0 hours a week against a 15-hour ceiling. Ten is the cap for this model, not a stepping stone. Past eight clients, raise prices instead of adding hours.</p>
+  </div>
+</section>
+
+<!-- 07 RISKS -->
+<section class="panel" id="p-risk">
+  <div class="card"><h2>Top 3 risks</h2><p class="muted">Tap each one.</p></div>
+  <details open><summary>1. A live build fails in front of the prospect</summary><div class="in">
+    <p><b>Why it matters:</b> the whole front door is a live demonstration. A bad one is worse than no call.</p>
+    <ul class="clean"><li>Only five rehearsed patterns. Anything else gets a normal conversation, not a live build.</li><li>Samples in 24 hours ahead, pre-run in private. Sammy knows it works before the call.</li><li>Checkpoint at minute 16. Fallback to the prep run if the screen is empty.</li><li>The 48-hour finish if it still does not come together.</li><li>Track it: if more than 1 in 10 live builds needs the 48-hour finish, pause invitations and fix the kits.</li></ul></div></details>
+  <details><summary>2. Free builds eat the hours and do not convert</summary><div class="in">
+    <p><b>Why it matters:</b> Sammy has 10 to 15 hours a week. Each held build costs 1.5 of them. Some prospects will take the prototype and leave.</p>
+    <ul class="clean"><li>Cap it: no more than two live builds a week, five booked a month at steady state.</li><li>The intake form screens: no samples and no named decision-maker on the call means no slot.</li><li>The prototype is useful but not finished. Connections, error handling, monitoring and teaching are the paid part.</li><li><b>Stop rule:</b> after 12 held builds, if fewer than 2 have bought (under about 15%), add a $250 deposit credited to any package and narrow the invitation list to one or two industries.</li><li>Unconverted hours are already in the plan: 5.0 of the 6.5 selling hours a month at default assumptions.</li></ul></div></details>
+  <details><summary>3. The full-time job and the 15-hour ceiling</summary><div class="in">
+    <p><b>Why it matters:</b> 10 clients puts Sammy at 14.0 hours a week. One sick week, or one demanding client, breaks the schedule. A conflict with his employer would end the business.</p>
+    <ul class="clean"><li>Get the outside-work rules in writing before the first invitation. Stay out of his employer's industry and away from anyone connected to it.</li><li>No more than four clients in build at once. Number five goes on a dated waitlist.</li><li>Care promises a reply within one business day, never real-time support. Agents do the watching and write the first draft of every fix.</li><li>On-site visits only in two to three hour blocks, DFW only, and only when a client asks.</li><li>At eight clients, raise package prices for new clients rather than taking on more hours.</li></ul></div></details>
+</section>
+
+<!-- 08 DECIDE -->
+<section class="panel" id="p-dec">
+  <div class="card"><h2>What Sammy must decide or provide</h2><p class="muted">Tick them off as you go. Nothing is saved or sent anywhere.</p>
+    <h3 style="margin-top:14px">Decide</h3>
+    <label class="check"><input type="checkbox"><span>Is the live build free (my recommendation), or does it carry a $250 deposit from day one?</span></label>
+    <label class="check"><input type="checkbox"><span>Keep $7,000 / $10,000 / $15,000 with the first payment due at signing?</span></label>
+    <label class="check"><input type="checkbox"><span>Offer the 48-hour finish as a stated promise on the home page?</span></label>
+    <label class="check"><input type="checkbox"><span>Which five weekly slots (Central time)? Draft: Tue and Thu 7:00 am, Wed 12:00 pm, Thu 7:30 pm, Sat 9:00 am.</span></label>
+    <label class="check"><input type="checkbox"><span>Record every session, and ask permission to share clips?</span></label>
+    <label class="check"><input type="checkbox"><span>Which industries are off limits because of the day job?</span></label>
+    <label class="check"><input type="checkbox"><span>Final tagline. Draft used here: "Watch me build it. Then you execute."</span></label>
+    <h3 style="margin-top:18px">Provide</h3>
+    <label class="check"><input type="checkbox"><span>Written confirmation that outside work is allowed by his employer.</span></label>
+    <label class="check"><input type="checkbox"><span>The list of 40 names for the first invitations.</span></label>
+    <label class="check"><input type="checkbox"><span>The tool stack and a monthly tool budget (I assumed about $400).</span></label>
+    <label class="check"><input type="checkbox"><span>A business entity, a short contract, a way to invoice and take payment, and insurance. A lawyer and an accountant should look at these.</span></label>
+    <label class="check"><input type="checkbox"><span>A working email address and booking calendar for the home page. The draft form is not connected.</span></label>
+    <label class="check"><input type="checkbox"><span>A headshot and a three-sentence bio in his own words.</span></label>
+    <label class="check"><input type="checkbox"><span>About 12 hours in week one to build and rehearse the five starter kits.</span></label>
+  </div>
+  <div class="card hl"><h3>The case in four lines</h3>
+    <ul class="clean"><li>It is the only version where the sales call is the proof.</li><li>It costs 1.5 hours per prospect, which a full-time job can absorb.</li><li>It reaches $22,500 a month at 10 clients inside 14 hours a week, on the assumptions shown.</li><li>It makes the client say "I execute" on the first call.</li></ul></div>
+</section>
+
+<p class="small muted mono" style="margin-top:28px">iExecute.ai &middot; Sammy Ray &middot; planning document. All rates, hours and revenue figures are estimates and labeled as assumptions. No clients, results or testimonials are claimed.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var one=function(n){return (Math.round(n*10)/10).toFixed(1)};
+
+  /* tabs */
+  var tabs=document.querySelectorAll('nav.tabs button');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    document.querySelectorAll('section.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.tab)});
+    window.scrollTo(0,0);
+  })});
+
+  /* run of show */
+  var ROS=[
+    {k:'pre',t:'before',a:-5,b:0,title:'Hello and setup (5 min, off the clock)',s:'Confirms the one task and the samples received. Asks permission to record. Explains: "I start from a tested starter. Everything specific to you gets built in front of you."',p:'Confirms the task is still the right one.',g:'If the decision-maker is not on the call, build anyway but book the decision call with them before hanging up.'},
+    {a:0,b:3,title:'Frame the task',s:'Restates the task in one sentence and types the "done line" on screen: what output would make this worth having.',p:'Corrects the sentence until it is right.',g:'If the done line needs the word "and" twice, cut it to the first half.'},
+    {a:3,b:6,title:'Load the samples',s:'Shows the raw inputs they sent. Opens the starter kit for their pattern.',p:'Points out which sample is the awkward one.',g:'Scrubbed samples only. If real customer data appears, close it and use the others.'},
+    {a:6,b:14,title:'Build, pass one',s:'Directs the agent to tailor the starter to their rules, asking questions as he goes. Runs the first sample.',p:'Answers how they actually do it today.',g:'No side trips. New ideas go on the Hours Map, not into the build.'},
+    {a:14,b:16,title:'Checkpoint: first output on screen',s:'Shows the first result and asks what is wrong with it.',p:'Marks the two biggest problems.',g:'Nothing on screen by 16:00 means switch to the prep run. No apology tour.'},
+    {a:16,b:24,title:'Build, pass two',s:'Fixes the two problems. Runs all the samples. Adds the step where a person approves the result.',p:'Watches their own awkward sample go through.',g:'Fix two things, not five.'},
+    {a:24,b:27,title:'The prospect drives',s:'Hands over control or has them paste a fresh example. Stays quiet.',p:'Runs it themselves. This is the "I execute" moment.',g:'If the fresh example fails, say why and note it as the first thing the paid build handles.'},
+    {a:27,b:30,title:'Stop the clock and say what this is',s:'Saves and exports. States plainly: it works on samples, it is not connected, it has no error handling and no monitoring yet.',p:'Hears exactly what they are keeping.',g:'Never call the prototype finished.'},
+    {k:'post',t:'after',a:30,b:40,title:'Wrap-up (10 min, off the clock)',s:'Sketches the Hours Map: what else burns hours. Gives the fixed price. Books a 15-minute decision call inside five days.',p:'Names two or three more processes and guesses the hours.',g:'No discounting on the call. The quote is good for 14 days.'}
+  ];
+  var list=$('rosList'),cur=1,timer=null;
+  function fmt(m){var left=Math.max(0,Math.min(30,30-m));var mm=Math.floor(left);return (mm<10?'0':'')+mm+':00'}
+  function lab(r){if(r.k)return r.t==='before'?'-05:00':'+10:00';var f=function(x){return (x<10?'0':'')+x+':00'};return f(r.a)+'-'+f(r.b).slice(0,2)}
+  ROS.forEach(function(r,i){var b=document.createElement('button');b.type='button';if(r.k)b.className=r.k;
+    b.innerHTML='<span class="t">'+lab(r)+'</span><span>'+r.title+'</span>';
+    b.addEventListener('click',function(){stop();show(i)});list.appendChild(b)});
+  function show(i){cur=i;var r=ROS[i];
+    Array.prototype.forEach.call(list.children,function(b,j){b.classList.toggle('on',j===i)});
+    var m=Math.max(0,Math.min(30,r.a));
+    $('rosClock').textContent=fmt(m);$('rosBar').style.width=(m/30*100)+'%';
+    $('rosDetail').innerHTML='<div class="mono small acc">'+lab(r)+' &middot; '+r.title+'</div>'+
+      '<div class="grid g3" style="margin-top:10px"><div><div class="mono small muted">SAMMY</div><p class="small">'+r.s+'</p></div>'+
+      '<div><div class="mono small muted">PROSPECT</div><p class="small">'+r.p+'</p></div>'+
+      '<div><div class="mono small muted">GUARD RAIL</div><p class="small">'+r.g+'</p></div></div>';
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;$('rosPlay').textContent='Run the clock'}}
+  $('rosPlay').addEventListener('click',function(){
+    if(timer){stop();return}
+    var m=0;this.textContent='Pause';
+    var tick=function(){
+      var idx=1;for(var i=1;i<ROS.length-1;i++){if(m>=ROS[i].a)idx=i}
+      if(m>=30){show(ROS.length-1);$('rosClock').textContent='00:00';$('rosBar').style.width='100%';stop();return}
+      show(idx);$('rosClock').textContent=fmt(m);$('rosBar').style.width=(m/30*100)+'%';m++;
+    };tick();timer=setInterval(tick,1000);
+  });
+  $('rosReset').addEventListener('click',function(){stop();show(1)});
+  show(1);
+
+  /* payback */
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0}
+  function payback(){
+    var v=num('pbH')*(num('pbS')/100)*num('pbC')*(52/12);
+    $('pbSave').textContent=money(v);
+    $('pbMonths').textContent=v>0?one(parseFloat($('pbPkg').value)/v):'n/a';
+  }
+  ['pbPkg','pbH','pbS','pbC'].forEach(function(id){$(id).addEventListener('input',payback)});payback();
+
+  /* funnel */
+  function funnel(){
+    var booked=num('fInv')*num('fBook')/100, held=booked*num('fShow')/100, clients=held*num('fClose')/100;
+    var p=num('fPrep'),c=num('fCall'),pkg=num('fPkg');
+    var hours=booked*p+held*c, lost=(booked-held)*p+(held-clients)*(p+c);
+    $('oBooked').textContent=one(booked);$('oHeld').textContent=one(held);$('oClients').textContent=one(clients);
+    $('oHours').textContent=one(hours)+' h';$('oLost').textContent=one(lost)+' h';
+    $('oPer').textContent=clients>0?one(hours/clients)+' h':'n/a';
+    $('oVal').textContent=money(clients*pkg);$('oCash').textContent=money(clients*pkg/4);
+  }
+  ['fInv','fBook','fShow','fClose','fPrep','fCall','fPkg'].forEach(function(id){$(id).addEventListener('input',function(){
+    $('preFirst').classList.remove('on');$('preSteady').classList.remove('on');funnel()})});
+  function preset(inv,book,btn){$('fInv').value=inv;$('fBook').value=book;$('fShow').value=80;$('fClose').value=25;$('fPrep').value=0.5;$('fCall').value=1;$('fPkg').value=10000;
+    $('preFirst').classList.toggle('on',btn==='preFirst');$('preSteady').classList.toggle('on',btn==='preSteady');funnel()}
+  $('preFirst').addEventListener('click',function(){preset(40,40,'preFirst')});
+  $('preSteady').addEventListener('click',function(){preset(25,20,'preSteady')});
+  funnel();
+
+  /* numbers */
+  var PRICE={n7:1750,n10:2500,n15:3750,c1:1500,c2:3000};
+  var HRS={n7:4,n10:7,n15:10,c1:2,c2:4};
+  var NAME={n7:'$7,000 build',n10:'$10,000 build',n15:'$15,000 build',c1:'Care',c2:'Care Plus'};
+  var FIXED=[['Live builds: 5 booked x 0.5 + 4 held x 1.0',6.5],['Outreach',6],['Admin and invoicing',4]];
+  var MIX={3:{n7:1,n10:1,n15:0,c1:1,c2:0},5:{n7:1,n10:1,n15:1,c1:2,c2:0},10:{n7:1,n10:2,n15:1,c1:4,c2:2}};
+  var WEEKS=52/12;
+  function numbers(n){
+    var mix=MIX[n],rev=0,hrs=0,rl='',hl='';
+    Object.keys(PRICE).forEach(function(k){var q=mix[k];if(!q)return;
+      rev+=q*PRICE[k];hrs+=q*HRS[k];
+      rl+='<div>'+q+' x '+NAME[k]+' @ '+money(PRICE[k])+'</div><div>'+money(q*PRICE[k])+'</div>';
+      hl+='<div>'+q+' x '+NAME[k]+' @ '+HRS[k]+' h</div><div>'+one(q*HRS[k])+' h</div>';});
+    FIXED.forEach(function(f){hrs+=f[1];hl+='<div>'+f[0]+'</div><div>'+one(f[1])+' h</div>'});
+    rl+='<div class="tot">Revenue per month</div><div class="tot">'+money(rev)+'</div>';
+    hl+='<div class="tot">Hours per month</div><div class="tot">'+one(hrs)+' h</div>';
+    hl+='<div class="tot">Hours per week (/ 4.333)</div><div class="tot">'+one(hrs/WEEKS)+' h</div>';
+    $('nRevLines').innerHTML=rl;$('nHrLines').innerHTML=hl;
+    $('nRev').textContent=money(rev);$('nHrs').textContent=one(hrs/WEEKS);
+    $('nRevHr').textContent=money(rev/hrs)+' of revenue per hour of Sammy’s time';
+    $('nMeter').style.width=Math.min(100,hrs/WEEKS/15*100)+'%';
+    document.querySelectorAll('#nSeg button').forEach(function(b){b.classList.toggle('on',+b.dataset.n===n)});
+  }
+  document.querySelectorAll('#nSeg button').forEach(function(b){b.addEventListener('click',function(){numbers(+b.dataset.n)})});
+  numbers(10);
+})();
+</script>
+</body>
+</html>
