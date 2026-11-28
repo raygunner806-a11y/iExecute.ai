@@ -99,7 +99,7 @@ details .in{padding:0 16px 16px}
 @media(max-width:560px){
   #o-tbl{font-size:13.5px}
   #o-tbl th,#o-tbl td{padding:8px 6px}
-  #o-tbl th{font-size:11px;letter-spacing:0}
+  #o-tbl th{font-size:11px;letter-spacing:0;white-space:normal}
   #o-tbl th:nth-child(2),#o-tbl td:nth-child(2),#o-tbl th:nth-child(3),#o-tbl td:nth-child(3){display:none}
   .wrapok td.num,.wrapok th.num{white-space:normal}
   .wrapok th,.wrapok td{padding:8px}
@@ -594,7 +594,7 @@ footer{margin-top:22px;font-size:13.5px;color:var(--soft);text-align:center}
       'Revenue = '+r.P+' x '+usd(r.pm)+' + '+r.C+' x '+usd(M.circleMonthly)+' = '+usd(r.rev)+' a month<br>'+
       'Hours = '+h1(M.business)+' + '+h1(r.P>0?M.classFixed:0)+' + '+h1(M.perTeam)+' x '+r.P+' + '+h1(r.C>0?M.circleFixed:0)+' + '+h1(M.perCircle)+' x '+r.C+' = '+h1(r.hrs)+' a week<br>'+
       'Per hour = '+usd(r.rev)+' / ('+h1(r.hrs)+' x 52 / 12) = '+usd(r.rate);
-    var rows='<tr><th>Clients</th><th>Program</th><th>Circle</th><th class="num">Revenue / month</th><th class="num">Hours / week</th><th class="num">Live hours</th><th class="num">Per hour</th></tr>';
+    var rows='<tr><th>Clients</th><th>Program</th><th>Circle</th><th class="num">Monthly revenue</th><th class="num">Weekly hours</th><th class="num">Live hours</th><th class="num">Per hour</th></tr>';
     [3,5,10].forEach(function(n){var x=calc(n,f);
       rows+='<tr'+(n===count?' class="hl"':'')+'><td>'+n+'</td><td>'+x.P+'</td><td>'+x.C+'</td><td class="num">'+usd(x.rev)+'</td><td class="num">'+h1(x.hrs)+'</td><td class="num">'+h1(x.live)+'</td><td class="num">'+usd(x.rate)+'</td></tr>'});
     $('#o-tbl').innerHTML=rows;
