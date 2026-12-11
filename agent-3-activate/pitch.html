@@ -690,5 +690,54 @@ footer{color:var(--muted);font-size:.8rem;padding:0 0 32px}
   });
 })();
 </script>
+
+<!-- audio walkthrough -->
+<style>
+body{padding-bottom:96px}
+#ixw-go{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:#14161c;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#ixw{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#14161c;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.35);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left}
+#ixw[hidden],#ixw-go[hidden]{display:none}
+#ixw .ixw-in{max-width:1100px;margin:0 auto}
+#ixw .ixw-top{display:flex;align-items:center;gap:6px}
+#ixw .ixw-step{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#c9cdd6;margin-right:auto}
+#ixw button{min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;margin:0;width:auto}
+#ixw button.ixw-main{background:#fff;color:#14161c}
+#ixw button:disabled{opacity:.4;cursor:default}
+#ixw .ixw-prog{height:4px;background:#3a4050;border-radius:2px;margin:8px 0;overflow:hidden}
+#ixw .ixw-prog i{display:block;height:100%;width:0;background:#f2b541}
+#ixw-cap{margin:0;font-size:14px;line-height:1.45;max-height:4.4em;overflow-y:auto;color:#eef0f4}
+body.ixw-on{padding-bottom:210px}
+</style>
+<button type="button" id="ixw-go">Play walkthrough</button>
+<div id="ixw" hidden role="region" aria-label="Audio walkthrough">
+  <div class="ixw-in">
+    <div class="ixw-top">
+      <span class="ixw-step" id="ixw-step"></span>
+      <button type="button" id="ixw-prev" aria-label="Previous step">Back</button>
+      <button type="button" id="ixw-play" class="ixw-main">Pause</button>
+      <button type="button" id="ixw-next" aria-label="Next step">Next</button>
+      <button type="button" id="ixw-close" aria-label="Close walkthrough">Close</button>
+    </div>
+    <div class="ixw-prog"><i id="ixw-bar"></i></div>
+    <p id="ixw-cap" aria-live="polite"></p>
+  </div>
+  <audio id="ixw-aud" preload="none"></audio>
+</div>
+<script>
+(function(){var CAP=["This is option three, license activation. iExecute takes the AI seats a company already pays for, and turns them into three working workflows in four months. The budget is already approved. Nobody has to be sold on buying AI. The sale is making the thing they already pay for do real work.", "Who buys it. Small and mid-size companies that bought AI seats and cannot point to one process that changed. The buyer may be an owner, an IT manager, or a finance lead. Why now: the renewal forces the question, the money is already spent, and the usage data is one screen away in their own account.", "The offer is three steps, each with a fixed price. Step one is a Seat Check: fifteen hundred dollars, two weeks, with one working starter workflow. Step two is Activation: ten thousand dollars for up to three workflows, in four monthly payments. Step three is Care, at fifteen hundred dollars a month.", "The first three clients. No ads and no cold lists. Write down forty people who would take a call, at companies that already pay for AI seats. Offer a free twenty minute reading of their own usage screen. The planning guess is forty people contacted, twelve readings, five Seat Checks, and three Activations.", "The thirty day plan, at twelve to thirteen hours a week. Week one sets up the business, and builds the Seat Check kit and two demo workflows. The goal for day thirty is two Seat Checks paid and one Activation proposal out. The first dollar is expected in about three weeks.", "The numbers. Three clients bring seven thousand five hundred dollars a month, at eleven hours a week. Five bring ten thousand five hundred. Ten bring seventeen thousand, at fourteen hours a week, with two in build and eight on Care. One-time Seat Check fees are extra, and are not counted here.", "The risks. First, the buyer cancels the idle seats instead of paying to use them. So open with the seat meter, but sell on hours saved, and never promise the work pays for itself in seat savings. Second, your time around a full-time job. Third, the seats cannot do what the workflow needs.", "What you decide. Whether the side business is allowed, whether to keep the Seat Check at fifteen hundred dollars, which two seat products to support first, and your call windows. What only you can provide: the business basics, a contact email and booking link, real cost figures, and a statement on how client data is handled."],i=0,g=function(x){return document.getElementById(x)},a=g('ixw-aud'),tabs=document.querySelectorAll('button[role=tab]');
+ function play(){var p=a.play();if(p&&p.catch)p.catch(function(){g('ixw-play').textContent='Play'})}
+ function show(k,go){i=k;g('ixw-step').textContent='Step '+(k+1)+' of '+CAP.length;g('ixw-cap').textContent=CAP[k];g('ixw-cap').scrollTop=0;g('ixw-prev').disabled=k==0;g('ixw-next').disabled=k==CAP.length-1;g('ixw-bar').style.width='0';
+  if(tabs[k])tabs[k].click();window.scrollTo(0,0);a.src='audio/step-'+(k+1)+'.mp3';if(go)play()}
+ g('ixw-go').addEventListener('click',function(){g('ixw').hidden=false;g('ixw-go').hidden=true;document.body.classList.add('ixw-on');show(0,true)});
+ g('ixw-play').addEventListener('click',function(){if(a.paused)play();else a.pause()});
+ g('ixw-prev').addEventListener('click',function(){if(i>0)show(i-1,true)});
+ g('ixw-next').addEventListener('click',function(){if(i<CAP.length-1)show(i+1,true)});
+ g('ixw-close').addEventListener('click',function(){a.pause();g('ixw').hidden=true;g('ixw-go').hidden=false;document.body.classList.remove('ixw-on')});
+ a.addEventListener('play',function(){g('ixw-play').textContent='Pause'});
+ a.addEventListener('pause',function(){g('ixw-play').textContent=a.ended&&i==CAP.length-1?'Replay':'Play'});
+ a.addEventListener('timeupdate',function(){if(a.duration)g('ixw-bar').style.width=(a.currentTime/a.duration*100)+'%'});
+ a.addEventListener('ended',function(){if(i<CAP.length-1)show(i+1,true)});
+})();
+</script>
 </body>
 </html>

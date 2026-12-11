@@ -608,5 +608,54 @@ footer{margin-top:22px;font-size:13.5px;color:var(--soft);text-align:center}
   render();
 })();
 </script>
+
+<!-- audio walkthrough -->
+<style>
+body{padding-bottom:96px}
+#ixw-go{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:#14161c;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#ixw{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#14161c;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.35);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left}
+#ixw[hidden],#ixw-go[hidden]{display:none}
+#ixw .ixw-in{max-width:1100px;margin:0 auto}
+#ixw .ixw-top{display:flex;align-items:center;gap:6px}
+#ixw .ixw-step{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#c9cdd6;margin-right:auto}
+#ixw button{min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;margin:0;width:auto}
+#ixw button.ixw-main{background:#fff;color:#14161c}
+#ixw button:disabled{opacity:.4;cursor:default}
+#ixw .ixw-prog{height:4px;background:#3a4050;border-radius:2px;margin:8px 0;overflow:hidden}
+#ixw .ixw-prog i{display:block;height:100%;width:0;background:#f2b541}
+#ixw-cap{margin:0;font-size:14px;line-height:1.45;max-height:4.4em;overflow-y:auto;color:#eef0f4}
+body.ixw-on{padding-bottom:210px}
+</style>
+<button type="button" id="ixw-go">Play walkthrough</button>
+<div id="ixw" hidden role="region" aria-label="Audio walkthrough">
+  <div class="ixw-in">
+    <div class="ixw-top">
+      <span class="ixw-step" id="ixw-step"></span>
+      <button type="button" id="ixw-prev" aria-label="Previous step">Back</button>
+      <button type="button" id="ixw-play" class="ixw-main">Pause</button>
+      <button type="button" id="ixw-next" aria-label="Next step">Next</button>
+      <button type="button" id="ixw-close" aria-label="Close walkthrough">Close</button>
+    </div>
+    <div class="ixw-prog"><i id="ixw-bar"></i></div>
+    <p id="ixw-cap" aria-live="polite"></p>
+  </div>
+  <audio id="ixw-aud" preload="none"></audio>
+</div>
+<script>
+(function(){var CAP=["This is option two, build and teach. iExecute teaches a company's own people to build and run their AI workflows, and the first one gets built in class. It is a sixteen week program for up to six people. They keep two running workflows, and a team that can build a third without you.", "Who buys it. An operations leader at a company of about twenty to two hundred people, who already paid for AI and has nothing running on it. They want to own the result, not rent an outside expert forever. Why now: licenses are up for renewal, they cannot hire the skill, and their own people already know the process.", "The offer has three parts. The way in is a fifteen hundred dollar workshop called Find the Hours, credited in full if they enroll. The business is the Team Program: twelve thousand dollars per team, in four payments of three thousand. Afterward, there is an optional Practice Circle at fifteen hundred dollars a month.", "The first three clients are won by teaching. Invite thirty people you know to a free forty-five minute lunch session. Offer the paid workshop to everyone who comes. Then send each team its build plan and the program offer, and start the first group on a fixed date. The planning guess is thirty invited, ten attend, four book a workshop, three enroll.", "The thirty day plan. The launch month needs about twelve to fifteen hours a week, more than the steady state. Week one sets the class night, the price, and the list of names. The first dollar is expected in about three weeks, from one paid workshop. Tick tasks off as you go.", "The numbers. One live class serves every team at once, which is what makes the hours work. Three clients bring nine thousand dollars a month, at nine and a half hours a week. Five bring twelve thousand. Ten bring twenty-one thousand, at about thirteen hours a week, with about seven of those hours live with people.", "The risks. First, the class calendar collides with your full-time job. A class is a promise for sixteen weeks, so the plan fixes one class night, records everything, and builds in two skip weeks. Second, learners do not do the work. Third, buyers say, just build it for me.", "What you decide. The price, the class night, the credential name and whether to use the word certified, and which tools you teach on. What only you can provide: confirmation from your employer, the thirty names, a demo workflow, and your face and voice on recordings. Picking this option means being a teacher with a fixed calendar."],i=0,g=function(x){return document.getElementById(x)},a=g('ixw-aud'),tabs=document.querySelectorAll('button[role=tab]');
+ function play(){var p=a.play();if(p&&p.catch)p.catch(function(){g('ixw-play').textContent='Play'})}
+ function show(k,go){i=k;g('ixw-step').textContent='Step '+(k+1)+' of '+CAP.length;g('ixw-cap').textContent=CAP[k];g('ixw-cap').scrollTop=0;g('ixw-prev').disabled=k==0;g('ixw-next').disabled=k==CAP.length-1;g('ixw-bar').style.width='0';
+  if(tabs[k])tabs[k].click();window.scrollTo(0,0);a.src='audio/step-'+(k+1)+'.mp3';if(go)play()}
+ g('ixw-go').addEventListener('click',function(){g('ixw').hidden=false;g('ixw-go').hidden=true;document.body.classList.add('ixw-on');show(0,true)});
+ g('ixw-play').addEventListener('click',function(){if(a.paused)play();else a.pause()});
+ g('ixw-prev').addEventListener('click',function(){if(i>0)show(i-1,true)});
+ g('ixw-next').addEventListener('click',function(){if(i<CAP.length-1)show(i+1,true)});
+ g('ixw-close').addEventListener('click',function(){a.pause();g('ixw').hidden=true;g('ixw-go').hidden=false;document.body.classList.remove('ixw-on')});
+ a.addEventListener('play',function(){g('ixw-play').textContent='Pause'});
+ a.addEventListener('pause',function(){g('ixw-play').textContent=a.ended&&i==CAP.length-1?'Replay':'Play'});
+ a.addEventListener('timeupdate',function(){if(a.duration)g('ixw-bar').style.width=(a.currentTime/a.duration*100)+'%'});
+ a.addEventListener('ended',function(){if(i<CAP.length-1)show(i+1,true)});
+})();
+</script>
 </body>
 </html>
