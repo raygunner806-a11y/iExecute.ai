@@ -596,5 +596,54 @@ function count(){$('dcount').textContent=dbox.querySelectorAll('input:checked').
 pickInd(0);pickWf(0);pickWeek(0);render();count();show('overview');
 })();
 </script>
+
+<!-- audio walkthrough -->
+<style>
+body{padding-bottom:96px}
+#ixw-go{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:#14161c;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#ixw{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#14161c;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.35);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left}
+#ixw[hidden],#ixw-go[hidden]{display:none}
+#ixw .ixw-in{max-width:1100px;margin:0 auto}
+#ixw .ixw-top{display:flex;align-items:center;gap:6px}
+#ixw .ixw-step{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#c9cdd6;margin-right:auto}
+#ixw button{min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;margin:0;width:auto}
+#ixw button.ixw-main{background:#fff;color:#14161c}
+#ixw button:disabled{opacity:.4;cursor:default}
+#ixw .ixw-prog{height:4px;background:#3a4050;border-radius:2px;margin:8px 0;overflow:hidden}
+#ixw .ixw-prog i{display:block;height:100%;width:0;background:#f2b541}
+#ixw-cap{margin:0;font-size:14px;line-height:1.45;max-height:4.4em;overflow-y:auto;color:#eef0f4}
+body.ixw-on{padding-bottom:210px}
+</style>
+<button type="button" id="ixw-go">Play walkthrough</button>
+<div id="ixw" hidden role="region" aria-label="Audio walkthrough">
+  <div class="ixw-in">
+    <div class="ixw-top">
+      <span class="ixw-step" id="ixw-step"></span>
+      <button type="button" id="ixw-prev" aria-label="Previous step">Back</button>
+      <button type="button" id="ixw-play" class="ixw-main">Pause</button>
+      <button type="button" id="ixw-next" aria-label="Next step">Next</button>
+      <button type="button" id="ixw-close" aria-label="Close walkthrough">Close</button>
+    </div>
+    <div class="ixw-prog"><i id="ixw-bar"></i></div>
+    <p id="ixw-cap" aria-live="polite"></p>
+  </div>
+  <audio id="ixw-aud" preload="none"></audio>
+</div>
+<script>
+(function(){var CAP=["This is option four, one vertical, one product. iExecute installs one ready-made product, the HVAC Front Desk Pack, in Dallas-Fort Worth heating and air companies, then teaches the office to run it. Five workflows, and the same box for every shop. Only the settings change.", "Who buys it. The owner of a residential heating and air company, with roughly eight to forty people, who is still the backup for the phones. What hurts: calls that hit voicemail after five, quotes nobody follows up on, and tune-up customers who drift away. This industry was chosen over dental, injury law, and property management.", "What is in the box. Five workflows. Missed-Call Catch texts back a caller who got no answer. Quote Chase follows up on open quotes. Tune-Up Recall fills the calendar. Job Wrap-Up asks for reviews. Morning Scoreboard sends the owner yesterday's numbers. There is no AI voice answering the phone in version one, on purpose.", "The price. One box, one price: twenty-five hundred dollars a month for four months, then fifteen hundred a month for care. The first three shops get a founding rate of fifteen hundred a month, flat, in return for permission to publish their real numbers. A standard client is worth twenty-two thousand dollars in year one.", "The first three clients. Stand up a demo phone line that anyone can call to get the text back. Build a list of forty shops, start with warm paths, and give a twenty minute demo before eight or after five. The planning guess is forty names, ten conversations, five demos, and three founding clients, across about ten weeks.", "The thirty day plan. Forty-eight hours in total. Thirty-four go to building the pack, and fourteen go to finding the first client. Week one builds the core and the demo line. Week four is demos and the first yes.", "The numbers. While growing, three clients bring forty-five hundred dollars a month, five bring ninety-five hundred, and ten bring nineteen thousand, at about twelve hours a week. With ten shops and no new installs, it holds at fifteen thousand dollars a month, for about eight hours a week. An install is assumed to take fourteen hours.", "The risks. First, owners say, my software already does that. So ask whether it is switched on, tuned, and reporting, and lead with the scoreboard. Second, texting rules and carrier registration, which need an attorney's review. Third, one person with a full-time job. So the design fails safe: if a workflow stops, calls go to voicemail as they do today.", "What you decide. Heating and air only, for the first six months. The price and the founding rate. The promise of live in thirty days. Which two field service systems to support. What only you can provide: clearance from your employer, the list of forty shops, and the business basics. There are ten items."],i=0,g=function(x){return document.getElementById(x)},a=g('ixw-aud'),tabs=document.querySelectorAll('button[role=tab]');
+ function play(){var p=a.play();if(p&&p.catch)p.catch(function(){g('ixw-play').textContent='Play'})}
+ function show(k,go){i=k;g('ixw-step').textContent='Step '+(k+1)+' of '+CAP.length;g('ixw-cap').textContent=CAP[k];g('ixw-cap').scrollTop=0;g('ixw-prev').disabled=k==0;g('ixw-next').disabled=k==CAP.length-1;g('ixw-bar').style.width='0';
+  if(tabs[k])tabs[k].click();window.scrollTo(0,0);a.src='audio/step-'+(k+1)+'.mp3';if(go)play()}
+ g('ixw-go').addEventListener('click',function(){g('ixw').hidden=false;g('ixw-go').hidden=true;document.body.classList.add('ixw-on');show(0,true)});
+ g('ixw-play').addEventListener('click',function(){if(a.paused)play();else a.pause()});
+ g('ixw-prev').addEventListener('click',function(){if(i>0)show(i-1,true)});
+ g('ixw-next').addEventListener('click',function(){if(i<CAP.length-1)show(i+1,true)});
+ g('ixw-close').addEventListener('click',function(){a.pause();g('ixw').hidden=true;g('ixw-go').hidden=false;document.body.classList.remove('ixw-on')});
+ a.addEventListener('play',function(){g('ixw-play').textContent='Pause'});
+ a.addEventListener('pause',function(){g('ixw-play').textContent=a.ended&&i==CAP.length-1?'Replay':'Play'});
+ a.addEventListener('timeupdate',function(){if(a.duration)g('ixw-bar').style.width=(a.currentTime/a.duration*100)+'%'});
+ a.addEventListener('ended',function(){if(i<CAP.length-1)show(i+1,true)});
+})();
+</script>
 </body>
 </html>

@@ -120,5 +120,13 @@ Nothing required is missing. These points are worth knowing:
 - `index.html` now has a "Play walkthrough" button. It plays eight short narration clips (about three minutes in total), moves the page to each option as it is described, and shows the words as captions. Back, Pause, Next, and Close controls sit in a bar at the bottom of the screen.
 - The clips are in `audio/` (`step-1.mp3` to `step-8.mp3`, about 1.4 MB together). `index.html` needs that folder beside it to play sound. The page still works without it.
 - The narration is a synthetic voice made with a text-to-speech service. The narration text, which describes the five options and their prices, was sent to that service to produce the clips. It does not contain Sammy's name.
-- Only the scoreboard has narration. The five pitches and five home pages do not.
+- The five home pages do not have narration.
 - Tested at phone width in a desktop browser: play, pause, next, back, automatic move to the next step, and close all work, with no script errors. It has not been tested on a physical iPhone.
+
+## Added after review: narration on each pitch
+
+- Each `pitch.html` now has a "Play walkthrough" button at the bottom right. It opens each tab in turn, plays a short narration for that tab, and shows the words as captions. The controls are the same as on the scoreboard: Back, Pause, Next, Close.
+- One clip per tab: 8 clips each for Options 1, 2, 3, and 5, and 9 for Option 4. That is 41 clips, about two and a half minutes per pitch and about 5.9 MB in total. Each pitch's clips are in its own `audio/` folder, and the pitch needs that folder beside it to play sound.
+- The narration summarizes what is on each tab. It adds no new claims or numbers. Same synthetic voice and text-to-speech service as the scoreboard; the text sent does not contain Sammy's name.
+- The pitches are no longer fully single-file: the page works alone, but the sound comes from the `audio/` folder.
+- Tested at phone width in a desktop browser on all five pitches: every step opens the right tab and loads its clip, and play, pause, next, back, automatic move to the next step, and close all work, with no script errors and no sideways scroll. Not tested on a physical iPhone.
